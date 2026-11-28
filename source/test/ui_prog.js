@@ -6,7 +6,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   p.on('pageerror', (e) => errs.push(e.message)); p.on('dialog', (d) => d.accept());
   await p.goto('file:///home/claude/lab/dist/electrical-lab.html'); await p.waitForTimeout(700);
   await p.click('#tabs .tab[data-v=projects]'); await p.waitForTimeout(300);
-  await p.click('text=Open the program'); await p.waitForTimeout(900);
+  await p.locator('#projRoot .pj-card', { hasText: 'Water tank: PLC star-delta pump' }).locator('button', { hasText: 'Open the program' }).click(); await p.waitForTimeout(900);
   ok(await p.evaluate(() => EL.ui.view() === 'prog' && document.querySelectorAll('#ladHost .ld-net').length > 5), 'Programming tab shows the tank program');
   ok(await p.evaluate(() => !document.querySelector('#viewSeg [data-v=ladder]')), 'no Ladder button left on the bench');
   // press S1 from the watch table

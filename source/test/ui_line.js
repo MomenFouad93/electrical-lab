@@ -49,8 +49,21 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   ok(await p.locator('#benchHost').isVisible() && !(await p.locator('#lineHost').isVisible()), 'Panel view hides the line');
   await p.click('#viewSeg [data-v=line]'); await p.waitForTimeout(200);
   ok(await p.locator('#lineHost').isVisible(), 'back to Line');
+  // since 2026-11-24 a reload opens the own bench (Panel); the edited ready project is kept for Projects > Continue
+  await p.waitForTimeout(300); await p.reload(); await p.waitForTimeout(900);
+  ok(await p.evaluate(() => EL.bench.view === 'panel' && !EL.bench.ed.c.proj && !!localStorage.getItem('ellab.projLast')), 'reload opens the own bench, the line project kept for Continue');
+  await p.click('#tabs .tab[data-v=projects]'); await p.waitForTimeout(300);
+  await p.click('.pj-cont .btn.pri'); await p.waitForTimeout(900);
+  ok(await p.evaluate(() => EL.bench.view === 'line' && EL.bench.ed.c.proj && EL.bench.ed.c.proj.id === 'line' && EL.bench.ed.c.line && EL.bench.ed.c.line.els.length === 3), 'Continue after reload brings back the edited line (3 elements) in the Line view');
+  // a line built on My bench survives a reload
+  await p.click('#btnHome'); await p.waitForTimeout(500);
+  await p.evaluate(() => { EL.bench.setMode('build'); EL.bench.setView('line'); EL.bench.ed.c.line = null; EL.ui.line.render(true); EL.ui.line.inspector(); }); await p.waitForTimeout(200);
+  await p.locator('#lnEmpty button').first().click(); await p.waitForTimeout(300);
+  await p.click('#lineHost >> text=Add at the end of the line'); await p.waitForTimeout(250);
+  await p.locator('.modal .pl-mi', { hasText: 'Checkweigher' }).first().click(); await p.waitForTimeout(250);
+  const nh = await p.evaluate(() => !EL.bench.ed.c.proj && EL.bench.ed.c.line ? EL.bench.ed.c.line.els.length : 0);
   await p.reload(); await p.waitForTimeout(900);
-  ok(await p.evaluate(() => EL.bench.view === 'line' && EL.bench.ed.c.line && EL.bench.ed.c.line.els.length === 3), 'line kept after reload');
+  ok(nh === 2 && await p.evaluate((n) => !EL.bench.ed.c.proj && EL.bench.ed.c.line && EL.bench.ed.c.line.els.length === n, nh), 'line built on My bench kept after reload (' + nh + ' elements)');
   ok(!errs.length, 'no page errors ' + errs.join(' | '));
   await b.close(); console.log(fail ? fail + ' FAILED' : 'ALL OK'); process.exit(fail ? 1 : 0);
 })();

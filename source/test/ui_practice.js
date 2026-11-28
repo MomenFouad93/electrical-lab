@@ -11,6 +11,6 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.evaluate(() => { document.querySelectorAll('.pr-task .btn')[0].click(); });
   await p.waitForTimeout(6500);
   await p.screenshot({ path: `/tmp/claude-0/shots/pr_${mode}_1.png` });
-  console.log(errs.length ? errs.join('\n') : 'no errors');
+  console.log(errs.length ? 'FAIL page errors:\n' + errs.join('\n') : 'no errors'); process.exitCode = errs.length ? 1 : 0;
   await b.close();
 })();

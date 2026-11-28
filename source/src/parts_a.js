@@ -199,7 +199,7 @@
         return s;
       },
       info: kind === 'MCB' ? ['Miniature circuit breaker. Protects the cable against overload (thermal) and short circuit (magnetic). Curve C trips instantly above 10x rating.', 'ميني بريكر. بيحمي الكابل من الأوفرلود (حراري) والشورت (مغناطيسي). منحنى C بيفصل لحظيًا فوق 10 أضعاف التيار.'] :
-        kind === 'MPCB' ? ['Motor protection circuit breaker (like a GV2). Adjustable thermal setting Ir plus magnetic trip at 13x. Set Ir to the motor nameplate current.', 'بريكر حماية موتور (زي GV2). ضبط حراري Ir قابل للتعديل ومغناطيسي عند 13 ضعف. اضبط Ir على تيار لوحة الموتور.'] :
+        kind === 'MPCB' ? ['Motor protection circuit breaker (thermal class 10). Adjustable thermal setting Ir plus magnetic trip at 13x. Set Ir to the motor nameplate current.', 'بريكر حماية موتور (كلاس حراري 10). ضبط حراري Ir قابل للتعديل ومغناطيسي عند 13 ضعف. اضبط Ir على تيار لوحة الموتور.'] :
           ['Isolator switch. Manual disconnect with no protection. Lockable, so it is the usual LOTO point for a panel.', 'سويتش عزل يدوي بدون حماية. بيتقفل بقفل لوتو وهو نقطة العزل المعتادة للوحة.'],
     };
     return d;

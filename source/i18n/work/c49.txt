@@ -1,0 +1,8 @@
+#7398
+Disjoncteur moteur (classe thermique 10). Réglage thermique Ir ajustable plus déclenchement magnétique à 13x. Réglez Ir sur le courant de la plaque signalétique du moteur.
+Disjuntor-motor (classe térmica 10). Ajuste térmico Ir regulável mais disparo magnético a 13x. Ajuste Ir para a corrente da placa do motor.
+电动机保护断路器（热脱扣等级 10）。可调热脱扣整定值 Ir，磁脱扣为 13x。将 Ir 设为电机铭牌电流。
+Автомат защиты двигателя (тепловой класс 10). Регулируемая тепловая уставка Ir и электромагнитный расцепитель на 13x. Установите Ir по току с шильдика двигателя.
+Wyłącznik silnikowy (klasa wyzwalania 10). Regulowana nastawa termiczna Ir oraz wyzwalacz elektromagnetyczny przy 13x. Ustaw Ir na prąd z tabliczki znamionowej silnika.
+Motorvédő megszakító (10-es kioldási osztály). Állítható Ir hőbeállítás, mágneses kioldás 13x-nál. Az Ir-t a motor adattábláján lévő áramra állítsa.
+Guardamotor (clase térmica 10). Ajuste térmico Ir regulable más disparo magnético a 13x. Ajuste Ir a la corriente de la placa del motor.

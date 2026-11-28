@@ -22,6 +22,6 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.evaluate(() => { const b = [...document.querySelectorAll('#pane-diag .btn')].find((x) => /^(Start|ابدأ)$/.test(x.textContent)); b && b.click(); });
   await p.waitForTimeout(500);
   await p.screenshot({ path: `/tmp/claude-0/shots/diag_${tag}2.png` });
-  console.log(errs.length ? errs.join('\n') : 'UI DIAG: no errors');
+  console.log(errs.length ? 'FAIL page errors:\n' + errs.join('\n') : 'UI DIAG: no errors'); process.exitCode = errs.length ? 1 : 0;
   await b.close();
 })();

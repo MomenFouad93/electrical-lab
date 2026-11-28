@@ -26,6 +26,6 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.screenshot({ path: S + '_audit.png' });
   await p.evaluate(() => { const a = EL.lotoMaster.audit; a.forEach(([id, , ok]) => { EL.lotoMaster.ans[id] = id === 'rotary' ? false : ok; }); EL.lotoMaster.checked = true; EL.loto.render(); document.querySelector('#lotoRoot').parentElement.scrollTop = 300; }); await p.waitForTimeout(200);
   await p.screenshot({ path: S + '_audit2.png' });
-  console.log(errs.length ? errs.join('\n') : 'BOARD UI: no errors');
+  console.log(errs.length ? 'FAIL page errors:\n' + errs.join('\n') : 'BOARD UI: no errors'); process.exitCode = errs.length ? 1 : 0;
   await b.close();
 })();

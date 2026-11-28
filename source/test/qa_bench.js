@@ -36,12 +36,16 @@ const { ok, sleep } = Q;
   const n2 = await p.$$eval('#gplist .pit', (a) => a.length);
   ok(n2 === 0 || n2 === 18, 'ladder palette with search text: ' + n2 + ' items (search ignored in ladder view = ' + (n2 === 18) + ')');
   await p.fill('#gsearch', ''); await sleep(100);
-  // view remembered after reload
+  // after a reload the app opens on the own bench (Panel view); the ready project is a visit, kept for Projects > Continue (since 2026-11-24)
   await p.click('#tabs .tab[data-v=bench]'); await sleep(200); await p.click('#viewSeg .btn[data-v=plant]'); await sleep(300);
   await p.evaluate(() => EL.bench.save());
   await p.reload(); await sleep(1500);
-  const rl = await p.evaluate(() => ({ v: EL.bench.view, view: EL.ui.view(), units: (EL.bench.ed.c.plant || { units: [] }).units.length, lad: !!EL.bench.ed.c.parts.find((x) => x.tag === 'KF1').props.lad }));
-  ok(rl.v === 'plant' && rl.units === 5 && rl.lad, 'reload restores bench with plant + ladder and the Plant view', JSON.stringify(rl));
+  const rh = await p.evaluate(() => ({ v: EL.bench.view, tab: EL.ui.view(), proj: !!EL.bench.ed.c.proj, last: !!localStorage.getItem('ellab.projLast') }));
+  ok(rh.v === 'panel' && rh.tab === 'bench' && !rh.proj && rh.last, 'reload opens the own bench in Panel view, tank kept for Continue', JSON.stringify(rh));
+  await p.click('#tabs .tab[data-v=projects]'); await sleep(300);
+  await p.click('.pj-cont .btn.pri'); await sleep(1000);
+  const rl = await p.evaluate(() => { const k = EL.bench.ed.c.parts.find((x) => x.tag === 'KF1'); return { v: EL.bench.view, view: EL.ui.view(), proj: EL.bench.ed.c.proj && EL.bench.ed.c.proj.id, units: (EL.bench.ed.c.plant || { units: [] }).units.length, lad: !!(k && k.props.lad) }; });
+  ok(rl.v === 'plant' && rl.view === 'bench' && rl.proj === 'tank' && rl.units === 5 && rl.lad, 'Continue after reload restores the tank with plant + ladder in the Plant view', JSON.stringify(rl));
   // undo/redo across views
   await p.click('#modeSeg .btn[data-m=build]'); await sleep(100);
   await p.click('#viewSeg .btn[data-v=panel]'); await sleep(300);

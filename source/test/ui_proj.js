@@ -20,6 +20,6 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.screenshot({ path: `/tmp/claude-0/shots/pj_${mode}_3.png` });
   await p.evaluate(() => EL.bench.setView('panel')); await p.waitForTimeout(800);
   await p.screenshot({ path: `/tmp/claude-0/shots/pj_${mode}_4.png` });
-  console.log(errs.length ? errs.join('\n') : 'no errors');
+  console.log(errs.length ? 'FAIL page errors:\n' + errs.join('\n') : 'no errors'); process.exitCode = errs.length ? 1 : 0;
   await b.close();
 })();

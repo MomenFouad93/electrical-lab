@@ -14,7 +14,7 @@ const { ok, sleep } = Q;
   const done = async () => { await p.click('.modal .btn.pri >> text=Done'); await sleep(200); };
 
   await p.click('#tabs .tab[data-v=projects]'); await sleep(200);
-  await p.click('#projRoot .pj-card >> nth=0 >> button >> text=Open the program'); await sleep(1500);
+  await p.locator('#projRoot .pj-card', { hasText: 'Water tank: PLC star-delta pump' }).locator('button', { hasText: 'Open the program' }).click(); await sleep(1500);
   ok(await p.isVisible('#ladHost'), 'ladder host visible');
   const N0 = await netCount(); const X = N0; ok(N0 >= 6, 'tank ladder shows ' + N0 + ' networks');
   ok((await pill()) === 'ONLINE', 'pill shows ONLINE', await pill());

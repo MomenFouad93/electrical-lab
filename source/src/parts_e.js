@@ -79,14 +79,14 @@
         st.v = v;
         if (!st.burnt && (r.vac > 60 || v > 36)) { st.burnt = true; EL.emit('burn', p, 'overvoltage on the 24 V supply'); }
         st.sup = !st.burnt && p.fault !== 'dead' && v >= 19.2 && v <= 30;
-        if (!st.sup) { st.q = zeros(nQ); st.i = zeros(nI); st.ao = zeros(1); return; }
+        if (!st.sup) { st.q = zeros(nQ); st.i = zeros(nI); st.ao = zeros(1); if (typeof st.ldT === 'number') st.ldOff = 1; return; } // ldOff: it was off (kept in saved files, see LD.run)
         for (let i = 0; i < nI; i++) {
           const vi = i === 0 && p.fault === 'in0' ? 0 : sim.vdc(P(p, 'I' + i), P(p, 'M'));
           if (vi >= 15) st.i[i] = 1; else if (vi <= 5) st.i[i] = 0;
         }
         for (let k = 0; k < 2; k++) st.ai[k] = Math.max(0, Math.min(10, sim.vdc(P(p, 'AI' + k), P(p, 'M'))));
         if (p.props.mode === 'ladder' && EL.ladder) {
-          if (st.run) EL.ladder.run(p, st, dt, circuit, nQ); else { st.q = zeros(nQ); st.err = 0; }
+          if (st.run) EL.ladder.run(p, st, dt, circuit, nQ); else { st.q = zeros(nQ); st.err = 0; if (typeof st.ldT === 'number') st.ldOff = 1; }
         } else {
           const prog = progOf(p);
           st.err = prog.errors.length;

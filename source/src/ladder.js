@@ -157,7 +157,9 @@
   LD.trace = (p) => TRACE.get(p) || [];
   /* Warm restart like a real CPU after power-up or STOP -> RUN: non-retain memory (M, MW), timers, counters and edge memory are cleared,
      so a latched "running" bit cannot restart a machine by itself when the power comes back (IEC 60204-1, 7.5).
-     run() is only called while the CPU is powered and in RUN, and circuit.time grows by dt every tick: a bigger gap = it was off. */
+     run() is only called while the CPU is powered and in RUN, and circuit.time grows by dt every tick: a bigger gap = it was off.
+     The part also marks st.ldOff while it is unpowered or in STOP: circuit.time is not saved (a loaded file starts again at 0),
+     so after a reload only that mark shows a power-up; a file saved while running has no mark and keeps its latches. */
   LD.restart = function (st, ret) {
     ret = ret || 0; // bytes MB0..MB(ret-1) are retentive: their M bits and the words MWk with k + 1 < ret survive
     const mb = new Array(128).fill(0), mw = {};
@@ -168,7 +170,7 @@
   LD.run = function (p, st, dt, circuit, nQ) {
     const now = circuit && circuit.time;
     const prog = LD.progOf(p);
-    if (typeof now === 'number' && dt > 0) { if (typeof st.ldT === 'number' && now - st.ldT > dt * 1.5 + 1e-6) LD.restart(st, prog.ret); st.ldT = now; }
+    if (typeof now === 'number' && dt > 0) { if (st.ldOff || (typeof st.ldT === 'number' && now - st.ldT > dt * 1.5 + 1e-6)) LD.restart(st, prog.ret); st.ldOff = 0; st.ldT = now; }
     const nI = LD.ioOf(p).nI, M = mem(st, nQ || LD.ioOf(p).nQ, nI), tr = [];
     let errs = prog.bad ? 1 : 0;
     prog.nets.forEach((n, ni) => {
