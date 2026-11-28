@@ -58,7 +58,7 @@
   M.addBuild({
     id: 'pump', name: nm('Pump skid', 'شاسيه طلمبة'),
     intro: nm('Build a water transfer pump: motor, coupling, pump, suction strainer and valve, discharge check valve and control valve.', 'ابني طلمبة نقل مية: موتور، كوبلنج، طلمبة، مصفاة ومحبس سحب، ومحبس عدم رجوع ومحبس تحكم على الطرد.'),
-    done: nm('Running. Align the coupling with a dial or laser, then check vibration and bearing temperature.', 'شغالة. اظبط استعدال الكوبلنج بالساعة أو الليزر، وبعدين افحص الاهتزاز وحرارة البلي.'),
+    done: nm('Running. The coupling was aligned with a dial or laser before the first start (soft foot first); now check vibration and bearing temperature.', 'شغالة. استعدال الكوبلنج اتظبط بالساعة أو الليزر قبل أول تشغيل (الرجل الطايرة الأول)؛ دلوقتي افحص الاهتزاز وحرارة البلي.'),
     base: [
       { id: 'plate', name: nm('Baseplate', 'الشاسيه'), role: nm('Rigid steel base, grouted to the floor.', 'قاعدة حديد جامدة متثبتة في الأرض.'), mat: 'blue',
         s: [{ t: 'box', w: 150, h: 6, d: 46, p: [0, 3, 0] }, { t: 'box', w: 150, h: 2, d: 4, p: [0, 7, 21] }, { t: 'box', w: 150, h: 2, d: 4, p: [0, 7, -21] }] },

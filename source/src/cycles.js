@@ -53,7 +53,7 @@
   function hxT(kg, T0, Tt, Tset, kw, q, extra) {
     const up = Tt > T0; if (up ? T0 >= Tt : T0 <= Tt) return 0;
     if (!(q > 0.01)) return heatT(kg, Math.abs(Tt - T0), kw + (extra || 0));
-    const T1 = up ? Math.max(T0, Tset - kw / (CP * q * 1.15)) : Math.min(T0, Tset + kw / (CP * q * 1.15));
+    const T1 = up ? Math.max(T0, Tset - kw / (CP * q)) : Math.min(T0, Tset + kw / (CP * q));
     if (up ? Tt <= T1 : Tt >= T1) return heatT(kg, Math.abs(Tt - T0), kw + (extra || 0));
     return heatT(kg, Math.abs(T1 - T0), kw + (extra || 0)) + (kg / q) * Math.log(Math.abs(Tset - T1) / Math.max(0.1, Math.abs(Tset - Tt)));
   }
@@ -90,7 +90,7 @@
     return s;
   }
   function roSanit(x) {
-    const st = x.by(x.pr.stank), hx = x.roHx(), kg = () => (st ? st.state.v || 0 : 0) + 50, Ts = W.sanT(x.pl);
+    const st = x.by(x.pr.stank), hx = x.roHx(), kg = () => (st ? st.state.v || 0 : 0), Ts = W.sanT(x.pl);
     const hp = [x.by(x.pr.hp1), x.by(x.pr.hp2)].filter(Boolean), fv = x.by(x.pr.ffv), aux = x.pl.units.filter((k) => (k.type === 'DOSE' && k.props.chem !== 'smbs') || k.type === 'DEG'); // SMBS stays on: the break tank water carries chlorine
     return [
       { n: E('Start: ' + (x.pr.dclose || '-') + ' to drain closes, ' + (x.pr.dopen || '-') + ' recycle opens, ' + hp.map((k) => k.tag).join(' and ') + ' slowed down (30 % / 45 %) and reject valve ' + tag(fv) + ' wide open (high cross-flow, about 2-3 bar on hot membranes), NaOH and degasser off (SMBS stays on), steam on ' + tag(hx), 'البداية: ' + (x.pr.dclose || '-') + ' اللي على الصرف بيقفل، و' + (x.pr.dopen || '-') + ' بتاع الرجوع بيفتح، و' + hp.map((k) => k.tag).join(' و') + ' يهدوا (30٪ / 45٪) ومحبس الريجكت ' + tag(fv) + ' يتفتح على الآخر (فلو عالي على الممبرين وحوالي 2-3 بار وهو سخن)، والصودا والديجاسر يقفلوا (الـSMBS يفضل شغال)، والبخار يفتح على ' + tag(hx)),
@@ -106,7 +106,7 @@
     ];
   }
   function loopSanit(x) {
-    const tk = x.by(x.pr.ptank), hx = x.loopHx(), Ts = W.lsanT(x.pl), kg = () => (tk ? tk.state.v || 0 : 0) + 30;
+    const tk = x.by(x.pr.ptank), hx = x.loopHx(), Ts = W.lsanT(x.pl), kg = () => (tk ? tk.state.v || 0 : 0); // only the tank water: pipes and vessels hold no water in the model (a real station has a little more to heat)
     const uv = x.pl.units.filter((k) => k.type === 'UV'), pous = x.pous();
     return [
       { n: E('Start: production stops, points of use closed and tagged "HOT, do not use", UV off, loop pump on, steam on ' + tag(hx), 'البداية: الإنتاج يقف، نقط الاستخدام تتقفل ويتعلق عليها "سخن، ممنوع الاستخدام"، الـUV يتقفل، طلمبة اللوب شغالة، والبخار يفتح على ' + tag(hx)),
@@ -230,7 +230,11 @@
   ]);
   W.CYGRP = { start: E('Start-up and filling', 'التشغيل والملو'), drain: E('Drain', 'التصفية (درين)'), wash: E('Wash and flush', 'الغسيل والشطف'), san: E('Sanitisation', 'التعقيم') };
 
-  W.cycAvail = function (c, u, C) { return C.need.every((k) => { const v = u.props[k]; return k === 'drains' ? list(v).some((t) => PL.byTag(c.plant, t)) : !!(v && PL.byTag(c.plant, v)); }) && (C.id !== 'sanloop' && C.id !== 'sanall' || ctx(c, u).loopHx()); };
+  const has = (c, type) => c.plant.units.some((k) => k.type === type);
+  W.cycAvail = function (c, u, C) {
+    return C.need.every((k) => { const v = u.props[k]; return k === 'drains' ? list(v).some((t) => PL.byTag(c.plant, t)) : !!(v && PL.byTag(c.plant, v)); }) && (C.id !== 'sanloop' && C.id !== 'sanall' || ctx(c, u).loopHx())
+      && (!/^(sanro|sanall|flushro|washall|fill)$/.test(C.id) || has(c, 'RO')) && (C.id !== 'flushloop' || has(c, 'POU')); // no RO cycles on a plant without an RO, no point-of-use flush without points of use
+  };
   W.cycSteps = function (c, u, id) { const C = CY.find((k) => k.id === id); return C ? C.steps(ctx(c, u)) : []; };
   /* estimates per step from the present state (before starting) */
   W.cycEst = function (c, u, id) { const x = ctx(c, u); x.st = Object.assign({}, u.state, { cyI: 0, cyTs: 0 }); return W.cycSteps(c, u, id).map((s) => { try { return Math.max(0, s.est ? s.est(x) || 0 : 0); } catch (e) { return 0; } }); };

@@ -1,0 +1,719 @@
+#7308
+Deux paliers séparés sur un châssis soudé ne sont jamais exactement alignés.
+Dois mancais separados sobre uma estrutura soldada nunca ficam exatamente alinhados.
+焊接机架上两个分开的轴承座永远不可能完全对中。
+Две отдельные опоры на сварной раме никогда не бывают точно соосными.
+Dwie oddzielne podpory na spawanej ramie nigdy nie są idealnie w jednej osi.
+Egy hegesztett kereten két különálló csapágyállvány soha nem áll pontosan egy vonalban.
+Dos soportes separados sobre un bastidor soldado nunca quedan exactamente alineados.
+
+#7309
+L'arbre a besoin d'un palier à côté de la poulie : il reprend la traction de la courroie.
+O eixo precisa de um mancal ao lado da polia: ele suporta a tração da correia.
+轴在皮带轮旁边需要一个轴承:它承受皮带的拉力。
+Вал нуждается в подшипнике рядом со шкивом: он воспринимает натяжение ремня.
+Wał potrzebuje łożyska obok koła pasowego: przejmuje ono siłę naciągu pasa.
+A tengelynek csapágyra van szüksége a szíjtárcsa mellett: az veszi fel a szíj húzóerejét.
+El eje necesita un cojinete junto a la polea: soporta la tensión de la correa.
+
+#7310
+Palier, côté ventilateur
+Mancal, lado do ventilador
+轴承,风机端
+Подшипник со стороны вентилятора
+Łożysko od strony wentylatora
+Csapágy, ventilátoroldal
+Cojinete, lado del ventilador
+
+#7311
+Un seul palier ne peut pas porter une roue de ventilateur en porte-à-faux.
+Um único mancal não consegue suportar um rotor de ventilador em balanço.
+单个轴承无法支撑悬臂式风机叶轮。
+Один подшипник не может нести консольно закреплённое рабочее колесо вентилятора.
+Jedno łożysko nie utrzyma wirnika wentylatora osadzonego na wysięgu.
+Egyetlen csapágy nem tud megtartani egy túlnyúló ventilátorkereket.
+Un solo cojinete no puede soportar una rueda de ventilador en voladizo.
+
+#7312
+Boulons de fixation du moteur
+Parafusos de fixação do motor
+电机固定螺栓
+Крепёжные болты двигателя
+Śruby mocujące silnik
+Motor rögzítőcsavarjai
+Pernos de fijación del motor
+
+#7313
+Le moteur doit être serré fermement tout en pouvant coulisser sur les glissières pour régler la tension de la courroie.
+O motor deve ficar bem preso, mas ainda deslizar nos trilhos para ajustar a tensão da correia.
+电机必须夹紧牢固,同时仍能在滑轨上滑动以调整皮带张力。
+Двигатель должен быть жёстко зажат, но при этом скользить по направляющим для регулировки натяжения ремня.
+Silnik musi być mocno zaciśnięty, a jednocześnie móc się przesuwać po szynach, aby ustawić naciąg pasa.
+A motornak erősen rögzítettnek kell lennie, mégis csúsznia kell a síneken a szíjfeszítés beállításához.
+El motor debe quedar bien sujeto pero poder deslizarse por los carriles para ajustar la tensión de la correa.
+
+#7314
+Boulons dans les fentes des glissières, serrés au couple (M12 8.8 environ 80 N·m) après la mise en tension des courroies.
+Parafusos nos rasgos dos trilhos, apertados com torque (M12 8.8 cerca de 80 N·m) após tensionar as correias.
+螺栓穿过滑轨槽孔,在皮带张紧后按力矩拧紧(M12 8.8 约 80 N·m)。
+Болты через пазы направляющих, затягиваются моментом (M12 8.8 около 80 N·m) после натяжения ремней.
+Śruby przez otwory podłużne szyn, dokręcane momentem (M12 8.8 około 80 N·m) po napięciu pasów.
+Csavarok a sínek hosszlyukain át, a szíjak megfeszítése után nyomatékkal meghúzva (M12 8.8 kb. 80 N·m).
+Pernos a través de las ranuras de los carriles, apretados con par (M12 8.8 unos 80 N·m) después de tensar las correas.
+
+#7315
+Recommandé sur un châssis qui vibre : écrous autofreinés (nylstop) ou frein-filet sur les boulons de fixation.
+Bom para uma estrutura que vibra: porcas autotravantes de nylon ou trava-rosca nos parafusos de fixação.
+适用于振动机架:固定螺栓使用尼龙锁紧螺母或螺纹锁固胶。
+Хорошо для вибрирующей рамы: самоконтрящиеся гайки с нейлоновой вставкой или фиксатор резьбы на крепёжных болтах.
+Dobre rozwiązanie na drgającej ramie: nakrętki samokontrujące z wkładką nylonową lub klej do gwintów na śrubach mocujących.
+Rezgő kereten jó megoldás: nylon betétes önzáró anyák vagy csavarrögzítő a rögzítőcsavarokon.
+Bueno en un bastidor que vibra: tuercas autoblocantes de nailon o fijador de roscas en los pernos de fijación.
+
+#7316
+Les goupilles ne font que positionner et empêcheraient le moteur de coulisser pour tendre la courroie ; elles ne serrent pas.
+Os pinos guia apenas posicionam e impediriam o motor de deslizar para tensionar a correia; eles não prendem.
+定位销只起定位作用,会阻止电机滑动来调整皮带张力;它们不能夹紧。
+Штифты лишь фиксируют положение и не дали бы двигателю скользить для натяжения ремня; они не зажимают.
+Kołki ustalające tylko ustalają położenie i uniemożliwiłyby przesuwanie silnika w celu napięcia pasa; nie dociskają.
+A illesztőcsapok csak helyeznek, és megakadályoznák a motor csúsztatását a szíjfeszítéshez; nem szorítanak.
+Los pasadores solo posicionan e impedirían que el motor se deslice para tensar la correa; no sujetan.
+
+#7317
+Un circlip retient des pièces sur un arbre, il ne peut pas maintenir un moteur.
+Um anel de retenção prende peças em um eixo, não consegue fixar um motor.
+卡簧用来把零件固定在轴上,不能固定电机。
+Стопорное кольцо удерживает детали на валу, оно не может удержать двигатель.
+Pierścień Segera mocuje części na wale, nie przytrzyma silnika.
+A seeger-gyűrű az alkatrészeket tartja a tengelyen, motort nem tud lerögzíteni.
+Un circlip sujeta piezas en un eje, no puede sujetar un motor.
+
+#7318
+Ingénieur automatismes / API
+Engenheiro de automação / CLP
+PLC / 自动化工程师
+Инженер по автоматизации / ПЛК
+Inżynier automatyk / PLC
+PLC / automatizálási mérnök
+Ingeniero de automatización / PLC
+
+#7319
+Niveau de cuve : 4-20 mA, mise à l'échelle et hystérésis (S7-1200)
+Nível do tanque: 4-20 mA, escalonamento e histerese (S7-1200)
+储罐液位:4-20 mA、量程换算与滞环(S7-1200)
+Уровень в баке: 4-20 mA, масштабирование и гистерезис (S7-1200)
+Poziom w zbiorniku: 4-20 mA, skalowanie i histereza (S7-1200)
+Tartályszint: 4-20 mA, skálázás és hiszterézis (S7-1200)
+Nivel de depósito: 4-20 mA, escalado e histéresis (S7-1200)
+
+#7320
+Une pompe remplit une cuve de 200 L que vide une vanne d'utilisation. Le transmetteur de niveau 2 fils B1 (4-20 mA) est lu par l'entrée 0-10 V AI0 à travers un shunt de 500 Ω nommé R1, de sorte que 4-20 mA devient 2-10 V. Le programme ladder le met à l'échelle avec un zéro vivant (SCALE -25..100 %), fait tourner la pompe entre 30 % et 80 % (hystérésis), détecte une boucle coupée sous 3.6 mA, et dispose d'un flotteur très haut câblé et d'une protection de surcharge. Après une coupure de courant, rien ne redémarre avant Start.
+Uma bomba enche um tanque de 200 L que uma válvula de consumo esvazia. O transmissor de nível de 2 fios B1 (4-20 mA) é lido pela entrada de 0-10 V AI0 por meio de um resistor shunt de 500 Ω chamado R1, de modo que 4-20 mA vira 2-10 V. O ladder o escalona com um zero vivo (SCALE -25..100 %), liga a bomba entre 30 % e 80 % (histerese), detecta laço rompido abaixo de 3.6 mA e tem uma boia de nível muito alto cabeada e proteção de sobrecarga. Após uma queda de energia, nada reinicia até o Start.
+一台泵向 200 L 储罐注水,用户阀门将罐排空。2 线制液位变送器 B1(4-20 mA)通过 500 Ω 分流电阻 R1 接入 0-10 V 输入 AI0,因此 4-20 mA 变为 2-10 V。梯形图用活零点进行量程换算(SCALE -25..100 %),泵在 30 % 与 80 % 之间运行(滞环),在低于 3.6 mA 时检测断线,并配有硬接线的高高液位浮球和过载保护。断电后,在按下 Start 之前不会自动重启。
+Насос наполняет бак на 200 L, который опорожняет потребительский клапан. 2-проводный датчик уровня B1 (4-20 mA) считывается входом 0-10 V AI0 через шунт 500 Ω с именем R1, поэтому 4-20 mA превращается в 2-10 V. Релейная схема масштабирует сигнал с живым нулём (SCALE -25..100 %), включает насос между 30 % и 80 % (гистерезис), обнаруживает обрыв контура ниже 3.6 mA и имеет аппаратно подключённый поплавок высокого-высокого уровня и защиту от перегрузки. После пропадания питания ничего не запускается до нажатия Start.
+Pompa napełnia zbiornik 200 L, który opróżnia zawór odbioru. Dwuprzewodowy przetwornik poziomu B1 (4-20 mA) jest odczytywany przez wejście 0-10 V AI0 przez rezystor bocznikujący 500 Ω o nazwie R1, więc 4-20 mA staje się 2-10 V. Program drabinkowy skaluje sygnał z żywym zerem (SCALE -25..100 %), uruchamia pompę między 30 % a 80 % (histereza), wykrywa przerwę w pętli poniżej 3.6 mA i ma sprzętowo połączony pływak poziomu bardzo wysokiego oraz zabezpieczenie przeciążeniowe. Po zaniku zasilania nic nie rusza, dopóki nie zostanie wciśnięty Start.
+Egy szivattyú 200 L-es tartályt tölt, amelyet egy fogyasztói szelep ürít. A 2 vezetékes B1 szinttávadót (4-20 mA) a 0-10 V-os AI0 bemenet olvassa az 500 Ω-os söntellenálláson át, amelynek neve R1, így a 4-20 mA 2-10 V lesz. A létradiagram élő nullával skálázza (SCALE -25..100 %), a szivattyút 30 % és 80 % között járatja (hiszterézis), 3.6 mA alatt hurokszakadást érzékel, és vezetékezett magas-magas úszókapcsolóval és túláram-védelemmel rendelkezik. Áramkimaradás után semmi nem indul újra a Start megnyomásáig.
+Una bomba llena un depósito de 200 L que una válvula de consumo vacía. El transmisor de nivel de 2 hilos B1 (4-20 mA) lo lee la entrada de 0-10 V AI0 a través de una resistencia shunt de 500 Ω llamada R1, así que 4-20 mA se convierte en 2-10 V. El ladder lo escala con un cero vivo (SCALE -25..100 %), hace funcionar la bomba entre 30 % y 80 % (histéresis), detecta lazo roto por debajo de 3.6 mA y tiene un flotador de nivel muy alto cableado y protección de sobrecarga. Tras un corte de energía, nada rearranca hasta pulsar Start.
+
+#7321
+Conectez Q1 et F1, appuyez sur S1 (Start). Calcul à la main à 50 % : I = 4 + 16 × 0.5 = 12 mA ; AI0 = 12 mA × 497.5 Ω (500 Ω en parallèle avec l'entrée de 100 kΩ) = 5.97 V ; IW64 = 5.97 / 10 × 27648 = 16506 ; MW10 = -25 + 16506 / 27648 × 125 = 49.6 → 50 %. Mesurez AI0 par rapport à M avec le multimètre et comparez avec la table de visualisation.
+Ligue Q1 e F1, pressione S1 (Start). Cálculo manual a 50 %: I = 4 + 16 × 0.5 = 12 mA; AI0 = 12 mA × 497.5 Ω (500 Ω em paralelo com a entrada de 100 kΩ) = 5.97 V; IW64 = 5.97 / 10 × 27648 = 16506; MW10 = -25 + 16506 / 27648 × 125 = 49.6 → 50 %. Meça AI0 em relação a M com o multímetro e compare com a tabela de observação.
+合上 Q1 和 F1,按下 S1(Start)。50 % 时手算:I = 4 + 16 × 0.5 = 12 mA;AI0 = 12 mA × 497.5 Ω(500 Ω 与 100 kΩ 输入并联)= 5.97 V;IW64 = 5.97 / 10 × 27648 = 16506;MW10 = -25 + 16506 / 27648 × 125 = 49.6 → 50 %。用万用表测量 AI0 对 M 的电压,并与监控表比较。
+Включите Q1 и F1, нажмите S1 (Start). Ручной расчёт при 50 %: I = 4 + 16 × 0.5 = 12 mA; AI0 = 12 mA × 497.5 Ω (500 Ω параллельно входу 100 kΩ) = 5.97 V; IW64 = 5.97 / 10 × 27648 = 16506; MW10 = -25 + 16506 / 27648 × 125 = 49.6 → 50 %. Измерьте мультиметром AI0 относительно M и сравните с таблицей наблюдения.
+Włącz Q1 i F1, naciśnij S1 (Start). Obliczenie ręczne przy 50 %: I = 4 + 16 × 0.5 = 12 mA; AI0 = 12 mA × 497.5 Ω (500 Ω równolegle z wejściem 100 kΩ) = 5.97 V; IW64 = 5.97 / 10 × 27648 = 16506; MW10 = -25 + 16506 / 27648 × 125 = 49.6 → 50 %. Zmierz miernikiem AI0 względem M i porównaj z tabelą obserwacji.
+Kapcsold be a Q1-et és az F1-et, nyomd meg az S1-et (Start). Kézi számítás 50 %-nál: I = 4 + 16 × 0.5 = 12 mA; AI0 = 12 mA × 497.5 Ω (500 Ω párhuzamosan a 100 kΩ-os bemenettel) = 5.97 V; IW64 = 5.97 / 10 × 27648 = 16506; MW10 = -25 + 16506 / 27648 × 125 = 49.6 → 50 %. Mérd meg az AI0-t az M-hez képest a műszerrel, és hasonlítsd össze a megfigyelő táblával.
+Conecta Q1 y F1, pulsa S1 (Start). Cálculo a mano al 50 %: I = 4 + 16 × 0.5 = 12 mA; AI0 = 12 mA × 497.5 Ω (500 Ω en paralelo con la entrada de 100 kΩ) = 5.97 V; IW64 = 5.97 / 10 × 27648 = 16506; MW10 = -25 + 16506 / 27648 × 125 = 49.6 → 50 %. Mide AI0 respecto a M con el polímetro y compáralo con la tabla de observación.
+
+#7322
+Pourquoi -25..100 dans SCALE ? 4 mA = 2 V = 5530 incréments doivent donner 0 % : (100 - lo) × 5530 / 27648 = -lo donne lo = -25. À 20 mA l'affichage indique 99 %, et non 100 % : l'entrée de 100 kΩ en parallèle ramène le shunt à 497.5 Ω (0.5 % trop bas). Quelle valeur de shunt donnerait exactement 10 V ?
+Por que -25..100 em SCALE? 4 mA = 2 V = 5530 contagens devem dar 0 %: (100 - lo) × 5530 / 27648 = -lo resulta em lo = -25. Em 20 mA o display mostra 99 %, não 100 %: a entrada de 100 kΩ em paralelo faz o shunt valer 497.5 Ω (0.5 % abaixo). Que valor de shunt daria exatamente 10 V?
+SCALE 中为什么是 -25..100?4 mA = 2 V = 5530 计数必须对应 0 %:(100 - lo) × 5530 / 27648 = -lo 得出 lo = -25。20 mA 时显示 99 %,而不是 100 %:并联的 100 kΩ 输入使分流电阻变为 497.5 Ω(偏低 0.5 %)。多大的分流电阻才能正好得到 10 V?
+Почему в SCALE значения -25..100? 4 mA = 2 V = 5530 отсчётов должны соответствовать 0 %: (100 - lo) × 5530 / 27648 = -lo даёт lo = -25. При 20 mA на дисплее 99 %, а не 100 %: параллельный вход 100 kΩ делает шунт равным 497.5 Ω (на 0.5 % ниже). Какое сопротивление шунта даст ровно 10 V?
+Dlaczego w SCALE jest -25..100? 4 mA = 2 V = 5530 działek musi dawać 0 %: (100 - lo) × 5530 / 27648 = -lo daje lo = -25. Przy 20 mA wyświetlacz pokazuje 99 %, a nie 100 %: równoległe wejście 100 kΩ sprawia, że bocznik ma 497.5 Ω (o 0.5 % mniej). Jaka wartość bocznika dałaby dokładnie 10 V?
+Miért -25..100 a SCALE-ben? 4 mA = 2 V = 5530 számláló értéknek 0 %-ot kell adnia: (100 - lo) × 5530 / 27648 = -lo megoldása lo = -25. 20 mA-nél a kijelző 99 %-ot mutat, nem 100 %-ot: a párhuzamos 100 kΩ-os bemenet a söntöt 497.5 Ω-ra csökkenti (0.5 %-kal alacsonyabb). Mekkora sönt adna pontosan 10 V-ot?
+¿Por qué -25..100 en SCALE? 4 mA = 2 V = 5530 cuentas deben dar 0 %: (100 - lo) × 5530 / 27648 = -lo da lo = -25. A 20 mA la pantalla muestra 99 %, no 100 %: la entrada de 100 kΩ en paralelo deja el shunt en 497.5 Ω (0.5 % por debajo). ¿Qué valor de shunt daría exactamente 10 V?
+
+#7323
+Hystérésis : laissez tourner. La pompe démarre à 30 % ou moins et s'arrête à 80 % ou plus ; entre les deux elle garde son état précédent (SET / RESET de M0.2). Notez les niveaux de démarrage et d'arrêt : attendez-vous à MW10 = 30 % et 80 %, alors que le dessin de la cuve indique environ 30.8 % et 80.1 % (le shunt lit 0.5 % trop bas et MW10 est arrondi au % entier). Que se passe-t-il pour le contacteur si les niveaux de démarrage et d'arrêt étaient identiques ?
+Histerese: deixe rodar. A bomba parte em 30 % ou menos e para em 80 % ou mais; entre os dois ela mantém o que estava fazendo (SET / RESET de M0.2). Anote os níveis de partida e parada: espere MW10 = 30 % e 80 %, enquanto o desenho do tanque mostra cerca de 30.8 % e 80.1 % (o shunt lê 0.5 % abaixo e MW10 é arredondado para % inteiro). O que acontece com o contator se os níveis de partida e parada fossem iguais?
+滞环:让它运行。泵在 30 % 或以下启动,在 80 % 或以上停止;两者之间保持原有状态(M0.2 的 SET / RESET)。记下启动和停止液位:预期 MW10 = 30 % 和 80 %,而储罐图示约为 30.8 % 和 80.1 %(分流电阻读数偏低 0.5 %,且 MW10 四舍五入为整数 %)。如果启动和停止液位相同,接触器会怎样?
+Гистерезис: дайте поработать. Насос включается при 30 % или ниже и останавливается при 80 % или выше; между ними он сохраняет прежнее состояние (SET / RESET M0.2). Запишите уровни пуска и останова: ожидайте MW10 = 30 % и 80 %, тогда как на рисунке бака около 30.8 % и 80.1 % (шунт даёт показание на 0.5 % ниже, а MW10 округляется до целых %). Что произойдёт с контактором, если уровни пуска и останова совпадут?
+Histereza: pozwól pracować. Pompa startuje przy 30 % lub mniej i zatrzymuje się przy 80 % lub więcej; pomiędzy nimi zachowuje poprzedni stan (SET / RESET M0.2). Zapisz poziomy startu i stopu: spodziewaj się MW10 = 30 % i 80 %, podczas gdy rysunek zbiornika pokazuje około 30.8 % i 80.1 % (bocznik odczytuje o 0.5 % mniej, a MW10 jest zaokrąglone do pełnych %). Co stanie się ze stycznikiem, gdyby poziomy startu i stopu były takie same?
+Hiszterézis: hagyd futni. A szivattyú 30 % vagy az alatt indul, és 80 % vagy afelett áll le; a kettő között megtartja az előző állapotát (M0.2 SET / RESET). Jegyezd fel az indítási és leállítási szinteket: MW10 = 30 % és 80 % várható, miközben a tartály rajza kb. 30.8 %-ot és 80.1 %-ot mutat (a sönt 0.5 %-kal kevesebbet olvas, és az MW10 egész %-ra van kerekítve). Mi történne a mágneskapcsolóval, ha az indítási és a leállítási szint azonos lenne?
+Histéresis: déjalo funcionar. La bomba arranca al 30 % o menos y para al 80 % o más; entre ambos mantiene lo que estaba haciendo (SET / RESET de M0.2). Anota los niveles de arranque y parada: espera MW10 = 30 % y 80 %, mientras que el dibujo del depósito muestra unos 30.8 % y 80.1 % (el shunt lee 0.5 % por debajo y MW10 se redondea a % entero). ¿Qué le pasa al contactor si los niveles de arranque y parada fueran iguales?
+
+#7324
+Boucle coupée : donnez à B1 le défaut « Dead (0 mA) ». 0 mA donne -25 % : sans la surveillance, la pompe verrait « cuve vide » et remplirait jusqu'à LSHH. Attendu : MW10 = -25, après 1 s le défaut est mémorisé (M0.1), la pompe s'arrête et H2 s'allume. Essayez ensuite « Stuck at 3.8 mA » : MW10 = -1 %, pas de défaut (NAMUR NE 43 : seul ce qui est sous 3.6 mA est une défaillance).
+Laço rompido: dê a B1 a falha "Dead (0 mA)". 0 mA lê -25 %: sem a verificação a bomba veria "tanque vazio" e encheria até o LSHH. Esperado: MW10 = -25, após 1 s a falha é travada (M0.1), a bomba para e H2 acende. Depois tente "Stuck at 3.8 mA": MW10 = -1 %, sem falha (NAMUR NE 43: só abaixo de 3.6 mA é falha).
+断线:给 B1 设置故障 "Dead (0 mA)"。0 mA 读数为 -25 %:如果没有这项检测,泵会认为"罐空"并一直注水直到 LSHH。预期:MW10 = -25,1 s 后故障被锁存(M0.1),泵停止,H2 亮起。然后尝试 "Stuck at 3.8 mA":MW10 = -1 %,无故障(NAMUR NE 43:只有低于 3.6 mA 才算故障)。
+Обрыв контура: задайте для B1 неисправность "Dead (0 mA)". 0 mA читается как -25 %: без этой проверки насос увидел бы "бак пуст" и наполнял бы до LSHH. Ожидайте: MW10 = -25, через 1 s неисправность запоминается (M0.1), насос останавливается и загорается H2. Затем попробуйте "Stuck at 3.8 mA": MW10 = -1 %, неисправности нет (NAMUR NE 43: отказом считается только ток ниже 3.6 mA).
+Przerwana pętla: ustaw w B1 usterkę "Dead (0 mA)". 0 mA odczytuje się jako -25 %: bez tej kontroli pompa zobaczyłaby "zbiornik pusty" i napełniała do LSHH. Oczekiwany wynik: MW10 = -25, po 1 s usterka zostaje zatrzaśnięta (M0.1), pompa staje i zapala się H2. Następnie spróbuj "Stuck at 3.8 mA": MW10 = -1 %, brak usterki (NAMUR NE 43: awarią jest tylko poniżej 3.6 mA).
+Hurokszakadás: állítsd be a B1-en a "Dead (0 mA)" hibát. A 0 mA értéke -25 %: az ellenőrzés nélkül a szivattyú "üres tartályt" látna, és az LSHH-ig töltene. Várt eredmény: MW10 = -25, 1 s után a hiba megmarad (M0.1), a szivattyú leáll és a H2 kigyullad. Ezután próbáld ki a "Stuck at 3.8 mA" hibát: MW10 = -1 %, nincs hiba (NAMUR NE 43: csak 3.6 mA alatt számít hibának).
+Lazo roto: da a B1 la avería "Dead (0 mA)". 0 mA se lee como -25 %: sin la comprobación la bomba vería "depósito vacío" y llenaría hasta LSHH. Esperado: MW10 = -25, tras 1 s el fallo se enclava (M0.1), la bomba para y H2 se enciende. Después prueba "Stuck at 3.8 mA": MW10 = -1 %, sin fallo (NAMUR NE 43: solo por debajo de 3.6 mA es un fallo).
+
+#7325
+Réparez B1 (défaut None), appuyez une fois sur S1 : le défaut est acquitté (H2 éteint). Appuyez de nouveau sur S1 : la pompe redémarre. Pourquoi deux appuis ? Lisez les réseaux 4 et 6 du programme ladder.
+Conserte B1 (falha None), pressione S1 uma vez: a falha é rearmada (H2 apaga). Pressione S1 de novo: a bomba volta a funcionar. Por que dois toques? Leia as redes 4 e 6 do ladder.
+修复 B1(故障 None),按一次 S1:故障复位(H2 熄灭)。再按一次 S1:泵再次运行。为什么要按两次?阅读梯形图中的网络 4 和 6。
+Устраните неисправность B1 (fault None), нажмите S1 один раз: неисправность сбрасывается (H2 гаснет). Нажмите S1 ещё раз: насос снова работает. Почему два нажатия? Прочитайте цепи 4 и 6 в релейной схеме.
+Napraw B1 (usterka None), naciśnij S1 raz: usterka zostaje skasowana (H2 gaśnie). Naciśnij S1 ponownie: pompa znów pracuje. Dlaczego dwa naciśnięcia? Przeczytaj szczeble 4 i 6 w programie drabinkowym.
+Javítsd a B1-et (hiba None), nyomd meg egyszer az S1-et: a hiba törlődik (H2 kialszik). Nyomd meg újra az S1-et: a szivattyú újra jár. Miért kell kétszer megnyomni? Olvasd el a létradiagram 4. és 6. hálózatát.
+Repara B1 (fallo None), pulsa S1 una vez: el fallo se rearma (H2 se apaga). Pulsa S1 otra vez: la bomba vuelve a funcionar. ¿Por qué dos pulsaciones? Lee las redes 4 y 6 del ladder.
+
+#7326
+Coupure de courant : avec la pompe en marche, coupez F1 pendant 2 s puis remettez-le. Attendu : la CPU fait un redémarrage à chaud, les bits M sont effacés, la pompe reste à l'arrêt et H1 est éteint jusqu'à ce que vous appuyiez sur S1 (pas de redémarrage inattendu, IEC 60204-1).
+Queda de energia: com a bomba funcionando, desligue F1 por 2 s e ligue de novo. Esperado: a CPU faz um reinício a quente, os bits M são limpos, a bomba permanece parada e H1 fica apagado até você pressionar S1 (sem reinício inesperado, IEC 60204-1).
+断电:泵运行时,将 F1 断开 2 s 再合上。预期:CPU 进行热重启,M 位被清除,泵保持停止,H1 熄灭,直到按下 S1(不会意外重启,IEC 60204-1)。
+Пропадание питания: при работающем насосе выключите F1 на 2 s и включите снова. Ожидайте: ЦП выполняет тёплый перезапуск, M-биты сбрасываются, насос остаётся выключенным, а H1 не горит, пока вы не нажмёте S1 (без неожиданного перезапуска, IEC 60204-1).
+Zanik zasilania: przy pracującej pompie wyłącz F1 na 2 s i włącz ponownie. Oczekiwany wynik: CPU wykonuje restart ciepły, bity M są czyszczone, pompa pozostaje wyłączona, a H1 nie świeci, dopóki nie naciśniesz S1 (brak niespodziewanego ponownego uruchomienia, IEC 60204-1).
+Áramkimaradás: járó szivattyúnál kapcsold ki az F1-et 2 s-ra, majd vissza. Várt eredmény: a CPU melegindítást végez, az M bitek törlődnek, a szivattyú áll marad, és a H1 nem világít, amíg meg nem nyomod az S1-et (nincs váratlan újraindulás, IEC 60204-1).
+Corte de energía: con la bomba en marcha, apaga F1 durante 2 s y vuelve a encenderlo. Esperado: la CPU hace un rearranque en caliente, los bits M se borran, la bomba sigue parada y H1 está apagado hasta que pulses S1 (sin rearranque inesperado, IEC 60204-1).
+
+#7327
+Protection câblée : fermez V1 et lancez la pompe à partir d'un niveau bas. Si l'automate laissait la pompe en marche, le flotteur LSHH1 (NF, câblé sur I0.3) s'ouvrirait à 95 % ; ici le programme l'arrête à 80 %. Donnez à LSHH1 un fil coupé (supprimez le fil vers I0.3) : le défaut est mémorisé immédiatement (sécurité positive, NF).
+Proteção cabeada: feche V1 e coloque a bomba para funcionar a partir de um nível baixo. Se o CLP mantivesse a bomba ligada, a boia LSHH1 (NF, ligada em I0.3) abriria em 95 %; aqui o programa a desliga em 80 %. Dê a LSHH1 um fio rompido (apague o fio para I0.3): a falha é travada na hora (falha segura, NF).
+硬接线保护:关闭 V1,并从低液位让泵运行。如果 PLC 一直让泵运行,浮球 LSHH1(常闭,接 I0.3)会在 95 % 时断开;这里程序在 80 % 时就将其停止。给 LSHH1 设置断线(删除通往 I0.3 的导线):故障立即被锁存(故障安全,常闭)。
+Аппаратная защита: закройте V1 и запустите насос с низкого уровня. Если бы ПЛК оставил насос включённым, поплавок LSHH1 (NC, подключён к I0.3) разомкнулся бы при 95 %; здесь программа останавливает насос при 80 %. Создайте для LSHH1 обрыв провода (удалите провод к I0.3): неисправность запоминается сразу (отказобезопасность, NC).
+Zabezpieczenie sprzętowe: zamknij V1 i uruchom pompę z niskiego poziomu. Gdyby sterownik zostawił pompę włączoną, pływak LSHH1 (NC, podłączony do I0.3) otworzyłby się przy 95 %; tutaj program zatrzymuje ją przy 80 %. Zrób w LSHH1 przerwę w przewodzie (usuń przewód do I0.3): usterka zostaje zatrzaśnięta od razu (bezpieczne uszkodzenie, NC).
+Huzalozott védelem: zárd el a V1-et, és indítsd el a szivattyút alacsony szintről. Ha a PLC bekapcsolva hagyná a szivattyút, az LSHH1 úszó (NC, az I0.3-ra kötve) 95 %-nál nyitna; itt a program 80 %-nál leállítja. Adj az LSHH1-nek vezetékszakadást (töröld az I0.3-ra menő vezetéket): a hiba azonnal megmarad (hibabiztos, NC).
+Protección cableada: cierra V1 y pon la bomba en marcha desde un nivel bajo. Si el PLC mantuviera la bomba encendida, el flotador LSHH1 (NC, cableado a I0.3) se abriría al 95 %; aquí el programa la para al 80 %. Dale a LSHH1 un cable roto (borra el cable a I0.3): el fallo se enclava al instante (fallo seguro, NC).
+
+#7328
+Onglet Programmation : appuyez sur « S7-1200 code ». Trouvez NORM_X / SCALE_X avec MIN -25.0 et le R_TRIG du bouton Start. Téléchargez la table des variables : MW10 est un Int à %MW10.
+Aba Programação: pressione "S7-1200 code". Encontre NORM_X / SCALE_X com MIN -25.0 e o R_TRIG do botão Start. Baixe a tabela de tags: MW10 é um Int em %MW10.
+编程标签页:点击 "S7-1200 code"。找到 MIN 为 -25.0 的 NORM_X / SCALE_X 以及 Start 按钮的 R_TRIG。下载变量表:MW10 是位于 %MW10 的 Int。
+Вкладка программирования: нажмите "S7-1200 code". Найдите NORM_X / SCALE_X с MIN -25.0 и R_TRIG кнопки Start. Скачайте таблицу тегов: MW10 это Int по адресу %MW10.
+Zakładka programowania: naciśnij "S7-1200 code". Znajdź NORM_X / SCALE_X z MIN -25.0 oraz R_TRIG przycisku Start. Pobierz tabelę zmiennych: MW10 to Int pod adresem %MW10.
+Programozás fül: nyomd meg az "S7-1200 code" gombot. Keresd meg a NORM_X / SCALE_X blokkot MIN -25.0 értékkel és a Start gomb R_TRIG-jét. Töltsd le a változótáblát: az MW10 egy Int a %MW10 címen.
+Pestaña de programación: pulsa "S7-1200 code". Busca NORM_X / SCALE_X con MIN -25.0 y el R_TRIG del pulsador Start. Descarga la tabla de variables: MW10 es un Int en %MW10.
+
+#7329
+Pompes service / secours : alternance et basculement (S7-1200)
+Bombas principal / reserva: alternância e comutação (S7-1200)
+主备泵:轮换与切换(S7-1200)
+Рабочий / резервный насосы: чередование и переключение (S7-1200)
+Pompy pracująca / rezerwowa: przemienność i przełączanie (S7-1200)
+Üzemi / tartalék szivattyúk: váltakoztatás és átkapcsolás (S7-1200)
+Bombas de servicio / reserva: alternancia y conmutación (S7-1200)
+
+#7330
+Deux pompes identiques de 1.5 kW, l'une en service et l'autre en secours, fonctionnent sur un signal de demande (S3, comme un pressostat). À chaque nouvelle demande, la CPU choisit la pompe ayant le moins d'heures de marche, afin que les deux s'usent pareillement. Si la pompe en marche déclenche (surcharge) ou si son contacteur ne confirme pas, la pompe de secours prend le relais immédiatement et le voyant de défaut s'allume. Le temps de marche est compté en secondes en mémoire rémanente, donc une coupure de courant ne le perd pas.
+Duas bombas idênticas de 1.5 kW, uma principal e uma reserva, funcionam por um sinal de demanda (S3, como um pressostato). A cada nova demanda a CPU escolhe a bomba com menos tempo de operação, para que as duas se desgastem igualmente. Se a bomba em operação desarmar (sobrecarga) ou se o contator dela não confirmar, a reserva assume imediatamente e a lâmpada de falha acende. O tempo de operação é contado em segundos em memória retentiva, então uma queda de energia não o perde.
+两台相同的 1.5 kW 泵,一台工作、一台备用,按需求信号(S3,类似压力开关)运行。每次出现新的需求时,CPU 选择运行时间较少的泵,使两台磨损均匀。如果运行中的泵跳闸(过载)或其接触器没有反馈确认,备用泵立即接替,故障灯亮起。运行时间以秒为单位保存在保持性存储器中,因此断电不会丢失。
+Два одинаковых насоса по 1.5 kW, один рабочий и один резервный, работают по сигналу потребности (S3, как реле давления). При каждой новой потребности ЦП выбирает насос с меньшей наработкой, чтобы оба изнашивались одинаково. Если работающий насос отключается (перегрузка) или его контактор не подтверждает включение, резервный сразу берёт нагрузку на себя и загорается лампа неисправности. Наработка считается в секундах в энергонезависимой памяти, поэтому при пропадании питания не теряется.
+Dwie identyczne pompy 1.5 kW, jedna pracująca i jedna rezerwowa, działają na sygnał zapotrzebowania (S3, jak presostat). Przy każdym nowym zapotrzebowaniu CPU wybiera pompę z krótszym czasem pracy, aby obie zużywały się równomiernie. Jeśli pracująca pompa wyłączy się (przeciążenie) lub jej stycznik nie potwierdzi załączenia, pompa rezerwowa natychmiast przejmuje pracę i zapala się lampka usterki. Czas pracy jest liczony w sekundach w pamięci podtrzymywanej, więc zanik zasilania go nie kasuje.
+Két egyforma 1.5 kW-os szivattyú, az egyik üzemi, a másik tartalék, igényjel (S3, mint egy nyomáskapcsoló) alapján működik. Minden új igénynél a CPU a kevesebb üzemidőt futott szivattyút választja, így mindkettő egyformán kopik. Ha a járó szivattyú kioldja a védelmet (túláram), vagy a mágneskapcsolója nem jelez vissza, a tartalék azonnal átveszi a helyét, és a hibajelző lámpa kigyullad. Az üzemidőt másodpercben számolja a megőrzött memóriában, így áramkimaradás sem veszti el.
+Dos bombas idénticas de 1.5 kW, una de servicio y otra de reserva, funcionan con una señal de demanda (S3, como un presostato). En cada nueva demanda la CPU elige la bomba con menos tiempo de marcha, de modo que ambas se desgastan por igual. Si la bomba en marcha dispara (sobrecarga) o su contactor no confirma, la de reserva toma el relevo de inmediato y se enciende la lámpara de fallo. El tiempo de marcha se cuenta en segundos en memoria remanente, así que un corte de energía no lo pierde.
+
+#7331
+Conectez Q1, Q2 et F1, appuyez sur S1 (Start), mettez S3 (Demande) sur marche. Les deux temps de marche sont à 0 et 0 <= 0, donc P1 (KM1, H1) démarre.
+Ligue Q1, Q2 e F1, pressione S1 (Start), ligue S3 (Demanda). Os dois tempos de operação são 0 e 0 <= 0, então P1 (KM1, H1) parte.
+合上 Q1、Q2 和 F1,按下 S1(Start),接通 S3(需求)。两个运行时间均为 0,且 0 <= 0,因此 P1(KM1、H1)启动。
+Включите Q1, Q2 и F1, нажмите S1 (Start), включите S3 (Потребность). Обе наработки равны 0, и 0 <= 0, поэтому запускается P1 (KM1, H1).
+Włącz Q1, Q2 i F1, naciśnij S1 (Start), włącz S3 (Zapotrzebowanie). Oba czasy pracy wynoszą 0 i 0 <= 0, więc startuje P1 (KM1, H1).
+Kapcsold be a Q1-et, a Q2-t és az F1-et, nyomd meg az S1-et (Start), kapcsold be az S3-at (Igény). Mindkét üzemidő 0, és 0 <= 0, ezért a P1 (KM1, H1) indul.
+Conecta Q1, Q2 y F1, pulsa S1 (Start), activa S3 (Demanda). Ambos tiempos de marcha son 0 y 0 <= 0, así que arranca P1 (KM1, H1).
+
+#7332
+Laissez tourner P1 pendant 60 s et lisez MW0 dans la table de visualisation. Attendu : 57, pas 60 : la temporisation de 1 s se remet à zéro un cycle plus tard, donc un comptage prend 1 s + 50 ms (60 / 1.05 = 57). Sur une vraie CPU, comptez avec le bit mémento d'horloge à 1 Hz (front montant) et l'erreur disparaît.
+Deixe P1 funcionar por 60 s e leia MW0 na tabela de observação. Esperado: 57, não 60: o temporizador de 1 s se reinicia um ciclo depois, então uma contagem leva 1 s + 50 ms (60 / 1.05 = 57). Em uma CPU real, conte com o bit de memória de clock de 1 Hz (borda de subida) e o erro some.
+让 P1 运行 60 s,并在监控表中读取 MW0。预期为 57,而不是 60:1 s 定时器在一个扫描周期后才自行复位,所以一次计数需要 1 s + 50 ms(60 / 1.05 = 57)。在真实 CPU 上,用 1 Hz 时钟存储位(上升沿)计数,误差就消失了。
+Дайте P1 поработать 60 s и считайте MW0 в таблице наблюдения. Ожидайте 57, а не 60: таймер 1 s сбрасывается сам лишь через один цикл, поэтому один отсчёт занимает 1 s + 50 ms (60 / 1.05 = 57). На реальном ЦП считайте по тактовому биту памяти 1 Hz (передний фронт), и ошибка исчезнет.
+Pozwól P1 pracować 60 s i odczytaj MW0 w tabeli obserwacji. Oczekiwany wynik: 57, a nie 60: timer 1 s resetuje się dopiero cykl później, więc jedno zliczenie trwa 1 s + 50 ms (60 / 1.05 = 57). Na prawdziwym CPU zliczaj bitem pamięci zegarowej 1 Hz (zbocze narastające), a błąd zniknie.
+Hagyd járni a P1-et 60 s-ig, és olvasd le az MW0-t a megfigyelő táblában. Várt érték: 57, nem 60: az 1 s-os időzítő egy ciklussal később nullázza magát, így egy számlálás 1 s + 50 ms (60 / 1.05 = 57). Valódi CPU-n számolj az 1 Hz-es órajel memóriabittel (felfutó él), és a hiba megszűnik.
+Deja funcionar P1 durante 60 s y lee MW0 en la tabla de observación. Esperado: 57, no 60: el temporizador de 1 s se reinicia un ciclo después, así que una cuenta tarda 1 s + 50 ms (60 / 1.05 = 57). En una CPU real cuenta con el bit de marca de ciclo de 1 Hz (flanco ascendente) y el error desaparece.
+
+#7333
+Coupez S3, puis remettez-le. MW0 = 57 > MW2 = 0, donc cette fois P2 (KM2, H2) démarre. Faites-la tourner 60 s (MW2 = 57), puis une nouvelle demande redémarre P1 (57 <= 57).
+Desligue S3 e ligue de novo. MW0 = 57 > MW2 = 0, então desta vez P2 (KM2, H2) parte. Deixe-a rodar 60 s (MW2 = 57), e então uma nova demanda parte P1 de novo (57 <= 57).
+断开 S3,再重新接通。MW0 = 57 > MW2 = 0,所以这次启动 P2(KM2、H2)。让它运行 60 s(MW2 = 57),之后新的需求会再次启动 P1(57 <= 57)。
+Выключите S3, затем включите снова. MW0 = 57 > MW2 = 0, поэтому на этот раз запускается P2 (KM2, H2). Дайте ей поработать 60 s (MW2 = 57), после чего новая потребность снова запустит P1 (57 <= 57).
+Wyłącz S3, a potem włącz ponownie. MW0 = 57 > MW2 = 0, więc tym razem startuje P2 (KM2, H2). Pozwól jej pracować 60 s (MW2 = 57), a nowe zapotrzebowanie znów uruchomi P1 (57 <= 57).
+Kapcsold ki az S3-at, majd újra be. MW0 = 57 > MW2 = 0, ezért most a P2 (KM2, H2) indul. Járasd 60 s-ig (MW2 = 57), majd egy új igény ismét a P1-et indítja (57 <= 57).
+Apaga S3 y vuelve a encenderlo. MW0 = 57 > MW2 = 0, así que esta vez arranca P2 (KM2, H2). Déjala funcionar 60 s (MW2 = 57), y una nueva demanda arranca P1 otra vez (57 <= 57).
+
+#7334
+Basculement sur surcharge : pendant que P1 tourne, donnez à M1 le défaut « Rotor seized ». Le rotor bloqué absorbe environ 19 A, soit 6 x le réglage de 3.2 A de F2 : un relais thermique de classe 10 déclenche en environ 10 s et 97-98 ferme I0.3. Attendu en un cycle : KM1 coupé, KM2 enclenché, H3 (défaut) allumé. Effacez le défaut, réarmez F2 (cliquez dessus), appuyez sur S1 : H3 s'éteint. Pourquoi Q1 / Q2 font-ils 10 A ? Un disjoncteur de 6 A déclencherait d'abord à 19 A, et l'automate ne verrait rien (pas de contact auxiliaire) : sur site, utilisez un disjoncteur moteur avec contact auxiliaire sur une entrée.
+Troca por sobrecarga: com P1 funcionando, dê a M1 a falha "Rotor seized". O rotor travado puxa cerca de 19 A, 6 x o ajuste de 3.2 A de F2: um relé de sobrecarga classe 10 desarma em cerca de 10 s e 97-98 fecha I0.3. Esperado em um ciclo: KM1 desliga, KM2 liga, H3 (falha) acende. Elimine a falha, rearme F2 (clique nele), pressione S1: H3 apaga. Por que Q1 / Q2 são de 10 A? Um disjuntor de 6 A desarmaria primeiro com 19 A, e o CLP não veria nada (sem contato auxiliar): em campo use um disjuntor-motor com contato auxiliar em uma entrada.
+过载切换:P1 运行时,给 M1 设置故障 "Rotor seized"。堵转转子电流约 19 A,是 F2 整定值 3.2 A 的 6 x:10 级过载继电器约 10 s 跳闸,97-98 触点闭合 I0.3。预期在一个扫描周期内:KM1 断开,KM2 接通,H3(故障)亮起。清除故障,复位 F2(点击它),按下 S1:H3 熄灭。为什么 Q1 / Q2 是 10 A?6 A 微型断路器会在 19 A 时先跳闸,而 PLC 什么也看不到(没有辅助触点):现场应使用带辅助触点并接入输入的电动机保护断路器。
+Переключение при перегрузке: пока работает P1, задайте для M1 неисправность "Rotor seized". Заблокированный ротор потребляет около 19 A, это 6 x уставки 3.2 A реле F2: тепловое реле класса 10 срабатывает примерно за 10 s, и 97-98 замыкает I0.3. Ожидайте в течение одного цикла: KM1 выключен, KM2 включён, H3 (неисправность) горит. Сбросьте неисправность, взведите F2 (нажмите на него), нажмите S1: H3 гаснет. Почему Q1 / Q2 на 10 A? Автомат на 6 A сработал бы первым при 19 A, а ПЛК ничего бы не увидел (нет вспомогательного контакта): на объекте используйте автомат защиты двигателя с вспомогательным контактом на входе.
+Przełączenie przy przeciążeniu: gdy pracuje P1, ustaw w M1 usterkę "Rotor seized". Zablokowany wirnik pobiera około 19 A, czyli 6 x nastawy 3.2 A przekaźnika F2: przekaźnik termiczny klasy 10 zadziała po około 10 s, a 97-98 zamyka I0.3. Oczekiwany wynik w jednym cyklu: KM1 wyłączony, KM2 włączony, H3 (usterka) świeci. Skasuj usterkę, zresetuj F2 (kliknij go), naciśnij S1: H3 gaśnie. Dlaczego Q1 / Q2 mają 10 A? Wyłącznik nadprądowy 6 A zadziałałby pierwszy przy 19 A, a sterownik nic by nie zobaczył (brak styku pomocniczego): w instalacji użyj wyłącznika silnikowego ze stykiem pomocniczym na wejściu.
+Átkapcsolás túláram esetén: amíg a P1 jár, adj az M1-nek "Rotor seized" hibát. A blokkolt forgórész kb. 19 A-t vesz fel, ez az F2 3.2 A-es beállításának 6 x-ese: egy 10-es osztályú túláramrelé kb. 10 s alatt old, és a 97-98 zárja az I0.3-at. Várt eredmény egy cikluson belül: KM1 ki, KM2 be, H3 (hiba) világít. Töröld a hibát, állítsd vissza az F2-t (kattints rá), nyomd meg az S1-et: a H3 kialszik. Miért 10 A-esek a Q1 / Q2? Egy 6 A-es kismegszakító 19 A-nél előbb oldana, és a PLC semmit sem látna (nincs segédérintkező): a helyszínen használj segédérintkezős motorvédő kapcsolót egy bemeneten.
+Cambio por sobrecarga: mientras P1 funciona, dale a M1 el fallo "Rotor seized". El rotor bloqueado consume unos 19 A, 6 x el ajuste de 3.2 A de F2: un relé de sobrecarga de clase 10 dispara en unos 10 s y 97-98 cierra I0.3. Esperado en un ciclo: KM1 apagado, KM2 encendido, H3 (fallo) encendido. Borra el fallo, rearma F2 (haz clic en él), pulsa S1: H3 se apaga. ¿Por qué Q1 / Q2 son de 10 A? Un magnetotérmico de 6 A dispararía antes a 19 A y el PLC no vería nada (sin contacto auxiliar): en obra usa un guardamotor con contacto auxiliar en una entrada.
+
+#7335
+Basculement sur contacteur mort : donnez à KM1 le défaut « Coil open circuit » et lancez une nouvelle demande avec P1 en tête. Q0.0 est actif mais KM1 13-14 ne confirme jamais : après 1 s (T3) P1 est en défaut et P2 démarre, environ 1 s après la demande.
+Troca por contator morto: dê a KM1 a falha "Coil open circuit" e inicie uma nova demanda com P1 como líder. Q0.0 está ligado, mas KM1 13-14 nunca confirma: após 1 s (T3) P1 entra em falha e P2 parte, cerca de 1 s após a demanda.
+接触器失效切换:给 KM1 设置故障 "Coil open circuit",并在 P1 为首台的情况下开始新的需求。Q0.0 已接通,但 KM1 13-14 始终没有确认:1 s(T3)后 P1 判为故障,P2 启动,约在需求后 1 s。
+Переключение при отказе контактора: задайте для KM1 неисправность "Coil open circuit" и начните новую потребность, когда P1 ведущий. Q0.0 включён, но KM1 13-14 так и не подтверждает: через 1 s (T3) P1 признаётся неисправным и запускается P2, примерно через 1 s после потребности.
+Przełączenie przy martwym styczniku: ustaw w KM1 usterkę "Coil open circuit" i wywołaj nowe zapotrzebowanie, gdy P1 jest wiodąca. Q0.0 jest włączone, ale KM1 13-14 nigdy nie potwierdza: po 1 s (T3) P1 jest w stanie usterki i startuje P2, około 1 s po zapotrzebowaniu.
+Átkapcsolás halott mágneskapcsolónál: adj a KM1-nek "Coil open circuit" hibát, és indíts új igényt úgy, hogy a P1 a vezető. A Q0.0 be van kapcsolva, de a KM1 13-14 sosem jelez vissza: 1 s (T3) után a P1 hibás, és a P2 indul, kb. 1 s-mal az igény után.
+Cambio por contactor muerto: dale a KM1 el fallo "Coil open circuit" e inicia una nueva demanda con P1 como principal. Q0.0 está activo pero KM1 13-14 nunca confirma: tras 1 s (T3) P1 queda en fallo y arranca P2, aproximadamente 1 s después de la demanda.
+
+#7336
+Coupure de courant : coupez F1 pendant 2 s puis remettez-le. Les temps de marche MW0 / MW2 sont conservés (MB0-MB3 rémanents, comme le réglage Retain du S7-1200) ; Automatic M10.0 est effacé, donc aucune pompe ne démarre avant que vous appuyiez sur S1.
+Queda de energia: desligue F1 por 2 s e ligue de novo. Os tempos de operação MW0 / MW2 permanecem (MB0-MB3 retentivos, como o ajuste Retain do S7-1200); Automatic M10.0 é limpo, então nenhuma bomba parte até você pressionar S1.
+断电:将 F1 断开 2 s 再合上。运行时间 MW0 / MW2 保持不变(MB0-MB3 为保持性,类似 S7-1200 的 Retain 设置);Automatic M10.0 被清除,因此在按下 S1 之前没有泵启动。
+Пропадание питания: выключите F1 на 2 s и включите снова. Наработки MW0 / MW2 сохраняются (энергонезависимые MB0-MB3, как настройка Retain в S7-1200); Automatic M10.0 сбрасывается, поэтому ни один насос не запускается, пока вы не нажмёте S1.
+Zanik zasilania: wyłącz F1 na 2 s i włącz ponownie. Czasy pracy MW0 / MW2 zostają zachowane (podtrzymywane MB0-MB3, jak ustawienie Retain w S7-1200); Automatic M10.0 zostaje skasowane, więc żadna pompa nie startuje, dopóki nie naciśniesz S1.
+Áramkimaradás: kapcsold ki az F1-et 2 s-ra, majd vissza. Az MW0 / MW2 üzemidők megmaradnak (megőrzött MB0-MB3, mint az S7-1200 Retain beállítása); az Automatic M10.0 törlődik, ezért egyik szivattyú sem indul, amíg meg nem nyomod az S1-et.
+Corte de energía: apaga F1 durante 2 s y vuelve a encenderlo. Los tiempos de marcha MW0 / MW2 se conservan (MB0-MB3 remanentes, como el ajuste Retain del S7-1200); Automatic M10.0 se borra, así que ninguna bomba arranca hasta que pulses S1.
+
+#7337
+Onglet Programmation, « S7-1200 code » et « TIA Portal » : trouvez la note de conversion sur Retain (octets mémento à partir de MB0 = 4) et le comptage du temps de marche sans CTU avec ADD. Pourquoi un Int (max 32767 s = 9 h) est-il trop petit pour de vraies heures de marche, et que prendriez-vous (DInt, ou compter en heures) ?
+Aba Programação, "S7-1200 code" e "TIA Portal": encontre a nota de conversão sobre Retain (bytes de memória a partir de MB0 = 4) e a contagem do tempo de operação sem CTU com ADD. Por que Int (máx. 32767 s = 9 h) é pequeno demais para horas de operação reais, e o que você usaria (DInt, ou contar em horas)?
+编程标签页,"S7-1200 code" 和 "TIA Portal":找到关于 Retain 的转换说明(从 MB0 起的存储字节 = 4)以及用 ADD 而非 CTU 的运行时间计数。为什么 Int(最大 32767 s = 9 h)对真实运行小时数来说太小?你会改用什么(DInt,或按小时计数)?
+Вкладка программирования, "S7-1200 code" и "TIA Portal": найдите примечание о преобразовании для Retain (байты памяти начиная с MB0 = 4) и подсчёт наработки без CTU с помощью ADD. Почему Int (макс. 32767 s = 9 h) слишком мал для реальных часов наработки и что вы использовали бы (DInt или счёт в часах)?
+Zakładka programowania, "S7-1200 code" i "TIA Portal": znajdź uwagę o konwersji dotyczącą Retain (bajty pamięci od MB0 = 4) oraz zliczanie czasu pracy bez CTU za pomocą ADD. Dlaczego Int (maks. 32767 s = 9 h) jest za mały na rzeczywiste godziny pracy i czego byś użył (DInt, czy liczenia w godzinach)?
+Programozás fül, "S7-1200 code" és "TIA Portal": keresd meg a Retain-re vonatkozó átalakítási megjegyzést (memóriabájtok MB0-tól = 4) és a CTU nélküli, ADD-del végzett üzemidő-számlálást. Miért túl kicsi az Int (max. 32767 s = 9 h) valódi üzemórákhoz, és mit használnál helyette (DInt, vagy órában számolnál)?
+Pestaña de programación, "S7-1200 code" y "TIA Portal": busca la nota de conversión sobre Retain (bytes de marcas desde MB0 = 4) y el conteo del tiempo de marcha sin CTU con ADD. ¿Por qué Int (máx. 32767 s = 9 h) se queda corto para horas de marcha reales y qué usarías (DInt, o contar en horas)?
+
+#7338
+Ingénieur procédés
+Engenheiro de processos
+工艺工程师
+Инженер-технолог
+Inżynier procesowy
+Technológiai mérnök
+Ingeniero de procesos
+
+#7339
+Choix de pompe : trouver le vrai point de fonctionnement
+Seleção de bomba: encontre o ponto de operação real
+泵选型:找出真实工作点
+Выбор насоса: найдите реальную рабочую точку
+Dobór pompy: znajdź rzeczywisty punkt pracy
+Szivattyúválasztás: keresd meg a valódi munkapontot
+Selección de bomba: encuentra el punto de trabajo real
+
+#7340
+Une pompe de transfert (point de fonctionnement 2 m³/h à 15 m) refoule de l'eau d'une cuve au sol (niveau 1.0 m) vers le haut d'un réservoir de stockage de 6 m de haut, par 30 m de tube inox DN20. La pompe fonctionne là où sa courbe H = 18.75 − 0.94·Q² (m, Q en m³/h) coupe la courbe du réseau H = 5 m statique + 1.80·Q² de frottement. Calculez d'abord sur papier, puis lisez l'application.
+Uma bomba de transferência (ponto de operação 2 m³/h a 15 m) eleva água de um tanque no piso (nível 1.0 m) até o topo de um tanque de armazenamento de 6 m de altura, por 30 m de tubo inox DN20. A bomba trabalha onde sua curva H = 18.75 − 0.94·Q² (m, Q em m³/h) cruza a curva do sistema H = 5 m estático + 1.80·Q² de atrito. Calcule primeiro no papel e depois leia o aplicativo.
+一台输送泵(工作点 2 m³/h、15 m)通过 30 m 的 DN20 不锈钢管,把水从地面水箱(液位 1.0 m)提升到 6 m 高储罐的顶部。泵运行在其曲线 H = 18.75 − 0.94·Q²(m,Q 单位 m³/h)与管路曲线 H = 5 m 静扬程 + 1.80·Q² 摩擦损失的交点处。请先在纸上算出,再读取应用中的数值。
+Перекачивающий насос (рабочая точка 2 m³/h при 15 m) поднимает воду из напольного бака (уровень 1.0 m) в верхнюю часть накопительного бака высотой 6 m по 30 m трубы из нержавеющей стали DN20. Насос работает там, где его характеристика H = 18.75 − 0.94·Q² (m, Q в m³/h) пересекает характеристику сети H = 5 m статика + 1.80·Q² трение. Сначала посчитайте на бумаге, затем посмотрите в приложении.
+Pompa transferowa (punkt pracy 2 m³/h przy 15 m) podnosi wodę ze zbiornika podłogowego (poziom 1.0 m) do góry zbiornika magazynowego o wysokości 6 m rurą nierdzewną DN20 o długości 30 m. Pompa pracuje tam, gdzie jej charakterystyka H = 18.75 − 0.94·Q² (m, Q w m³/h) przecina charakterystykę instalacji H = 5 m statyczne + 1.80·Q² tarcie. Najpierw policz na papierze, potem odczytaj wynik w aplikacji.
+Egy átemelő szivattyú (munkapont 2 m³/h 15 m-nél) vizet emel egy padlón álló tartályból (szint 1.0 m) egy 6 m magas tárolótartály tetejére 30 m DN20 rozsdamentes csövön át. A szivattyú ott dolgozik, ahol a H = 18.75 − 0.94·Q² jelleggörbéje (m, Q m³/h-ban) metszi a H = 5 m statikus + 1.80·Q² súrlódás rendszergörbét. Először számold ki papíron, utána olvasd le az alkalmazásban.
+Una bomba de trasvase (punto de trabajo 2 m³/h a 15 m) eleva agua desde un depósito en el suelo (nivel 1.0 m) hasta la parte superior de un depósito de almacenamiento de 6 m de altura por 30 m de tubo inoxidable DN20. La bomba trabaja donde su curva H = 18.75 − 0.94·Q² (m, Q en m³/h) corta la curva del sistema H = 5 m estática + 1.80·Q² de fricción. Calcúlalo primero en papel y luego lee la aplicación.
+
+#7341
+L'installation fonctionne dès l'ouverture (mode Test). Touchez P1 : débit d'environ 2.24 m³/h et élévation de pression d'environ 1.38 bar (14.0 m). C'est 112 % du débit nominal : un bon choix (restez entre 80 et 120 %).
+A planta funciona assim que abre (modo Test). Toque em P1: vazão de cerca de 2.24 m³/h e aumento de pressão de cerca de 1.38 bar (14.0 m). Isso é 112 % da vazão de projeto: uma boa seleção (mantenha entre 80 e 120 %).
+装置一打开就运行(Test 模式)。点击 P1:流量约 2.24 m³/h,压升约 1.38 bar(14.0 m)。这是设计流量的 112 %:选型合适(应保持在 80 到 120 % 之间)。
+Установка работает сразу после открытия (режим Test). Нажмите на P1: расход около 2.24 m³/h и прирост давления около 1.38 bar (14.0 m). Это 112 % номинального расхода: хороший выбор (держите в пределах от 80 до 120 %).
+Instalacja działa od razu po otwarciu (tryb Test). Dotknij P1: przepływ około 2.24 m³/h i przyrost ciśnienia około 1.38 bar (14.0 m). To 112 % przepływu nominalnego: dobry dobór (utrzymuj między 80 a 120 %).
+Az üzem a megnyitás után azonnal működik (Test mód). Koppints a P1-re: az áramlás kb. 2.24 m³/h, a nyomásemelkedés kb. 1.38 bar (14.0 m). Ez a névleges térfogatáram 112 %-a: jó választás (maradjon 80 és 120 % között).
+La planta funciona en cuanto se abre (modo Test). Toca P1: caudal de unos 2.24 m³/h y aumento de presión de unos 1.38 bar (14.0 m). Eso es el 112 % del caudal nominal: una buena selección (mantenlo entre 80 y 120 %).
+
+#7342
+Touchez la longue conduite FI1 → T2 (28.5 m DN20) : vitesse d'environ 1.98 m/s, Reynolds d'environ 39,600 (turbulent), perte de charge d'environ 0.84 bar. Vérification : v = Q / A = (2.24 / 3600) / (π × 0.020² / 4).
+Toque no tubo longo FI1 → T2 (28.5 m DN20): velocidade de cerca de 1.98 m/s, Reynolds de cerca de 39,600 (turbulento), perda de carga de cerca de 0.84 bar. Verificação: v = Q / A = (2.24 / 3600) / (π × 0.020² / 4).
+点击长管 FI1 → T2(28.5 m DN20):流速约 1.98 m/s,雷诺数约 39,600(湍流),压降约 0.84 bar。校核:v = Q / A = (2.24 / 3600) / (π × 0.020² / 4)。
+Нажмите на длинную трубу FI1 → T2 (28.5 m DN20): скорость около 1.98 m/s, число Рейнольдса около 39,600 (турбулентный режим), потеря давления около 0.84 bar. Проверка: v = Q / A = (2.24 / 3600) / (π × 0.020² / 4).
+Dotknij długiej rury FI1 → T2 (28.5 m DN20): prędkość około 1.98 m/s, liczba Reynoldsa około 39,600 (przepływ turbulentny), spadek ciśnienia około 0.84 bar. Sprawdzenie: v = Q / A = (2.24 / 3600) / (π × 0.020² / 4).
+Koppints a hosszú FI1 → T2 csőre (28.5 m DN20): sebesség kb. 1.98 m/s, Reynolds-szám kb. 39,600 (turbulens), nyomásesés kb. 0.84 bar. Ellenőrzés: v = Q / A = (2.24 / 3600) / (π × 0.020² / 4).
+Toca la tubería larga FI1 → T2 (28.5 m DN20): velocidad de unos 1.98 m/s, Reynolds de unos 39,600 (turbulento), pérdida de presión de unos 0.84 bar. Comprobación: v = Q / A = (2.24 / 3600) / (π × 0.020² / 4).
+
+#7343
+Puissance à l'arbre : P = ρ·g·Q·H / η = 1000 × 9.81 × (2.24 / 3600) × 14.0 / 0.55 ≈ 0.16 kW. Comparez avec « Shaft power » sur P1.
+Potência no eixo: P = ρ·g·Q·H / η = 1000 × 9.81 × (2.24 / 3600) × 14.0 / 0.55 ≈ 0.16 kW. Compare com "Shaft power" em P1.
+轴功率:P = ρ·g·Q·H / η = 1000 × 9.81 × (2.24 / 3600) × 14.0 / 0.55 ≈ 0.16 kW。与 P1 上的 "Shaft power" 对比。
+Мощность на валу: P = ρ·g·Q·H / η = 1000 × 9.81 × (2.24 / 3600) × 14.0 / 0.55 ≈ 0.16 kW. Сравните с "Shaft power" у P1.
+Moc na wale: P = ρ·g·Q·H / η = 1000 × 9.81 × (2.24 / 3600) × 14.0 / 0.55 ≈ 0.16 kW. Porównaj z "Shaft power" przy P1.
+Tengelyteljesítmény: P = ρ·g·Q·H / η = 1000 × 9.81 × (2.24 / 3600) × 14.0 / 0.55 ≈ 0.16 kW. Hasonlítsd össze a P1 "Shaft power" értékével.
+Potencia en el eje: P = ρ·g·Q·H / η = 1000 × 9.81 × (2.24 / 3600) × 14.0 / 0.55 ≈ 0.16 kW. Compárala con "Shaft power" en P1.
+
+#7344
+Touchez la longue conduite et réglez-la sur DN25 : les pertes par frottement baissent, donc la pompe se déplace vers la droite sur sa courbe : environ 3.0 m³/h à 10.1 m (150 % du débit nominal : plus de bruit et d'usure, et une vraie pompe peut cavitier). Une conduite plus grosse n'est pas gratuite pour la pompe.
+Toque no tubo longo e ajuste para DN25: o atrito cai, então a bomba se desloca na sua curva: cerca de 3.0 m³/h a 10.1 m (150 % da vazão de projeto: mais ruído e desgaste, e uma bomba real pode cavitar). Um tubo maior não sai de graça para a bomba.
+点击长管并把管径设为 DN25:摩擦损失下降,于是泵沿其曲线向大流量方向移动:约 3.0 m³/h、10.1 m(为设计流量的 150 %:噪声和磨损增大,实际泵可能发生汽蚀)。更大的管子对泵来说并不是没有代价的。
+Нажмите на длинную трубу и задайте DN25: трение уменьшается, поэтому насос уходит вправо по своей характеристике: около 3.0 m³/h при 10.1 m (150 % номинального расхода: больше шума и износа, а реальный насос может кавитировать). Труба большего диаметра для насоса не бесплатна.
+Dotknij długiej rury i ustaw jej rozmiar na DN25: tarcie maleje, więc pompa wchodzi na swojej charakterystyce w stronę większego przepływu: około 3.0 m³/h przy 10.1 m (150 % przepływu nominalnego: więcej hałasu i zużycia, a prawdziwa pompa może kawitować). Większa rura nie jest dla pompy darmowa.
+Koppints a hosszú csőre, és állítsd DN25-re: a súrlódás csökken, így a szivattyú a jelleggörbéjén kijjebb fut: kb. 3.0 m³/h 10.1 m-nél (a névleges térfogatáram 150 %-a: több zaj és kopás, és egy valódi szivattyú kavitálhat). A nagyobb cső nem ingyenes a szivattyúnak.
+Toca la tubería larga y ajusta su tamaño a DN25: la fricción baja, así que la bomba se desplaza por su curva: unos 3.0 m³/h a 10.1 m (150 % del caudal nominal: más ruido y desgaste, y una bomba real puede cavitar). Una tubería más grande no sale gratis para la bomba.
+
+#7345
+Remettez la conduite en DN20 et réglez la vitesse du variateur de P1 à 80 %. La loi de similitude donne Q × 0.8 = 1.79 m³/h, mais les 5 m de hauteur statique ne diminuent pas avec la vitesse : le débit réel est d'environ 1.60 m³/h (−29 %). À 60 % il tombe à environ 0.80 m³/h.
+Volte o tubo para DN20 e ajuste a velocidade do inversor de P1 para 80 %. A lei de afinidade diz Q × 0.8 = 1.79 m³/h, mas os 5 m de altura estática não diminuem com a velocidade: a vazão real é cerca de 1.60 m³/h (−29 %). Com 60 % cai para cerca de 0.80 m³/h.
+把管径改回 DN20,并将 P1 变频器速度设为 80 %。相似定律给出 Q × 0.8 = 1.79 m³/h,但 5 m 静扬程不会随转速减小:实际流量约为 1.60 m³/h(−29 %)。在 60 % 时降到约 0.80 m³/h。
+Верните трубу к DN20 и задайте скорость ПЧ насоса P1 80 %. Закон подобия даёт Q × 0.8 = 1.79 m³/h, но статический подъём 5 m не уменьшается со скоростью: реальный расход около 1.60 m³/h (−29 %). При 60 % он падает примерно до 0.80 m³/h.
+Przywróć rurę do DN20 i ustaw prędkość falownika P1 na 80 %. Prawa podobieństwa dają Q × 0.8 = 1.79 m³/h, ale statyczna wysokość 5 m nie maleje z prędkością: rzeczywisty przepływ wynosi około 1.60 m³/h (−29 %). Przy 60 % spada do około 0.80 m³/h.
+Állítsd vissza a csövet DN20-ra, és a P1 frekvenciaváltó sebességét 80 %-ra. A hasonlósági törvény szerint Q × 0.8 = 1.79 m³/h, de az 5 m statikus emelés nem csökken a fordulatszámmal: a valódi áramlás kb. 1.60 m³/h (−29 %). 60 %-nál kb. 0.80 m³/h-ra esik.
+Vuelve a poner la tubería en DN20 y ajusta la velocidad del variador de P1 al 80 %. La ley de afinidad da Q × 0.8 = 1.79 m³/h, pero los 5 m de altura estática no disminuyen con la velocidad: el caudal real es de unos 1.60 m³/h (−29 %). Al 60 % baja a unos 0.80 m³/h.
+
+#7346
+Vitesse de nouveau à 100 %, puis touchez V1 pour la fermer : plus de débit et la pression monte jusqu'à la hauteur à débit nul 1.25 × 15 = 18.75 m (1.84 bar). L'application avertit « dead head » : une pompe laissée ainsi échauffe son eau et sa garniture mécanique.
+Velocidade de volta a 100 %, depois toque em V1 para fechá-la: sem vazão e a pressão sobe até a altura de shut-off 1.25 × 15 = 18.75 m (1.84 bar). O aplicativo avisa "dead head": uma bomba deixada assim aquece sua água e seu selo mecânico.
+把转速调回 100 %,然后点击 V1 将其关闭:无流量,压升上升到关死扬程 1.25 × 15 = 18.75 m(1.84 bar)。应用会警告 "dead head":泵这样放置会使其中的水和机械密封发热。
+Верните скорость 100 %, затем нажмите на V1, чтобы закрыть её: расхода нет, а давление растёт до напора при закрытой задвижке 1.25 × 15 = 18.75 m (1.84 bar). Приложение предупреждает "dead head": насос, оставленный в таком режиме, нагревает свою воду и торцевое уплотнение.
+Przywróć prędkość 100 %, potem dotknij V1, aby ją zamknąć: brak przepływu, a przyrost ciśnienia rośnie do wysokości podnoszenia przy zamkniętym zaworze 1.25 × 15 = 18.75 m (1.84 bar). Aplikacja ostrzega "dead head": pompa pozostawiona w takim stanie nagrzewa swoją wodę i uszczelnienie mechaniczne.
+A sebesség vissza 100 %-ra, majd koppints a V1-re a lezáráshoz: nincs áramlás, a nyomásemelkedés a zárt szelepnél fellépő emelőmagasságig nő: 1.25 × 15 = 18.75 m (1.84 bar). Az alkalmazás "dead head" figyelmeztetést ad: egy így hagyott szivattyú felmelegíti a vizét és a tengelytömítését.
+Vuelve la velocidad al 100 % y toca V1 para cerrarla: no hay caudal y el aumento de presión sube hasta la altura de cierre 1.25 × 15 = 18.75 m (1.84 bar). La aplicación avisa "dead head": una bomba dejada así calienta su agua y su cierre mecánico.
+
+#7347
+Ballon d'eau chaude : temps de chauffe, de refroidissement et de vidange
+Tanque de água quente: tempos de aquecimento, resfriamento e drenagem
+热水罐:升温、降温和排空时间
+Бак горячей воды: время нагрева, охлаждения и опорожнения
+Zbiornik gorącej wody: czasy nagrzewania, chłodzenia i opróżniania
+Melegvíztartály: felfűtési, lehűlési és ürítési idők
+Depósito de agua caliente: tiempos de calentamiento, enfriamiento y vaciado
+
+#7348
+Un réservoir isolé de 2000 L contient 1500 L d'eau purifiée. La pompe P1 (point de fonctionnement 6 m³/h à 20 m) la fait circuler dans l'échangeur de boucle E1 (60 kW vapeur, 40 kW eau glacée) et une boucle DN32 de 80 m. L'IHM exécute deux cycles : sanitisation à chaud du réservoir et de la boucle, et vidange par gravité par V2. Calculez chaque durée à la main (Q = m·cp·ΔT, Torricelli), puis comparez avec l'estimation et le chronomètre du panneau Cycles.
+Um tanque isolado de 2000 L contém 1500 L de água purificada. A bomba P1 (ponto de operação 6 m³/h a 20 m) a faz circular pelo trocador de calor do anel E1 (60 kW de vapor, 40 kW de água gelada) e por um anel DN32 de 80 m. A IHM executa dois ciclos: sanitização a quente do tanque e do anel, e drenagem por gravidade pela V2. Calcule cada tempo à mão (Q = m·cp·ΔT, Torricelli) e depois compare com a estimativa e o cronômetro do painel Cycles.
+一个 2000 L 的保温罐盛有 1500 L 纯化水。泵 P1(工作点 6 m³/h、20 m)使水通过回路换热器 E1(60 kW 蒸汽、40 kW 冷冻水)和一条 80 m 的 DN32 回路循环。HMI 运行两个循环:罐和回路的热消毒,以及经 V2 的重力排空。请先手算每个时间(Q = m·cp·ΔT,托里拆利),再与 Cycles 面板中的估算值和计时器比较。
+Изолированный бак на 2000 L содержит 1500 L очищенной воды. Насос P1 (рабочая точка 6 m³/h при 20 m) гоняет её через теплообменник контура E1 (60 kW пар, 40 kW охлаждённая вода) и контур DN32 длиной 80 m. HMI выполняет два цикла: горячую санитизацию бака и контура и самотёчный слив через V2. Рассчитайте все времена вручную (Q = m·cp·ΔT, Торричелли), затем сравните с оценкой и таймером на панели Cycles.
+Izolowany zbiornik 2000 L zawiera 1500 L wody oczyszczonej. Pompa P1 (punkt pracy 6 m³/h przy 20 m) tłoczy ją przez wymiennik pętli E1 (60 kW pary, 40 kW wody lodowej) i pętlę DN32 o długości 80 m. HMI wykonuje dwa cykle: sanityzację gorącą zbiornika i pętli oraz opróżnianie grawitacyjne przez V2. Policz ręcznie każdy czas (Q = m·cp·ΔT, Torricelli), a potem porównaj z oszacowaniem i stoperem w panelu Cycles.
+Egy szigetelt 2000 L-es tartály 1500 L tisztított vizet tartalmaz. A P1 szivattyú (munkapont 6 m³/h 20 m-nél) az E1 hurokhőcserélőn (60 kW gőz, 40 kW hűtött víz) és egy 80 m-es DN32 hurkon keresztül keringeti. A HMI két ciklust futtat: a tartály és a hurok forró fertőtlenítését, valamint gravitációs ürítést a V2-n át. Számold ki kézzel az összes időt (Q = m·cp·ΔT, Torricelli), majd hasonlítsd össze a Cycles panel becslésével és időmérőjével.
+Un depósito aislado de 2000 L contiene 1500 L de agua purificada. La bomba P1 (punto de trabajo 6 m³/h a 20 m) la hace circular por el intercambiador del bucle E1 (60 kW de vapor, 40 kW de agua fría) y un bucle DN32 de 80 m. El HMI ejecuta dos ciclos: sanitización en caliente del depósito y del bucle, y vaciado por gravedad a través de V2. Calcula cada tiempo a mano (Q = m·cp·ΔT, Torricelli) y luego compáralo con la estimación y el cronómetro del panel Cycles.
+
+#7349
+L'installation fonctionne dès l'ouverture (mode Test). Touchez P1 : débit de boucle d'environ 6.3 m³/h (1.76 L/s, 106 % du débit nominal). Touchez la conduite de boucle de 80 m E1 → T1 : vitesse d'environ 2.2 m/s (gardez au moins 1 m/s dans une boucle d'eau purifiée), Reynolds d'environ 70,000 à 20 °C.
+A planta funciona assim que abre (modo Test). Toque em P1: vazão do anel de cerca de 6.3 m³/h (1.76 L/s, 106 % da vazão de projeto). Toque no tubo do anel de 80 m E1 → T1: velocidade de cerca de 2.2 m/s (mantenha pelo menos 1 m/s em um anel de água purificada), Reynolds de cerca de 70,000 a 20 °C.
+装置一打开就运行(Test 模式)。点击 P1:回路流量约 6.3 m³/h(1.76 L/s,为设计流量的 106 %)。点击 80 m 回路管 E1 → T1:流速约 2.2 m/s(纯化水回路中应至少保持 1 m/s),雷诺数在 20 °C 时约 70,000。
+Установка работает сразу после открытия (режим Test). Нажмите на P1: расход в контуре около 6.3 m³/h (1.76 L/s, 106 % номинального). Нажмите на трубу контура длиной 80 m E1 → T1: скорость около 2.2 m/s (в контуре очищенной воды держите не менее 1 m/s), число Рейнольдса около 70,000 при 20 °C.
+Instalacja działa od razu po otwarciu (tryb Test). Dotknij P1: przepływ w pętli około 6.3 m³/h (1.76 L/s, 106 % przepływu nominalnego). Dotknij 80-metrowej rury pętli E1 → T1: prędkość około 2.2 m/s (w pętli wody oczyszczonej utrzymuj co najmniej 1 m/s), liczba Reynoldsa około 70,000 przy 20 °C.
+Az üzem a megnyitás után azonnal működik (Test mód). Koppints a P1-re: a hurok áramlása kb. 6.3 m³/h (1.76 L/s, a névleges 106 %-a). Koppints a 80 m-es E1 → T1 hurokcsőre: sebesség kb. 2.2 m/s (tisztított vizes hurokban tartsd legalább 1 m/s-on), Reynolds-szám kb. 70,000 20 °C-on.
+La planta funciona en cuanto se abre (modo Test). Toca P1: caudal del bucle de unos 6.3 m³/h (1.76 L/s, 106 % del caudal nominal). Toca la tubería del bucle de 80 m E1 → T1: velocidad de unos 2.2 m/s (mantén al menos 1 m/s en un bucle de agua purificada), Reynolds de unos 70,000 a 20 °C.
+
+#7350
+Ouvrez Cycles > « Hot sanitisation of the PW tank and loop » et lancez à 300x. E1 fournit 60 kW, donc l'eau s'échauffe de ΔT = 60 / (4.186 × 1.76) ≈ 8.1 K à chaque passage. Estimation à la main de 20 → 75 °C : m·cp·ΔT / P = 1500 × 4.186 × 55 / 60 ≈ 96 min. L'application prend environ 98 min : au-dessus de 72 °C, E1 ne peut pas pousser sa sortie au-delà de 80 °C, donc les derniers degrés sont plus lents.
+Abra Cycles > "Hot sanitisation of the PW tank and loop" e execute a 300x. E1 fornece 60 kW, então a água esquenta ΔT = 60 / (4.186 × 1.76) ≈ 8.1 K a cada passagem. Estimativa manual de 20 → 75 °C: m·cp·ΔT / P = 1500 × 4.186 × 55 / 60 ≈ 96 min. O aplicativo leva cerca de 98 min: acima de 72 °C o E1 não consegue levar sua saída além de 80 °C, então os últimos graus demoram mais.
+打开 Cycles > "Hot sanitisation of the PW tank and loop",以 300x 运行。E1 提供 60 kW,因此水每循环一次升温 ΔT = 60 / (4.186 × 1.76) ≈ 8.1 K。从 20 → 75 °C 的手算估计:m·cp·ΔT / P = 1500 × 4.186 × 55 / 60 ≈ 96 min。应用约需 98 min:72 °C 以上 E1 的出口温度无法超过 80 °C,所以最后几度升得更慢。
+Откройте Cycles > "Hot sanitisation of the PW tank and loop" и запустите на 300x. E1 даёт 60 kW, поэтому вода нагревается на ΔT = 60 / (4.186 × 1.76) ≈ 8.1 K за каждый проход. Ручная оценка для 20 → 75 °C: m·cp·ΔT / P = 1500 × 4.186 × 55 / 60 ≈ 96 min. Приложению нужно около 98 min: выше 72 °C E1 не может поднять температуру на выходе выше 80 °C, поэтому последние градусы набираются медленнее.
+Otwórz Cycles > "Hot sanitisation of the PW tank and loop" i uruchom na 300x. E1 daje 60 kW, więc woda nagrzewa się o ΔT = 60 / (4.186 × 1.76) ≈ 8.1 K przy każdym przejściu. Ręczne oszacowanie dla 20 → 75 °C: m·cp·ΔT / P = 1500 × 4.186 × 55 / 60 ≈ 96 min. Aplikacja potrzebuje około 98 min: powyżej 72 °C E1 nie może podnieść temperatury na wyjściu ponad 80 °C, więc ostatnie stopnie rosną wolniej.
+Nyisd meg a Cycles > "Hot sanitisation of the PW tank and loop" ciklust, és futtasd 300x sebességgel. Az E1 60 kW-ot ad, így a víz minden áthaladásnál ΔT = 60 / (4.186 × 1.76) ≈ 8.1 K-nel melegszik. Kézi becslés 20 → 75 °C-ra: m·cp·ΔT / P = 1500 × 4.186 × 55 / 60 ≈ 96 min. Az alkalmazás kb. 98 min alatt végez: 72 °C felett az E1 nem tudja a kimenetét 80 °C fölé vinni, ezért az utolsó fokok lassabban jönnek.
+Abre Cycles > "Hot sanitisation of the PW tank and loop" y ejecútalo a 300x. E1 da 60 kW, así que el agua se calienta ΔT = 60 / (4.186 × 1.76) ≈ 8.1 K en cada paso. Estimación a mano de 20 → 75 °C: m·cp·ΔT / P = 1500 × 4.186 × 55 / 60 ≈ 96 min. La aplicación tarda unos 98 min: por encima de 72 °C E1 no puede llevar su salida más allá de 80 °C, así que los últimos grados van más lentos.
+
+#7351
+Vérifiez l'énergie vapeur dans le rapport de cycle : 1500 kg × 4.186 × 55 K = 345 MJ = 96 kWh pour la montée en température, plus ce que consomme le maintien de 30 min.
+Verifique a energia de vapor no relatório do ciclo: 1500 kg × 4.186 × 55 K = 345 MJ = 96 kWh para o aquecimento, mais o que o patamar de 30 min consome.
+在循环报告中检查蒸汽能耗:升温需要 1500 kg × 4.186 × 55 K = 345 MJ = 96 kWh,再加上 30 min 保温所消耗的能量。
+Проверьте расход энергии пара в отчёте о цикле: 1500 kg × 4.186 × 55 K = 345 MJ = 96 kWh на нагрев плюс то, что расходует выдержка 30 min.
+Sprawdź zużycie energii pary w raporcie cyklu: 1500 kg × 4.186 × 55 K = 345 MJ = 96 kWh na nagrzewanie, plus to, co zużywa wytrzymanie 30 min.
+Ellenőrizd a gőzenergiát a ciklusjelentésben: 1500 kg × 4.186 × 55 K = 345 MJ = 96 kWh a felfűtéshez, plusz amennyit a 30 min-es tartás felhasznál.
+Comprueba la energía de vapor en el informe del ciclo: 1500 kg × 4.186 × 55 K = 345 MJ = 96 kWh para el calentamiento, más lo que consume el mantenimiento de 30 min.
+
+#7352
+Après le maintien de 30 min, E1 refroidit avec 40 kW d'eau glacée : de 78 à 30 °C environ, il faut 1500 × 4.186 × 48 / 40 ≈ 126 min. Le réservoir isolé lui-même perd moins de 1 °C par heure.
+Após o patamar de 30 min, o E1 resfria com 40 kW de água gelada: de cerca de 78 → 30 °C leva 1500 × 4.186 × 48 / 40 ≈ 126 min. O próprio tanque isolado perde menos de 1 °C por hora.
+30 min 保温结束后,E1 用 40 kW 冷冻水降温:约 78 → 30 °C 需要 1500 × 4.186 × 48 / 40 ≈ 126 min。保温罐本身每小时损失不到 1 °C。
+После выдержки 30 min E1 охлаждает 40 kW охлаждённой воды: примерно 78 → 30 °C занимает 1500 × 4.186 × 48 / 40 ≈ 126 min. Сам изолированный бак теряет меньше 1 °C в час.
+Po wytrzymaniu 30 min E1 chłodzi wodą lodową 40 kW: około 78 → 30 °C trwa 1500 × 4.186 × 48 / 40 ≈ 126 min. Sam izolowany zbiornik traci mniej niż 1 °C na godzinę.
+A 30 min-es tartás után az E1 40 kW hűtött vízzel hűt: kb. 78 → 30 °C 1500 × 4.186 × 48 / 40 ≈ 126 min alatt megy végbe. A szigetelt tartály maga óránként 1 °C-nál kevesebbet veszít.
+Tras el mantenimiento de 30 min, E1 enfría con 40 kW de agua fría: de unos 78 → 30 °C se tarda 1500 × 4.186 × 48 / 40 ≈ 126 min. El propio depósito aislado pierde menos de 1 °C por hora.
+
+#7353
+Lancez « Drain the PW tank and loop only » (il attend que le réservoir passe sous 60 °C : risque de brûlure, conduites de vidange en PVC). Le premier débit de vidange est d'environ 3.6 L/s, donc l'affichage du réservoir indique « Falls to 10 % in » environ 5-6 min. Torricelli donne environ 11.5 min pour atteindre 2 % : le débit diminue en √h quand le niveau baisse, donc cet affichage est toujours trop court pour une vidange par gravité.
+Execute "Drain the PW tank and loop only" (ele espera até o tanque ficar abaixo de 60 °C: escaldamento, linhas de dreno de PVC). A primeira vazão de dreno é de cerca de 3.6 L/s, então a leitura do tanque diz "Falls to 10 % in" cerca de 5-6 min. Torricelli indica cerca de 11.5 min até 2 %: a vazão cai com √h conforme o nível baixa, então essa leitura é sempre curta demais para uma drenagem por gravidade.
+运行 "Drain the PW tank and loop only"(它会等到罐温低于 60 °C:防烫伤,排水管为 PVC)。初始排水流量约 3.6 L/s,因此罐的读数显示 "Falls to 10 % in" 约 5-6 min。托里拆利公式给出降到 2 % 约需 11.5 min:随着液位下降,流量按 √h 减小,所以该读数对重力排水来说总是偏短。
+Запустите "Drain the PW tank and loop only" (он ждёт, пока бак остынет ниже 60 °C: ожог, сливные линии из ПВХ). Начальный расход слива около 3.6 L/s, поэтому индикатор бака показывает "Falls to 10 % in" около 5-6 min. По Торричелли до 2 % нужно около 11.5 min: расход падает пропорционально √h по мере снижения уровня, поэтому такое показание для самотёчного слива всегда слишком короткое.
+Uruchom "Drain the PW tank and loop only" (czeka, aż zbiornik ostygnie poniżej 60 °C: ryzyko poparzenia, rury spustowe z PVC). Początkowy przepływ spustu to około 3.6 L/s, więc wskazanie zbiornika mówi "Falls to 10 % in" około 5-6 min. Torricelli daje około 11.5 min do 2 %: przepływ maleje z √h w miarę spadku poziomu, więc to wskazanie jest zawsze za krótkie dla spustu grawitacyjnego.
+Futtasd a "Drain the PW tank and loop only" ciklust (megvárja, hogy a tartály 60 °C alá hűljön: leforrázás, PVC lefolyócsövek). Az első ürítési áramlás kb. 3.6 L/s, ezért a tartály kijelzője "Falls to 10 % in" értéket kb. 5-6 min-nek mutatja. Torricelli szerint kb. 11.5 min kell 2 %-ig: az áramlás a szint csökkenésével √h szerint esik, ezért ez a kijelzés gravitációs ürítésnél mindig túl rövid.
+Ejecuta "Drain the PW tank and loop only" (espera hasta que el depósito baje de 60 °C: riesgo de escaldadura, tuberías de drenaje de PVC). El primer caudal de vaciado es de unos 3.6 L/s, así que la lectura del depósito dice "Falls to 10 % in" unos 5-6 min. Torricelli da unos 11.5 min hasta el 2 %: el caudal cae con √h al bajar el nivel, así que esa lectura es siempre demasiado corta para un vaciado por gravedad.
+
+#7354
+Torricelli à la main : t = 2·A / (a·√(2g / K)) × (√h0 − √h1), avec A = 1.11 m² (réservoir), a = 0.00113 m² (DN40), K = 1 + 0.03 × L / D = 2.6, h0 = 1.35 m, h1 = 0.036 m. Puis touchez T1, appuyez sur « Reset level » (retour à 75 %), réglez les deux conduites de vidange en DN25 et relancez la vidange : Torricelli environ 28 min (l'application environ 26).
+Torricelli à mão: t = 2·A / (a·√(2g / K)) × (√h0 − √h1), com A = 1.11 m² (tanque), a = 0.00113 m² (DN40), K = 1 + 0.03 × L / D = 2.6, h0 = 1.35 m, h1 = 0.036 m. Depois toque em T1, pressione "Reset level" (volta a 75 %), ajuste os dois tubos de dreno para DN25 e execute a drenagem de novo: Torricelli cerca de 28 min (o aplicativo cerca de 26).
+手算托里拆利:t = 2·A / (a·√(2g / K)) × (√h0 − √h1),其中 A = 1.11 m²(罐),a = 0.00113 m²(DN40),K = 1 + 0.03 × L / D = 2.6,h0 = 1.35 m,h1 = 0.036 m。然后点击 T1,按 "Reset level"(回到 75 %),把两根排水管都设为 DN25,再次运行排水:托里拆利约 28 min(应用约 26)。
+Торричелли вручную: t = 2·A / (a·√(2g / K)) × (√h0 − √h1), где A = 1.11 m² (бак), a = 0.00113 m² (DN40), K = 1 + 0.03 × L / D = 2.6, h0 = 1.35 m, h1 = 0.036 m. Затем нажмите на T1, нажмите "Reset level" (возврат к 75 %), задайте для обеих сливных труб DN25 и снова запустите слив: по Торричелли около 28 min (приложение около 26).
+Torricelli ręcznie: t = 2·A / (a·√(2g / K)) × (√h0 − √h1), gdzie A = 1.11 m² (zbiornik), a = 0.00113 m² (DN40), K = 1 + 0.03 × L / D = 2.6, h0 = 1.35 m, h1 = 0.036 m. Potem dotknij T1, naciśnij "Reset level" (powrót do 75 %), ustaw obie rury spustowe na DN25 i uruchom spust ponownie: Torricelli około 28 min (aplikacja około 26).
+Torricelli kézzel: t = 2·A / (a·√(2g / K)) × (√h0 − √h1), ahol A = 1.11 m² (tartály), a = 0.00113 m² (DN40), K = 1 + 0.03 × L / D = 2.6, h0 = 1.35 m, h1 = 0.036 m. Ezután koppints a T1-re, nyomd meg a "Reset level" gombot (vissza 75 %-ra), állítsd mindkét lefolyócsövet DN25-re, és futtasd újra az ürítést: Torricelli kb. 28 min (az alkalmazás kb. 26).
+Torricelli a mano: t = 2·A / (a·√(2g / K)) × (√h0 − √h1), con A = 1.11 m² (depósito), a = 0.00113 m² (DN40), K = 1 + 0.03 × L / D = 2.6, h0 = 1.35 m, h1 = 0.036 m. Luego toca T1, pulsa "Reset level" (vuelve al 75 %), ajusta las dos tuberías de drenaje a DN25 y ejecuta el vaciado otra vez: Torricelli unos 28 min (la aplicación unos 26).
+
+#7355
+Pèse chaque carton et rejette ceux en sous-poids ou en surpoids. Un seul carton doit se trouver sur le plateau de pesée pendant la pesée : le pas (avant à avant) doit être au moins égal à la longueur du plateau, et le carton doit rester ≥ 150 ms entièrement sur le plateau.
+Pesa cada caixa e rejeita as com peso abaixo ou acima. Apenas uma caixa pode estar no prato de pesagem durante a pesagem: o passo (frente a frente) deve ser pelo menos o comprimento do prato, e a caixa precisa de ≥ 150 ms totalmente sobre o prato.
+对每个纸箱称重,并剔除重量不足或超重的纸箱。称重时称盘上只允许有一个纸箱:间距(前端到前端)必须至少等于称盘长度,并且纸箱需要完全在称盘上停留 ≥ 150 ms。
+Взвешивает каждую коробку и отбраковывает с недовесом или перевесом. Во время взвешивания на весовой платформе может находиться только одна коробка: шаг (от переда до переда) должен быть не меньше длины платформы, а коробка должна полностью находиться на платформе ≥ 150 ms.
+Waży każdy karton i odrzuca te z niedowagą lub nadwagą. Podczas ważenia na szalce może znajdować się tylko jeden karton: podziałka (przód do przodu) musi wynosić co najmniej długość szalki, a karton musi całkowicie leżeć na szalce ≥ 150 ms.
+Minden dobozt lemér, és kiselejtezi az alul- vagy túlsúlyosakat. Mérés közben csak egy doboz lehet a mérőtányéron: a osztásköznek (eleje az elejéhez) legalább a tányér hosszával kell megegyeznie, és a doboznak ≥ 150 ms-ig teljesen a tányéron kell lennie.
+Pesa cada caja y rechaza las de peso insuficiente o excesivo. Solo puede haber una caja en el plato de pesaje mientras se pesa: el paso (frente a frente) debe ser como mínimo la longitud del plato, y la caja necesita ≥ 150 ms completamente sobre el plato.
+
+#7356
+retiré à la main en cas de bourrage
+retirado à mão em caso de travamento
+卡料时人工取出
+удаляется вручную при заторе
+usuwany ręcznie przy zablokowaniu
+elakadáskor kézzel eltávolítva
+retirado a mano en un atasco
+
+#7357
+Surveillez les vibrations et la température. Les roulements étanches sont graissés à vie. La bague qui tourne par rapport à la direction de la charge reçoit l'ajustement serré : sur un arbre de moteur, la bague intérieure est montée avec serrage (par exemple k5) et la bague extérieure avec jeu dans le logement (H7). Appuyez uniquement sur la bague que vous montez, jamais à travers les billes. Chauffez avec un réchauffeur à induction à 110 °C maximum, jamais au chalumeau.
+Acompanhe vibração e temperatura. Rolamentos selados são lubrificados para toda a vida. O anel que gira em relação à direção da carga recebe o ajuste apertado: em um eixo de motor o anel interno tem ajuste com interferência (por exemplo k5) e o anel externo ajuste deslizante no alojamento (H7). Pressione apenas o anel que está montando, nunca através das esferas. Aqueça com aquecedor por indução a no máximo 110 °C, nunca com maçarico.
+监测振动和温度。密封轴承为终身润滑。相对于载荷方向旋转的那个圈采用紧配合:在电机轴上,内圈为过盈配合(例如 k5),外圈与轴承座为滑动配合(H7)。只对正在安装的那个圈施力,绝不要通过滚珠施力。用感应加热器加热,最高 110 °C,绝不能用喷灯。
+Контролируйте вибрацию и температуру. Закрытые подшипники смазаны на весь срок службы. Кольцо, которое вращается относительно направления нагрузки, получает тугую посадку: на валу двигателя внутреннее кольцо сажается с натягом (например k5), а наружное кольцо скользящей посадкой в корпус (H7). Давите только на то кольцо, которое монтируете, никогда через шарики. Нагревайте индукционным нагревателем не выше 110 °C, никогда горелкой.
+Monitoruj drgania i temperaturę. Łożyska uszczelnione są smarowane na cały okres eksploatacji. Pierścień, który obraca się względem kierunku obciążenia, dostaje pasowanie ciasne: na wale silnika pierścień wewnętrzny ma pasowanie wciskowe (na przykład k5), a pierścień zewnętrzny pasowanie ślizgowe w obudowie (H7). Naciskaj tylko na pierścień, który montujesz, nigdy przez kulki. Podgrzewaj nagrzewnicą indukcyjną do maks. 110 °C, nigdy palnikiem.
+Kövesd a rezgést és a hőmérsékletet. A zárt csapágyak élethosszig zsírzottak. Az a gyűrű kap szoros illesztést, amelyik a terhelés irányához képest forog: motortengelyen a belső gyűrű feszes illesztésű (például k5), a külső gyűrű pedig csúszó illesztésű a házban (H7). Csak azt a gyűrűt nyomd, amelyiket szereled, soha ne a golyókon keresztül. Indukciós fűtővel melegíts legfeljebb 110 °C-ig, soha ne lánggal.
+Controla la vibración y la temperatura. Los rodamientos sellados vienen engrasados de por vida. El anillo que gira respecto a la dirección de la carga lleva el ajuste apretado: en el eje de un motor el anillo interior lleva ajuste con apriete (por ejemplo k5) y el anillo exterior ajuste deslizante en el alojamiento (H7). Presiona solo el anillo que estás montando, nunca a través de las bolas. Calienta con un calentador de inducción a un máximo de 110 °C, nunca con soplete.
+
+#7358
+En marche. L'accouplement a été aligné au comparateur ou au laser avant le premier démarrage (pied bancal d'abord) ; contrôlez maintenant les vibrations et la température des roulements.
+Em operação. O acoplamento foi alinhado com relógio ou laser antes da primeira partida (pé manco primeiro); agora verifique a vibração e a temperatura dos rolamentos.
+运行中。联轴器在首次启动前已用百分表或激光对中(先处理软脚);现在检查振动和轴承温度。
+В работе. Муфта была отцентрована индикатором или лазером до первого пуска (сначала устранена «мягкая лапа»); теперь проверьте вибрацию и температуру подшипников.
+Praca. Sprzęgło zostało wyosiowane czujnikiem zegarowym lub laserem przed pierwszym uruchomieniem (najpierw kulawa stopa); teraz sprawdź drgania i temperaturę łożysk.
+Üzemben. A tengelykapcsolót az első indítás előtt mérőórával vagy lézerrel beállították (először a lábhiba); most ellenőrizd a rezgést és a csapágyak hőmérsékletét.
+En marcha. El acoplamiento se alineó con reloj comparador o láser antes del primer arranque (primero el pie flojo); ahora comprueba la vibración y la temperatura de los rodamientos.
+
+#7359
+Compris : niveau d'huile, température des roulements et vibrations ; ne jamais tourner à sec ni longtemps contre une vanne fermée ; aligner au laser après chaque intervention (pied bancal d'abord ; à 1500 tr/min, désalignement parallèle dans environ 0.05 mm et angulaire dans environ 0.05 mm par 100 mm) ; remplacer la bague d'usure quand le jeu double.
+Verifique o nível de óleo, a temperatura dos rolamentos e a vibração; nunca opere a seco nem por muito tempo contra uma válvula fechada; alinhe a laser após cada serviço (pé manco primeiro; a 1500 rpm, desalinhamento paralelo dentro de cerca de 0.05 mm e angular dentro de cerca de 0.05 mm por 100 mm); troque o anel de desgaste quando a folga dobrar.
+检查油位、轴承温度和振动;切勿干转,也不要长时间对着关闭的阀门运行;每次作业后用激光对中(先处理软脚;1500 rpm 时径向偏差约在 0.05 mm 以内,角度偏差约在每 100 mm 0.05 mm 以内);间隙增大一倍时更换耐磨环。
+Проверяйте уровень масла, температуру подшипников и вибрацию; никогда не работайте всухую и долго против закрытой задвижки; центруйте лазером после каждой работы (сначала «мягкая лапа»; при 1500 rpm смещение осей около 0.05 mm и угловое около 0.05 mm на 100 mm); меняйте износное кольцо, когда зазор удваивается.
+Sprawdzaj poziom oleju, temperaturę łożysk i drgania; nigdy nie pracuj na sucho ani długo przy zamkniętym zaworze; osiuj laserem po każdej pracy (najpierw kulawa stopa; przy 1500 rpm przesunięcie osi w granicach około 0.05 mm i kątowe w granicach około 0.05 mm na 100 mm); wymień pierścień zużywalny, gdy luz się podwoi.
+Ellenőrizd az olajszintet, a csapágyhőmérsékletet és a rezgést; soha ne járasd szárazon, és ne sokáig zárt szeleppel szemben; minden munka után lézerrel állítsd be (először a lábhiba; 1500 rpm-nél a párhuzamos eltérés kb. 0.05 mm, a szögeltérés kb. 0.05 mm per 100 mm belül); cseréld a kopógyűrűt, ha a hézag megduplázódik.
+Comprueba el nivel de aceite, la temperatura de los rodamientos y la vibración; nunca funciones en seco ni mucho tiempo contra una válvula cerrada; alinea con láser tras cada intervención (primero el pie flojo; a 1500 rpm desalineación paralela dentro de unos 0.05 mm y angular dentro de unos 0.05 mm por 100 mm); cambia el anillo de desgaste cuando la holgura se duplique.
+
+#7360
+Avant le montage, contrôlez l'arbre : faux-rond inférieur à environ 0.05 mm et jeu axial inférieur à environ 0.1 mm au comparateur, sans bavures, rainures de clavette et épaulements protégés. Réglez la longueur de travail d'après le plan avant de serrer les vis de pression. Ne touchez jamais les faces rodées avec les doigts ; essuyez-les propres et sèches, lubrifiez les joints toriques uniquement avec un lubrifiant compatible, serrez les écrous de presse-étoupe uniformément en croix. Ne jamais tourner à sec : remplissez et purgez d'abord la pompe.
+Antes de montar, verifique o eixo: batimento abaixo de cerca de 0.05 mm e folga axial abaixo de cerca de 0.1 mm com relógio comparador, sem rebarbas, com rasgos de chaveta e ressaltos protegidos. Ajuste o comprimento de trabalho pelo desenho antes de apertar os parafusos de fixação. Nunca toque as faces lapidadas com os dedos; limpe-as e seque-as, lubrifique os O-rings apenas com um lubrificante compatível, aperte as porcas do aperta-gaxeta uniformemente em cruz. Nunca opere a seco: encha e sangre a bomba antes.
+安装前检查轴:用百分表测量,跳动小于约 0.05 mm,轴向窜动小于约 0.1 mm,无毛刺,键槽和台阶已加以遮盖保护。拧紧紧定螺钉前,按图纸设定工作长度。切勿用手指触摸研磨密封面;将其擦拭干净并保持干燥,O 形圈只能使用相容的润滑剂,压盖螺母要对角均匀拧紧。切勿干转:先给泵灌水并排气。
+Перед установкой проверьте вал: биение менее около 0.05 mm и осевой зазор менее около 0.1 mm по индикатору, без заусенцев, шпоночные пазы и ступени закрыты. Задайте рабочую длину по чертежу до затяжки установочных винтов. Никогда не трогайте притёртые поверхности пальцами; протрите их чистыми и сухими, смазывайте уплотнительные кольца только совместимой смазкой, затягивайте гайки сальника равномерно крест-накрест. Никогда не запускайте всухую: сначала заполните насос и удалите воздух.
+Przed montażem sprawdź wał: bicie poniżej około 0.05 mm i luz osiowy poniżej około 0.1 mm czujnikiem zegarowym, bez zadziorów, rowki wpustowe i stopnie zabezpieczone. Ustaw długość roboczą według rysunku przed dokręceniem śrub ustalających. Nigdy nie dotykaj powierzchni dotartych palcami; wytrzyj je do czysta i sucho, smaruj pierścienie O-ring tylko zgodnym smarem, dokręcaj nakrętki dociskowe dławnicy równomiernie na krzyż. Nigdy nie pracuj na sucho: najpierw napełnij pompę i odpowietrz.
+Szerelés előtt ellenőrizd a tengelyt: az ütés kb. 0.05 mm alatt, a tengelyirányú holtjáték kb. 0.1 mm alatt legyen mérőórával mérve, sorját nem szabad lennie, a reteszhornyokat és a lépcsőket le kell fedni. A rögzítőcsavarok meghúzása előtt állítsd be a munkahosszat a rajz szerint. Soha ne érj ujjal a lapolt felületekhez; töröld tisztára és szárazra, az O-gyűrűket csak kompatibilis kenőanyaggal kend, a tömszelence anyáit egyenletesen, keresztben húzd meg. Soha ne járasd szárazon: előbb tölts fel és légtelenítsd a szivattyút.
+Antes de montar, comprueba el eje: excentricidad menor de unos 0.05 mm y holgura axial menor de unos 0.1 mm con reloj comparador, sin rebabas, con chaveteros y escalones cubiertos. Ajusta la longitud de trabajo según el plano antes de apretar los prisioneros. Nunca toques las caras lapeadas con los dedos; límpialas y sécalas, lubrica las juntas tóricas solo con un lubricante compatible, aprieta las tuercas del prensaestopas uniformemente en cruz. Nunca funciones en seco: llena y purga primero la bomba.
+
+#7361
+Inspectez l'élastomère (spider) à chaque PM, gardez l'écart entre les moyeux indiqué par le constructeur, bloquez les vis de pression au frein-filet, gardez le protecteur en place. Corrigez d'abord le pied bancal (moins de 0.05 mm), puis alignez au laser ou au comparateur : à 1500 tr/min visez un désalignement parallèle inférieur à environ 0.05 mm et un écart angulaire inférieur à environ 0.05 mm par 100 mm (0.1 mm est la limite haute) ; à 3000 tr/min environ la moitié.
+Inspecione o elemento elástico (spider) a cada PM, mantenha a folga entre os cubos conforme o fabricante, trave os parafusos de fixação com trava-rosca, mantenha a proteção no lugar. Corrija primeiro o pé manco (abaixo de 0.05 mm) e depois alinhe com laser ou relógio comparador: a 1500 rpm busque desalinhamento paralelo abaixo de cerca de 0.05 mm e folga angular abaixo de cerca de 0.05 mm por 100 mm (0.1 mm é o limite superior); a 3000 rpm cerca da metade.
+每次 PM 检查弹性体(梅花垫),按制造商要求保持两个轮毂之间的间隙,用螺纹锁固胶锁住紧定螺钉,保持防护罩安装到位。先修正软脚(小于 0.05 mm),再用激光或百分表对中:1500 rpm 时目标是径向偏差小于约 0.05 mm,角度偏差小于约每 100 mm 0.05 mm(0.1 mm 为上限);3000 rpm 时约减半。
+При каждом ТО проверяйте звёздочку (спайдер), выдерживайте зазор между полумуфтами по данным изготовителя, фиксируйте установочные винты фиксатором резьбы, не снимайте кожух. Сначала устраните «мягкую лапу» (менее 0.05 mm), затем центруйте лазером или индикатором: при 1500 rpm стремитесь к смещению осей менее около 0.05 mm и угловому зазору менее около 0.05 mm на 100 mm (0.1 mm это верхний предел); при 3000 rpm примерно вдвое меньше.
+Sprawdzaj wkładkę elastyczną (spider) przy każdym PM, utrzymuj szczelinę między piastami zgodnie z zaleceniem producenta, blokuj śruby ustalające klejem do gwintów, zachowaj osłonę na miejscu. Najpierw popraw kulawą stopę (poniżej 0.05 mm), potem osiuj laserem lub czujnikiem zegarowym: przy 1500 rpm celuj w przesunięcie osi poniżej około 0.05 mm i szczelinę kątową poniżej około 0.05 mm na 100 mm (0.1 mm to górna granica); przy 3000 rpm około połowy.
+Minden PM-nél vizsgáld meg a rugalmas betétet (spider), tartsd a gyártó szerinti hézagot a agyak között, a rögzítőcsavarokat zárd le csavarrögzítővel, a védőburkolat maradjon a helyén. Először javítsd a lábhibát (0.05 mm alatt), majd lézerrel vagy mérőórával állítsd be: 1500 rpm-nél a párhuzamos eltérés kb. 0.05 mm alatt, a szöghézag kb. 0.05 mm alatt legyen 100 mm-enként (a 0.1 mm a felső határ); 3000 rpm-nél kb. a fele.
+Inspecciona el elemento elástico (spider) en cada PM, mantén la separación entre cubos que indique el fabricante, bloquea los prisioneros con fijador de roscas, mantén la protección puesta. Corrige primero el pie flojo (menos de 0.05 mm) y luego alinea con láser o reloj comparador: a 1500 rpm apunta a una desalineación paralela menor de unos 0.05 mm y una separación angular menor de unos 0.05 mm por 100 mm (0.1 mm es el límite superior); a 3000 rpm, aproximadamente la mitad.
+
+#7362
+Moteur et pompe à 1500 tr/min sur un accouplement à mâchoires. Quel résultat d'alignement est bon ?
+Motor e bomba a 1500 rpm em um acoplamento de garras. Qual resultado de alinhamento é bom?
+电机和泵在 1500 rpm 下通过爪形联轴器连接。哪个对中结果是合格的?
+Двигатель и насос при 1500 rpm на кулачковой муфте. Какой результат центровки хороший?
+Silnik i pompa przy 1500 rpm na sprzęgle łapowym. Który wynik osiowania jest dobry?
+Motor és szivattyú 1500 rpm-en egy rugalmas pofás tengelykapcsolón. Melyik beállítási eredmény jó?
+Motor y bomba a 1500 rpm con un acoplamiento de garras. ¿Qué resultado de alineación es bueno?
+
+#7363
+Désalignement parallèle et écart angulaire tous deux inférieurs à environ 0.05 mm (par 100 mm)
+Desalinhamento paralelo e folga angular ambos abaixo de cerca de 0.05 mm (por 100 mm)
+径向偏差和角度偏差都小于约 0.05 mm(每 100 mm)
+Смещение осей и угловой зазор оба менее около 0.05 mm (на 100 mm)
+Przesunięcie osi i szczelina kątowa obie poniżej około 0.05 mm (na 100 mm)
+A párhuzamos eltérés és a szöghézag is kb. 0.05 mm alatt (100 mm-enként)
+Desalineación paralela y separación angular ambas por debajo de unos 0.05 mm (por 100 mm)
+
+#7364
+Jusqu'à 1 mm : l'élastomère l'absorbe
+Até 1 mm: o elemento elástico absorve
+最多 1 mm:弹性体可以吸收
+До 1 mm: спайдер это выдержит
+Do 1 mm: wkładka to przejmie
+Akár 1 mm: a rugalmas betét felveszi
+Hasta 1 mm: el elemento elástico lo absorbe
+
+#7365
+Tout ce qui est dans la limite du catalogue de l'accouplement
+Qualquer valor dentro do limite do catálogo do acoplamento
+联轴器样本限值内的任何值
+Всё, что укладывается в предел из каталога муфты
+Wszystko w granicach katalogowych sprzęgła
+Bármi, ami a tengelykapcsoló katalógusának határán belül van
+Cualquier valor dentro del límite del catálogo del acoplamiento
+
+#7366
+Seul l'écart entre les moyeux compte
+Só a folga entre os cubos importa
+只有轮毂间隙才重要
+Важен только зазор между полумуфтами
+Liczy się tylko szczelina między piastami
+Csak az agyak közti hézag számít
+Solo importa la separación entre cubos
+
+#7367
+Convoyeur bloqué
+Transportador travado
+输送机卡料
+Конвейер заклинен
+Przenośnik zablokowany
+Szállítószalag elakadt
+Transportador atascado
+
+#7368
+le tapis s'est déplacé alors que le vérin de bouchage était en bas
+a esteira se moveu enquanto o cilindro de tampar estava para baixo
+封盖气缸在下位时输送带移动了
+лента двигалась, пока цилиндр укупорки был опущен
+taśma przesunęła się, gdy cylinder zamykający był opuszczony
+a szalag mozgott, miközben a kupakoló henger lent volt
+la cinta se movió mientras el cilindro de tapado estaba abajo
+
+#7369
+isolé
+isolado
+保温的
+изолированный
+izolowany
+szigetelt
+aislado
+
+#7370
+double enveloppe
+camisa
+夹套
+рубашка
+płaszcz
+köpeny
+camisa
+
+#7371
+vapeur
+vapor
+蒸汽
+пар
+para
+gőz
+vapor
+
+#7372
+eau glacée
+água gelada
+冷冻水
+охлаждённая вода
+woda lodowa
+hűtött víz
+agua fría
+
+#7373
+rejet
+rejeito
+剔除
+брак
+odrzut
+selejt
+rechazo
+
+#7374
+rejet de sels
+rejeição de sais
+脱盐率
+солеотделение
+zatrzymanie soli
+sólevonás
+rechazo de sales
+
+#7375
+sanitisable à l'eau chaude
+sanitizável com água quente
+可热水消毒
+допускает горячую санитизацию
+możliwa sanityzacja gorącą wodą
+forró vizes fertőtlenítésre alkalmas
+sanitizable con agua caliente
+
+#7376
+taille libre
+tamanho livre
+自由尺寸
+свободный размер
+dowolny rozmiar
+szabad méret
+tamaño libre
+
+#7377
+boucle
+anel
+回路
+контур
+pętla
+hurok
+bucle
+
+#7378
+Liste des équipements de procédé
+Lista de equipamentos de processo
+工艺设备清单
+Перечень технологического оборудования
+Lista urządzeń procesowych
+Technológiai berendezések listája
+Lista de equipos de proceso
+
+#7379
+Unité
+Unidade
+单元
+Узел
+Jednostka
+Egység
+Unidad
+
+#7380
+Taille / régime
+Tamanho / capacidade
+尺寸 / 工况
+Размер / режим
+Rozmiar / parametry
+Méret / teljesítmény
+Tamaño / capacidad
+
+#7381
+Appareils de tableau liés
+Dispositivos do painel vinculados
+关联的盘柜设备
+Связанные устройства щита
+Powiązane urządzenia szafy
+Kapcsolt szekrényeszközök
+Dispositivos de cuadro vinculados
+
+#7382
+Liste des lignes (conduites)
+Lista de linhas (tubos)
+管线清单(管道)
+Перечень линий (трубы)
+Lista linii (rury)
+Vezetéklista (csövek)
+Lista de líneas (tuberías)
+
+#7383
+Longueur m
+Comprimento m
+长度 m
+Длина m
+Długość m
+Hossz m
+Longitud m
+
+#7384
+Débit L/min
+Vazão L/min
+流量 L/min
+Расход L/min
+Przepływ L/min
+Térfogatáram L/min
+Caudal L/min
+
+#7385
+Vitesse m/s
+Velocidade m/s
+流速 m/s
+Скорость m/s
+Prędkość m/s
+Sebesség m/s
+Velocidad m/s
+
+#7386
+Mesurer sur la machine réelle
+Meça na máquina real
+在真实机器上测量
+Измерьте на реальной машине
+Zmierz na prawdziwej maszynie
+Mérd meg a valódi gépen
+Mide en la máquina real
+
+#7387
+Vis sans fin d'entrée de synchronisation (espacement fixe des flacons)
+Rosca sem-fim de sincronização de entrada (espaçamento fixo dos frascos)
+进料定时螺杆(固定瓶距)
+Входной тайминговый шнек (фиксированный шаг бутылок)
+Ślimak wejściowy rozdzielający (stały rozstaw butelek)
+Bemeneti időzítő csiga (fix palackosztás)
+Tornillo sin fin de sincronización de entrada (separación fija de botellas)

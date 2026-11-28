@@ -62,7 +62,7 @@
   /* ---------- inspector ---------- */
   const fmtV = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
   function inspector(ed) {
-    if (ed === B.ed && B.view && B.view !== 'panel') { if (B.sideFor) B.sideFor(); return; }
+    if (ed === B.ed && B.view && B.view !== 'panel' && B.view !== 'all') { if (B.sideFor) B.sideFor(); return; } // Whole plant: panel parts use this card, plant units the plant card
     const root = $(ed.kind === 'pcb' ? '#ppane-part' : '#pane-part');
     root.innerHTML = '';
     const p = ed.part();

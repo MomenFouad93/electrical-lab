@@ -40,7 +40,7 @@
   };
   W.valveG = function (u, pos) {
     const kv = (W.KV[u.props.vt] || W.KV.dia)[+u.props.dn] || 13, k = kv * (u.props.vt === 'ball' ? pos * pos : pos) / 3.6; // L/s at 1 bar
-    const q0 = Math.max(Math.abs(u.state.q || 0), k * 0.3);
+    const q0 = Math.max(Math.abs(u.state.q || 0), k * 0.02); // a low floor: a big valve at a small flow must still lose only (q/Kv)², not act like a fixed resistance
     return clamp(k * k / q0, 1e-4, 400);
   };
   /* pump with a curve H = H0 - k Q^2 (linearised around the last flow) */
@@ -190,7 +190,7 @@
       const Tin = st.Tin == null ? tgt : st.Tin, q = Math.abs(st.q || 0);
       if (lp && !san) tgt = Math.min(Tin, tgt); // the loop exchanger only cools between sanitisations
       let dT = tgt - Tin; // the steam and chilled-water duty limit how fast it can change the temperature
-      if (q > 1e-4) { const q1 = q * 1.15; if (+pr.kwh > 0) dT = Math.min(dT, +pr.kwh / (4.186 * q1)); if (+pr.kwc > 0) dT = Math.max(dT, -+pr.kwc / (4.186 * q1)); }
+      if (q > 1e-4) { const q1 = q; if (+pr.kwh > 0) dT = Math.min(dT, +pr.kwh / (4.186 * q1)); if (+pr.kwc > 0) dT = Math.max(dT, -+pr.kwc / (4.186 * q1)); }
       o.B(o.p('a'), o.p('b'), 40, { u, k: 'temp', Tout: Tin + dT });
     },
   };
@@ -232,8 +232,10 @@
   W.lsanT = (pl) => { const t = pl.units.find((x) => x.type === 'TEMP' && x.props.mode === 'loop'); return t ? +t.props.san || 80 : 80; };
   W.sanT = (pl) => { const t = pl.units.find((x) => x.type === 'TEMP' && x.props.mode !== 'loop'); return t ? +t.props.san || 80 : 80; };
   /* buttons on the HMI drawing */
-  W.ctrlAct = function (u, act) {
+  W.ctrlAct = function (u, act, pl) {
     const pr = u.props;
+    if (pl && act === 'sanit' && !pr.sanit) { const t = pr.stank ? PL.byTag(pl, pr.stank) : null; if (!t || t.type !== 'TANK' || !pl.units.some((k) => k.type === 'TEMP' && k.props.mode !== 'loop')) return E('No RO-side hot sanitisation on this plant: open Cycles for the tank and loop sanitisation', 'مفيش تعقيم سخن للـRO في المحطة دي: افتح الدورات عشان تعقيم التانك واللوب'); }
+    if (pl && act === 'prod' && !pl.units.some((k) => k.type === 'PUMP' && k.props.grp === 'prod')) return E('No production pumps on this plant', 'مفيش طلمبات إنتاج في المحطة دي');
     if (act === 'prod') { pr.prod = !pr.prod; return pr.prod ? E('Production ON', 'الإنتاج شغال') : E('Production OFF', 'الإنتاج واقف'); }
     if (act === 'dist') { pr.dist = !pr.dist; return pr.dist ? E('Distribution loop ON', 'لوب التوزيع شغال') : E('Distribution loop OFF', 'لوب التوزيع واقف'); }
     if (act === 'sanit') { pr.sanit = !pr.sanit; return pr.sanit ? E('Hot sanitisation started', 'التعقيم السخن بدأ') : E('Hot sanitisation stopped', 'التعقيم السخن وقف'); }

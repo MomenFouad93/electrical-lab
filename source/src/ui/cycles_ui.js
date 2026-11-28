@@ -48,7 +48,7 @@
 
   CU.update = function (force) {
     if (!box) return;
-    const u = ctrl(), Wt = W(), view = EL.bench.view === 'plant';
+    const Wt = W(), u0 = ctrl(), u = u0 && Wt.CYC.some((k) => Wt.cycAvail(C(), u0, k)) ? u0 : null, view = EL.bench.view === 'plant'; // an HMI with no cycle to offer shows no Cycles button
     if (tbtn) tbtn.style.display = u ? '' : 'none';
     box.style.display = u && view && CU.open ? '' : 'none';
     if (!u || !view || !CU.open) return;

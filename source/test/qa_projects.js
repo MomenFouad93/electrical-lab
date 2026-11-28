@@ -9,9 +9,9 @@ const { ok, sleep } = Q;
   const cur = () => p.evaluate(() => ({ view: EL.ui.view(), bview: EL.bench.view, mode: EL.bench.ed.mode, parts: EL.bench.ed.c.parts.length, units: (EL.bench.ed.c.plant || { units: [] }).units.length, proj: EL.bench.ed.c.proj && EL.bench.ed.c.proj.id, name: JSON.stringify(EL.bench.ed.c.name || '') }));
   await goProj();
   ok(await p.isVisible('#projRoot .pj-hero'), 'Projects tab renders hero');
-  const cards = await p.$$eval('#projRoot .pj-card', (a) => a.map((c) => ({ h: c.querySelector('h3').textContent, btns: [...c.querySelectorAll('button')].map((x) => x.textContent), thumb: !!c.querySelector('.pj-thumb svg') })));
+  const cards = await p.$$eval('#projRoot .pj-card', (a) => a.map((c) => ({ h: c.querySelector('h3').textContent, btns: [...c.querySelectorAll('button')].map((x) => x.textContent), thumb: !!c.querySelector('.pj-thumb svg, .pj-thumb .pj-noplant') })));
   ok(cards.length === await p.evaluate(() => EL.projects.list.length), 'all ready project cards', JSON.stringify(cards));
-  ok(cards.every((c) => c.thumb), 'every card has a plant thumbnail', JSON.stringify(cards.map((c) => c.thumb)));
+  ok(cards.every((c) => c.thumb), 'every card has a thumbnail (plant drawing or panel-only mark)', JSON.stringify(cards.map((c) => c.thumb)));
   await Q.shot(p, 'p1_projects');
   // every card button
   for (let ci = 0; ci < cards.length; ci++) {

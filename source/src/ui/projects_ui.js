@@ -109,7 +109,7 @@
     if (!openCircuit(c, T(P.name) + ': ' + T(P.tasks[0]))) return;
     B().setMode('test');
     setView.fitted = false;
-    if (view === 'ladder') { setView('plant'); ui.show('prog'); } else setView(view || 'plant');
+    if (view === 'ladder') { setView(P.view && P.view !== 'ladder' ? P.view : c.plant && c.plant.units.length ? 'plant' : 'panel'); ui.show('prog'); } else setView(view || 'plant'); // behind the program the bench keeps the project's own view
     requestAnimationFrame(() => { if (B().view === 'panel') B().ed.fit(); else if (B().view === 'line') ui.line.fit(); else ui.plant.fit(); });
   };
   PJ.openEmpty = function () {
@@ -146,14 +146,19 @@
       const cur = B().ed.c, open = isReady(cur) ? cur : null, P = open ? PJ.map[open.proj.id] : last && isReady(last) ? PJ.map[last.proj.id] : null;
       if (P) root.appendChild(h('div', { class: 'card pj-cont' }, h('b', { text: T(['Continue where you stopped: ', 'كمّل من مكان ما وقفت: ']) + T(P.name) }),
         h('div', { class: 'row wrap' }, h('button', { class: 'btn pri', onclick: () => { if (open) { ui.show('bench'); } else PJ.resume(); }, text: '▶ ' + T(['Continue', 'كمّل']) })))); }
-    root.appendChild(h('h3', { class: 'pj-sec', text: T(['Ready projects', 'مشاريع جاهزة']) }));
+    const secs = [[['Ready projects', 'مشاريع جاهزة'], PJ.list.filter((id) => PJ.map[id].grp !== 'ex'), null],
+      [['Engineer examples (tested)', 'أمثلة المهندسين (متجربة)'], PJ.list.filter((id) => PJ.map[id].grp === 'ex'), ['Worked examples built and checked by engineers: each one has numbers you can measure and compare with a hand calculation.', 'أمثلة عملية عملها مهندسين واتجربت: كل واحد فيه أرقام تقيسها وتقارنها بحساب بإيدك.']]];
+    for (const [title, ids, note] of secs) {
+    if (!ids.length) continue;
+    root.appendChild(h('h3', { class: 'pj-sec', text: T(title) }));
+    if (note) root.appendChild(h('p', { class: 'mute', text: T(note) }));
     const grid = h('div', { class: 'pj-grid' });
-    for (const id of PJ.list) {
+    for (const id of ids) {
       const P = PJ.map[id];
       const pv = h('div', { class: 'pj-thumb' });
-      try { pv.innerHTML = P.line && !P.plant ? ui.line.preview(EL.line.build(P.line), 400, 220) : PA.preview(EL.plant.build(P.plant), 400, 220); } catch (e) { pv.textContent = ''; }
+      try { if (P.line && !P.plant) pv.innerHTML = ui.line.preview(EL.line.build(P.line), 400, 220); else if (P.plant) pv.innerHTML = PA.preview(EL.plant.build(P.plant), 400, 220); else pv.appendChild(h('div', { class: 'pj-noplant', text: (P.icon || '⚡') + ' ' + T(['Panel only', 'لوحة بس']) })); } catch (e) { pv.textContent = ''; }
       const tasks = h('ol', { class: 'pj-tasks' }, P.tasks.map((t) => h('li', { text: T(t) })));
-      grid.appendChild(h('div', { class: 'card pj-card' }, pv, h('h3', { text: T(P.name) }), h('p', { class: 'mute', text: T(P.desc) }),
+      grid.appendChild(h('div', { class: 'card pj-card' }, pv, h('h3', { text: T(P.name) }), P.eng ? h('span', { class: 'pj-eng', text: T(P.eng) }) : null, h('p', { class: 'mute', text: T(P.desc) }),
         h('details', null, h('summary', { text: T(['What to try', 'جرّب إيه']) }), tasks),
         h('div', { class: 'row wrap' },
           h('button', { class: 'btn pri', onclick: () => PJ.open(id, P.view || 'plant'), text: T(['Open', 'افتح']) }),
@@ -161,6 +166,7 @@
           P.plc ? h('button', { class: 'btn', onclick: () => PJ.open(id, 'ladder'), text: T(['Open the program', 'افتح البرنامج']) }) : null)));
     }
     root.appendChild(grid);
+    }
     // my projects
     root.appendChild(h('h3', { class: 'pj-sec', text: T(['My projects (saved on this device)', 'مشاريعي (محفوظة على الجهاز ده)']) }));
     const nameIn = h('input', { type: 'text', maxlength: 40, placeholder: T(['Project name', 'اسم المشروع']) });

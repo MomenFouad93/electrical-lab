@@ -11,6 +11,9 @@ An offline training web app for maintenance technicians: Bench (circuit simulato
   - Never clear or rename localStorage keys (`ellab.*`) without a migration.
 - Source of truth: `source/` in this repo (copy of the lab folder). Repo root = built web app. `electrical-lab.html` at the root = the same app as one offline file (for the company laptop).
 
+## Resume, do not retest from zero
+Read `source/qa/LEDGER.md` first: per area, the last tested commit, the tests that guard it, engineer notes (`qa/eng_*.md`) and open issues. Run `git diff --stat <commit>..HEAD -- source/src` and retest only the areas that changed, then `node test/run_all.js` once. Update the ledger (commit, status, examples kept, open issues) before every deploy.
+
 ## Build, test, deploy
 ```
 cd source

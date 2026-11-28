@@ -267,7 +267,7 @@
       [pair('5. Prove the tester on the proving unit.', '5. اثبت التستر على وحدة الإثبات.'), prove],
       [pair('6. Test at Q1 load side: 0 V.', '6. اختبر عند خرج Q1: 0 فولت.'), () => { PR.tool = 'tester'; useTool('tp2'); PR.tool = null; }],
       [pair('7. Prove the tester again.', '7. اثبت التستر تاني.'), prove],
-      [pair('8. Try START: nothing moves. Safe to work.', '8. جرّب START: مفيش حاجة بتتحرك. آمن تشتغل.'), () => { press('pb1'); }],
+      [pair('8. Try START: nothing moves. Put the controls back to OFF. Safe to work.', '8. جرّب START: مفيش حاجة بتتحرك. رجّع الكنترولز OFF. آمن تشتغل.'), () => { press('pb1'); }],
     ],
     cyl: [
       [pair('Plug in both plugs. The receiver fills.', 'ركّب الفيشتين. الخزان بيتملي.'), () => powerUp()],

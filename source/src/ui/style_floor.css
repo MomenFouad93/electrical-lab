@@ -50,3 +50,5 @@
   #viewSeg .btn[data-v=all]::before{content:'🏭';font-size:15px}
 }
 @media (max-width:420px){ #viewSeg .btn{padding-inline:7px} }
+.pj-noplant{display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;font-size:22px;opacity:.7}
+.pj-eng{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:rgba(71,191,217,.15);color:#47bfd9;margin:-4px 0 6px}

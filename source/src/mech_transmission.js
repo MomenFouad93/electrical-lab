@@ -50,7 +50,7 @@
       use: ['Motor to pump, small fans, gearboxes and conveyors on the site; very common on utility pumps.', 'بين الموتور والطلمبة، المراوح الصغيرة، الجيربوكسات والسيور في المصنع؛ منتشر جداً على طلمبات المرافق.'],
       how: ['Torque passes from the jaws through the spider legs in compression. The spider soaks up shocks and allows a little misalignment; if it fails, the jaws still drive (fail-safe).', 'العزم بيعدي من الفكوك على رجول العنكبوت بالضغط. العنكبوت بيمتص الصدمات ويستحمل عدم استعدال بسيط؛ ولو باظ الفكوك بتفضل شغالة (فيل سيف).'],
       fail: ['Worn or cracked spider (rubber dust under the coupling), knocking at start, jaws worn from metal contact, hub slipping on a loose set screw.', 'عنكبوت دايب أو مشروخ (تراب كاوتش تحت الكوبلنج)، خبط في البداية، فكوك دايبة من احتكاك معدن بمعدن، هب بيفوّت من مسمار تثبيت سايب.'],
-      pm: ['Inspect the spider at each PM, keep the gap between hubs as the maker says, align with a laser or dial gauge, lock set screws with thread locker, keep the guard on.', 'افحص العنكبوت في كل صيانة، خلي المسافة بين الهبين زي الكتالوج، اظبط الاستعدال بالليزر أو الساعة، ثبّت مسامير التثبيت بمانع فك (ثريد لوكر)، وخلي الجارد مركب.'],
+      pm: ['Inspect the spider at each PM, keep the gap between hubs as the maker says, lock set screws with thread locker, keep the guard on. Correct soft foot first (under 0.05 mm), then align with a laser or dial gauge: at 1500 rpm aim for offset under about 0.05 mm and angular gap under about 0.05 mm per 100 mm (0.1 mm is the upper limit); at 3000 rpm about half.', 'افحص العنكبوت في كل صيانة، خلي المسافة بين الهبين زي الكتالوج، ثبّت مسامير التثبيت بمانع فك (ثريد لوكر)، وخلي الجارد مركب. صلّح الرجل الطايرة (soft foot) الأول (أقل من 0.05 مم)، وبعدين اظبط الاستعدال بالليزر أو الساعة: على 1500 لفة خلي الإزاحة (أوفست) أقل من حوالي 0.05 مم وفتحة الزاوية أقل من حوالي 0.05 مم لكل 100 مم (0.1 مم آخر حد)؛ وعلى 3000 لفة حوالي النص.'],
     },
     cut: 'z',
     parts: [
@@ -68,6 +68,7 @@
     quiz: [
       { q: ['Fine yellow or black rubber dust is found under a jaw coupling guard. Meaning?', 'لقيت تراب كاوتش ناعم تحت جارد كوبلنج الفكوك. معناه؟'], a: ['The spider is wearing: check alignment and replace it', 'العنكبوت بيدوب: راجع الاستعدال وغيّره'], w: [['Normal, ignore it', 'طبيعي، سيبه'], ['The motor bearing is failing', 'رولمان الموتور بايظ'], ['Too much grease', 'شحم زيادة']] },
       { q: ['Does a flexible coupling mean you can skip alignment?', 'هل الكوبلنج المرن معناه إنك تستغنى عن ضبط الاستعدال؟'], a: ['No: misalignment still loads the bearings and kills the spider', 'لأ: عدم الاستعدال بيحمّل الرولمان وبيموّت العنكبوت'], w: [['Yes, it takes any misalignment', 'أيوه، بيستحمل أي حاجة'], ['Only on big motors', 'بس في المواتير الكبيرة'], ['Only for pumps', 'بس للطلمبات']] },
+      { q: ['Motor and pump at 1500 rpm on a jaw coupling. Which alignment result is good?', 'موتور وطلمبة على 1500 لفة بكوبلنج فكوك. أنهي نتيجة استعدال كويسة؟'], a: ['Offset and angular gap both under about 0.05 mm (per 100 mm)', 'الإزاحة وفتحة الزاوية الاتنين أقل من حوالي 0.05 مم (لكل 100 مم)'], w: [['Up to 1 mm: the spider takes it', 'لحد 1 مم: العنكبوت بيستحمل'], ['Anything inside the coupling catalogue limit', 'أي حاجة جوه حد كتالوج الكوبلنج'], ['Only the hub gap matters', 'المهم المسافة بين الهبين بس']] },
     ],
   });
 

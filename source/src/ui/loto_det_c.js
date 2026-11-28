@@ -42,7 +42,7 @@
     lock: [['Close the valve (lever across the pipe).', 'اقفل الفالف (الذراع عرضي).'], ['Fit the ball valve lockout over the lever and pipe.', 'ركّب لوتو البول فالف على الذراع والماسورة.'], ['Add padlock and tag, then bleed the downstream pressure.', 'حط القفل والتاج وبعدين فرّغ الضغط اللي بعد الفالف.']],
     prove: [['Open the bleed valve or read the gauge: it must show 0 bar and stay at 0.', 'افتح فالف التفريغ أو اقرا العداد: لازم 0 بار ويفضل 0.']],
     mistakes: [['Closing the valve but leaving it unlocked.', 'قفل الفالف من غير قفل لوتو.'], ['Opening the line without bleeding the trapped pressure.', 'فتح الخط من غير تفريغ الضغط المحبوس.']],
-    std: ['ISO 5211 / the site LOTO procedure. Always verify zero pressure.', 'ISO 5211 / إجراء اللوتو في الموقع. اتأكد دايمًا من الضغط صفر.'],
+    std: ['OSHA 1910.147 / the site LOTO procedure. Always verify zero pressure.', 'OSHA 1910.147 / إجراء اللوتو في الموقع. اتأكد دايمًا من الضغط صفر.'],
   });
 
   /* ================= gate valve ================= */
@@ -279,7 +279,7 @@
     },
     out: (o) => [[210, (o.on || o.lock ? 92 : 150) + 18, 'Ram', 'الرام', 'The moving head. When raised, its weight is carried by the air, not by metal.', 'الراس المتحركة. وهي مرفوعة وزنها شايله الهوا مش المعدن.'], [210, 62, 'Cylinder', 'السلندر', 'Vented and locked as well, but never relied on alone.', 'بيتفرّغ ويتقفل كمان بس مش بنعتمد عليه لوحده.'], [210, 236, 'Tool area', 'منطقة الأدوات', 'Where hands go. The reason for the block.', 'مكان الإيدين. ده سبب البلوكة.']],
     in: (o) => [[210, 62, 'Air side', 'ناحية الهوا', 'Pressure here lifts and holds the ram.', 'الضغط هنا بيرفع الرام وبيمسكه.'], [210, 110, 'Rod', 'الساق', 'Carries the force down to the ram.', 'بتنقل القوة للرام.']],
-    lock: [['Stop the press and isolate and lock the air and the power.', 'وقّف المكبس واعزل واقفل الهوا والكهرباء.'], ['Raise the ram if needed and insert the safety block under it.', 'ارفع الرام لو لازم وحط بلوكة الأمان تحته.'], ['Put your padlock on the block and a tag on the press.', 'حط قفلك على البلوكة والتاج على المكبس.']],
+    lock: [['Stop the press with the ram at the bottom if you can. If it must stay up: lock out the power first (no cycle can start), then slide the safety block in by its handle while the air still holds the ram.', 'وقّف المكبس والرام تحت لو ينفع. لو لازم يفضل فوق: اقفل الكهرباء لوتو الأول (مفيش دورة تبدأ)، وبعدين دخّل بلوكة الأمان من الإيد بتاعتها والهوا لسه شايل الرام.'], ['Then isolate and lock the air and vent it: the ram settles on the block.', 'بعدين اعزل واقفل الهوا وفرّغه: الرام يقعد على البلوكة.'], ['Put your padlock on the block and a tag on the press.', 'حط قفلك على البلوكة والتاج على المكبس.']],
     prove: [['Lower the ram gently on the block, then check that it rests firmly.', 'نزّل الرام بهدوء على البلوكة وتأكد إنه واقف ثابت.']],
     mistakes: [['Trusting the air valve alone.', 'الاعتماد على فالف الهوا لوحده.'], ['Reaching in because the cycle is stopped.', 'مد الإيد لأن الدورة واقفة.']],
     std: ['ISO 14118 / OSHA 1910.147: block or restrain gravity loads.', 'ISO 14118 / OSHA 1910.147: ثبّت أو احبس الأحمال اللي بتنزل بالجاذبية.'],
@@ -332,7 +332,7 @@
     lock: [['Isolate and lock the steam or hot fluid valves.', 'اعزل واقفل فالفات البخار أو السائل السخن.'], ['Drain, vent and let it cool.', 'صرّف وفرّغ وسيبه يبرد.'], ['Check the surface temperature, then tag and barrier the area.', 'قيس حرارة السطح وبعدين تاج وحاجز للمنطقة.']],
     prove: [['Thermometer reading below your procedure limit (for example 45 C).', 'قراية الترمومتر أقل من حد الإجراء (مثلا 45 م).']],
     mistakes: [['Touching to "feel if it is cool".', 'اللمس عشان "تحس إنه بارد".'], ['Opening a flange on a line that is isolated but still hot.', 'فتح فلنشة على خط معزول بس لسه سخن.']],
-    std: ['EN 563 / ISO 13732-1: touchable surface temperature limits.', 'EN 563 / ISO 13732-1: حدود حرارة الأسطح اللي بتتلمس.'],
+    std: ['EN ISO 13732-1: touchable surface temperature limits.', 'EN ISO 13732-1: حدود حرارة الأسطح اللي بتتلمس.'],
   });
 
   /* ================= kit: padlock ================= */

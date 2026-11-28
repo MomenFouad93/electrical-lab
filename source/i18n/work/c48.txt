@@ -1,0 +1,89 @@
+#7388
+Exemples d'ingénieurs (testés)
+Exemplos de engenheiros (testados)
+工程师示例（已测试）
+Примеры инженеров (проверенные)
+Przykłady inżynierów (sprawdzone)
+Mérnöki példák (kipróbált)
+Ejemplos de ingenieros (probados)
+
+#7389
+Exemples pratiques conçus et vérifiés par des ingénieurs : chacun contient des valeurs que vous pouvez mesurer et comparer avec un calcul à la main.
+Exemplos práticos elaborados e verificados por engenheiros: cada um tem valores que você pode medir e comparar com um cálculo manual.
+由工程师制作并验证的实例：每个实例都有可测量的数值，可与手工计算结果进行对比。
+Практические примеры, разработанные и проверенные инженерами: в каждом есть значения, которые можно измерить и сравнить с ручным расчётом.
+Przykłady praktyczne opracowane i sprawdzone przez inżynierów: każdy zawiera wartości, które można zmierzyć i porównać z obliczeniem ręcznym.
+Mérnökök által készített és ellenőrzött gyakorlati példák: mindegyikben vannak mérhető értékek, amelyeket össze lehet vetni a kézi számítással.
+Ejemplos prácticos elaborados y verificados por ingenieros: cada uno tiene valores que se pueden medir y comparar con un cálculo manual.
+
+#7390
+Tableau seulement
+Somente painel
+仅面板
+Только щит
+Tylko szafa
+Csak panel
+Solo tablero
+
+#7391
+Pas de sanitisation à chaud côté RO sur cette installation : ouvrez Cycles pour la sanitisation du réservoir et de la boucle
+Não há sanitização a quente do lado da RO nesta planta: abra Ciclos para a sanitização do tanque e do loop
+本装置没有反渗透侧热消毒：请打开“循环”进行储罐和循环回路消毒
+На этой установке нет горячей санитизации со стороны обратного осмоса: откройте «Циклы» для санитизации бака и контура
+W tej instalacji nie ma sanityzacji gorącej po stronie RO: otwórz Cykle, aby wykonać sanityzację zbiornika i pętli
+Ezen az üzemen nincs RO-oldali forró szanitálás: a tartály és a hurok szanitálásához nyissa meg a Ciklusok fület
+En esta planta no hay sanitización en caliente del lado de la RO: abra Ciclos para la sanitización del tanque y del lazo
+
+#7392
+Pas de pompes de production sur cette installation
+Não há bombas de produção nesta planta
+本装置没有生产泵
+На этой установке нет производственных насосов
+W tej instalacji nie ma pomp produkcyjnych
+Ezen az üzemen nincsenek termelő szivattyúk
+En esta planta no hay bombas de producción
+
+#7393
+{1} est un contact NF (arrêt), donc l'entrée vaut 1 tant que personne ne l'actionne. Le programme la lit aussi avec un contact NF (double NF) : remplacez-le par un contact NO.
+{1} é um contato NF (parada), então a entrada vale 1 enquanto ninguém o aciona. O programa também o lê com um contato NF (duplo NF): troque por um contato NA.
+{1} 是常闭（停止）触点，因此在无人按下时输入为 1。程序也用常闭触点读取它（双重常闭）：请改为常开触点。
+{1} — это НЗ-контакт (стоп), поэтому вход равен 1, пока его никто не нажимает. Программа тоже читает его НЗ-контактом (двойное НЗ): замените на НО-контакт.
+{1} jest stykiem NC (stop), więc wejście ma wartość 1, dopóki nikt go nie naciśnie. Program odczytuje go również stykiem NC (podwójne NC): zmień na styk NO.
+A(z) {1} NC (stop) érintkező, ezért a bemenet 1, amíg senki nem nyomja meg. A program is NC érintkezővel olvassa (dupla NC): cserélje NO érintkezőre.
+{1} es un contacto NC (paro), por lo que la entrada vale 1 mientras nadie lo pulsa. El programa también lo lee con un contacto NC (doble NC): cámbielo a un contacto NA.
+
+#7394
+{1} est câblé sur {2}, un contact NF (arrêt) : l'entrée lit 1 tant que personne ne l'actionne, et le programme ne la lit qu'avec des contacts NF, donc ces contacts sont ouverts jusqu'à ce que quelqu'un appuie sur le bouton. Pour un arrêt, utilisez un contact NO : ainsi, un appui sur le bouton ou un fil coupé arrêtent tous deux (sécurité positive).
+{1} está ligado a {2}, um contato NF (parada): a entrada lê 1 enquanto ninguém o aciona, e o programa só o lê com contatos NF, então esses contatos ficam abertos até alguém apertar o botão. Para uma parada use um contato NA: assim, apertar o botão ou um fio rompido param ambos (falha segura).
+{1} 接到了 {2}，这是一个常闭（停止）触点：无人按下时输入读数为 1，而程序只用常闭触点读取它，因此这些触点在有人按下按钮之前一直是断开的。停止应使用常开触点：这样按下按钮或断线都会停机（故障安全）。
+{1} подключён к {2} — это НЗ-контакт (стоп): вход читается как 1, пока его никто не нажимает, а программа читает его только НЗ-контактами, поэтому эти контакты разомкнуты, пока кто-то не нажмёт кнопку. Для останова используйте НО-контакт: тогда и нажатие кнопки, и обрыв провода останавливают (отказобезопасно).
+{1} jest podłączony do {2}, czyli styku NC (stop): wejście odczytuje 1, dopóki nikt go nie naciśnie, a program odczytuje je tylko stykami NC, więc te styki są otwarte, dopóki ktoś nie naciśnie przycisku. Do zatrzymania użyj styku NO: wtedy zarówno naciśnięcie przycisku, jak i przerwany przewód zatrzymują (bezpieczeństwo przy awarii).
+A(z) {1} a(z) {2} NC (stop) érintkezőre van kötve: a bemenet 1-et olvas, amíg senki nem nyomja meg, a program pedig csak NC érintkezőkkel olvassa, így ezek az érintkezők nyitva vannak, amíg valaki meg nem nyomja a gombot. Leállításhoz használjon NO érintkezőt: ekkor a gomb megnyomása és a szakadt vezeték is leállít (hibabiztos).
+{1} está cableado a {2}, un contacto NC (paro): la entrada lee 1 mientras nadie lo pulsa, y el programa solo lo lee con contactos NC, por lo que esos contactos están abiertos hasta que alguien pulse el botón. Para un paro use un contacto NA: así, tanto pulsar el botón como un cable roto detienen (seguridad positiva).
+
+#7395
+L'arrêt d'urgence {1} arrive directement sur l'entrée {2} d'un automate standard. Un arrêt d'urgence doit aussi couper l'alimentation par câblage matériel ou par un relais de sécurité (IEC 60204-1, ISO 13850) : l'entrée de l'automate n'est que le signal.
+A parada de emergência {1} vai direto para a entrada {2} de um CLP padrão. Uma parada de emergência também deve cortar a energia por fiação direta ou por um relé de segurança (IEC 60204-1, ISO 13850): a entrada do CLP é apenas o sinal.
+急停按钮 {1} 直接接入标准 PLC 的输入 {2}。急停还必须通过硬接线或安全继电器切断电源（IEC 60204-1、ISO 13850）：PLC 输入只是信号。
+Аварийный останов {1} подключён прямо ко входу {2} обычного ПЛК. Аварийный останов должен также отключать питание жёстким монтажом или реле безопасности (IEC 60204-1, ISO 13850): вход ПЛК — только сигнал.
+Wyłącznik awaryjny {1} jest podłączony bezpośrednio do wejścia {2} standardowego sterownika PLC. Wyłącznik awaryjny musi też odcinać zasilanie przez okablowanie sprzętowe lub przekaźnik bezpieczeństwa (IEC 60204-1, ISO 13850): wejście PLC to tylko sygnał.
+A(z) {1} vészleállító közvetlenül a szabványos PLC {2} bemenetére csatlakozik. A vészleállítónak vezetékezéssel vagy biztonsági relével a feszültséget is le kell választania (IEC 60204-1, ISO 13850): a PLC-bemenet csak jelzés.
+La parada de emergencia {1} va directamente a la entrada {2} de un PLC estándar. Una parada de emergencia también debe cortar la alimentación mediante cableado directo o un relé de seguridad (IEC 60204-1, ISO 13850): la entrada del PLC es solo la señal.
+
+#7396
+Écart entre cartons {1} mm < {2} mm : le déclencheur de la caméra voit deux cartons comme un seul, les codes ne sont pas imprimés. Accélérez le convoyeur de sérialisation.
+Distância entre caixas {1} mm < {2} mm: o gatilho da câmera vê duas caixas como uma só e os códigos não são impressos. Acelere a esteira de serialização.
+纸盒间距 {1} mm < {2} mm：相机触发器会把两个纸盒当成一个，代码不会被打印。请加快序列化输送带的速度。
+Зазор между коробками {1} мм < {2} мм: датчик запуска камеры видит две коробки как одну, коды не печатаются. Увеличьте скорость конвейера сериализации.
+Odstęp między kartonikami {1} mm < {2} mm: wyzwalacz kamery widzi dwa kartoniki jako jeden, kody nie są drukowane. Przyspiesz taśmę serializacji.
+A dobozok közti távolság {1} mm < {2} mm: a kamera triggere két dobozt egynek lát, a kódok nem nyomtatódnak ki. Gyorsítsa fel a szerializációs szállítószalagot.
+Separación entre cajas {1} mm < {2} mm: el disparador de la cámara ve dos cajas como una y los códigos no se imprimen. Acelere la cinta de serialización.
+
+#7397
+Mémoire rémanente : le programme conserve MB0-MB{1} en cas de coupure de courant. Dans TIA Portal, ouvrez Variables API > Afficher toutes les variables > Rémanence (bouton) et réglez « Nombre d'octets de mémoire à partir de MB0 » = {2}. Le fichier de table des variables ne peut pas contenir ce réglage.
+Memória retentiva: o programa mantém MB0-MB{1} após uma queda de energia. No TIA Portal abra Variáveis do CLP > Mostrar todas as variáveis > Retenção (botão) e defina "Número de bytes de memória a partir de MB0" = {2}. O arquivo da tabela de variáveis não pode conter essa configuração.
+保持存储器：程序在断电后保留 MB0-MB{1}。在 TIA Portal 中打开 PLC 变量 > 显示所有变量 > 保持性（按钮），并将“从 MB0 开始的存储字节数”设为 {2}。变量表文件无法包含此设置。
+Хранение данных при потере питания: программа сохраняет MB0-MB{1} при отключении питания. В TIA Portal откройте Переменные ПЛК > Показать все переменные > Сохранение (кнопка) и задайте «Число байтов памяти, начиная с MB0» = {2}. Файл таблицы переменных не может содержать эту настройку.
+Pamięć podtrzymywana: program zachowuje MB0-MB{1} po zaniku zasilania. W TIA Portal otwórz Zmienne PLC > Pokaż wszystkie zmienne > Podtrzymanie (przycisk) i ustaw „Liczba bajtów pamięci od MB0” = {2}. Plik tabeli zmiennych nie może zawierać tego ustawienia.
+Megőrzött memória: a program áramkimaradás esetén is megtartja az MB0-MB{1} területet. A TIA Portalban nyissa meg a PLC-változók > Összes változó megjelenítése > Megőrzés (gomb) részt, és állítsa a „Memóriabájtok száma MB0-tól” értéket {2}-re. A változótábla fájl nem tudja tartalmazni ezt a beállítást.
+Memoria remanente: el programa conserva MB0-MB{1} tras un corte de energía. En TIA Portal abra Variables PLC > Mostrar todas las variables > Remanencia (botón) y fije "Número de bytes de memoria a partir de MB0" = {2}. El archivo de la tabla de variables no puede contener este ajuste.

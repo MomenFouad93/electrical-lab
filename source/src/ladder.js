@@ -1,5 +1,6 @@
 /* Ladder (LAD) for the compact PLC, Siemens-style addresses.
-   Program JSON: { v:1, sym:{ 'I0.0':'Start' }, nets:[ { c:'comment', s:[items], o:[outputs] } ] }
+   Program JSON: { v:1, sym:{ 'I0.0':'Start' }, ret:0, nets:[ { c:'comment', s:[items], o:[outputs] } ] }   (ret = retentive bytes MB0..MB(ret-1), 0-16)
+   Warm restart (power-up, STOP -> RUN): M, MW, timers, counters, edges cleared except the retentive bytes (LD.restart).
    items:   {t:'NO'|'NC'|'P'|'N', a:'I0.0'}  {t:'CMP', op:'<', a:'MW10', b:'90'}  {t:'PAR', br:[[items],[items]]}
    outputs: {t:'COIL'|'SET'|'RST', a:'Q0.0'}  {t:'TON'|'TOF'|'TP', a:'T1', pt:5}  {t:'CTU', a:'C1', pv:10, r:'I0.3'}
             {t:'SCALE', in:'IW64', lo:0, hi:100, out:'MW10'}  {t:'MOVE', in:'50', out:'MW12'}  {t:'ADD'|'SUB'|'MUL'|'DIV', a, b, out}
@@ -79,6 +80,7 @@
   LD.sanitize = function (o) {
     const prog = { v: 1, sym: {}, nets: [] };
     if (!o || typeof o !== 'object') return prog;
+    if (+o.ret > 0) prog.ret = Math.round(num(o.ret, 0, 0, 16)); // retentive memory bytes MB0..MB(ret-1), like the S7-1200 'Retain' setting
     if (o.sym && typeof o.sym === 'object') for (const k of Object.keys(o.sym).slice(0, 200)) { const kk = LD.norm(S(k, 12)); if (kk && kk !== '__PROTO__') prog.sym[kk] = S(o.sym[k], 24); }
     for (const n of (Array.isArray(o.nets) ? o.nets : []).slice(0, 64)) {
       if (!n || typeof n !== 'object') continue;
@@ -153,8 +155,21 @@
   /* ---------- scan ---------- */
   const TRACE = new WeakMap(); // part -> [ {items:{path:{pin,pout,st,val}}, outs:[...], rung} ]
   LD.trace = (p) => TRACE.get(p) || [];
+  /* Warm restart like a real CPU after power-up or STOP -> RUN: non-retain memory (M, MW), timers, counters and edge memory are cleared,
+     so a latched "running" bit cannot restart a machine by itself when the power comes back (IEC 60204-1, 7.5).
+     run() is only called while the CPU is powered and in RUN, and circuit.time grows by dt every tick: a bigger gap = it was off. */
+  LD.restart = function (st, ret) {
+    ret = ret || 0; // bytes MB0..MB(ret-1) are retentive: their M bits and the words MWk with k + 1 < ret survive
+    const mb = new Array(128).fill(0), mw = {};
+    for (let i = 0; i < ret * 8; i++) mb[i] = (st.mb && st.mb[i]) || 0;
+    for (const k of Object.keys(st.mw || {})) if (+k + 1 < ret) mw[k] = st.mw[k];
+    st.mb = mb; st.mw = mw; st.tm = {}; st.ct = {}; st.ed = {}; st.boots = (st.boots || 0) + 1;
+  };
   LD.run = function (p, st, dt, circuit, nQ) {
-    const nI = LD.ioOf(p).nI, prog = LD.progOf(p), M = mem(st, nQ || LD.ioOf(p).nQ, nI), tr = [];
+    const now = circuit && circuit.time;
+    const prog = LD.progOf(p);
+    if (typeof now === 'number' && dt > 0) { if (typeof st.ldT === 'number' && now - st.ldT > dt * 1.5 + 1e-6) LD.restart(st, prog.ret); st.ldT = now; }
+    const nI = LD.ioOf(p).nI, M = mem(st, nQ || LD.ioOf(p).nQ, nI), tr = [];
     let errs = prog.bad ? 1 : 0;
     prog.nets.forEach((n, ni) => {
       const t = { items: {}, outs: [], rung: false };
@@ -191,9 +206,10 @@
           case 'TON': case 'TOF': case 'TP': {
             const b = LD.bitInfo(o.a); if (!b || b.area !== 'T') { errs++; break; }
             const T = st.tm[b.k] || (st.tm[b.k] = { et: 0, q: 0, run: 0, pin: 0 }), pt = +o.pt || 0;
-            if (o.t === 'TON') { if (rung) { T.et = Math.min(pt, T.et + dt); T.q = T.et >= pt ? 1 : 0; } else { T.et = 0; T.q = 0; } }
-            else if (o.t === 'TOF') { if (rung) { T.q = 1; T.et = 0; } else if (T.q) { T.et = Math.min(pt, T.et + dt); if (T.et >= pt) T.q = 0; } }
-            else { if (rung && !T.pin && !T.run) { T.run = 1; T.et = 0; } if (T.run) { T.et = Math.min(pt, T.et + dt); if (T.et >= pt) T.run = 0; } else if (!rung) T.et = 0; T.q = T.run ? 1 : 0; }
+            const up = () => { T.et = T.et + dt >= pt - 1e-9 ? pt : T.et + dt; }; // 0.05 s added 100 times is 4.999..., not 5
+            if (o.t === 'TON') { if (rung) { up(); T.q = T.et >= pt ? 1 : 0; } else { T.et = 0; T.q = 0; } }
+            else if (o.t === 'TOF') { if (rung) { T.q = 1; T.et = 0; } else if (T.q) { up(); if (T.et >= pt) T.q = 0; } }
+            else { if (rung && !T.pin && !T.run) { T.run = 1; T.et = 0; } if (T.run) { up(); if (T.et >= pt) T.run = 0; } else if (!rung) T.et = 0; T.q = T.run ? 1 : 0; }
             T.pin = rung ? 1 : 0; T.pt = pt;
             eno = !!T.q; val = T.et;
             break;
@@ -214,7 +230,7 @@
           case 'MOVE': if (rung) M.setWord(o.out, M.word(o.in)); val = [M.word(o.in), M.word(o.out)]; break;
           default: {
             const x = M.word(o.a), y = M.word(o.b);
-            if (rung) { let r = 0; if (o.t === 'ADD') r = x + y; else if (o.t === 'SUB') r = x - y; else if (o.t === 'MUL') r = x * y; else { if (y === 0) { eno = false; errs++; } else r = x / y; } if (eno) M.setWord(o.out, r); }
+            if (rung) { let r = 0; if (o.t === 'ADD') r = x + y; else if (o.t === 'SUB') r = x - y; else if (o.t === 'MUL') r = x * y; else { if (y === 0) { eno = false; errs++; } else r = x / y; } if (eno && (r > 32767 || r < -32768)) eno = false; /* Int overflow: ENO = 0 like the CPU */ if (eno || o.t !== 'DIV') M.setWord(o.out, r); }
             val = [x, y, M.word(o.out)];
           }
         }
@@ -239,6 +255,14 @@
     return out;
   };
   const pinOf = (b) => (b.area === 'I' ? 'I' + b.i : b.area === 'Q' ? 'Q' + b.i : null);
+  /* NC stop buttons / E-stops wired straight to input i (tags) */
+  const NCDEV = { PB_NC: 1, ESTOP: 2, ESTOP2: 2 };
+  function ncDevs(c, p, i, estop) {
+    const out = [];
+    for (const x of LD.wiredTo(c, p, 'I' + i)) { const q = c.parts.find((y) => y.tag === x.split(':')[0]); const k = q && NCDEV[q.type]; if (k && (!estop || k === 2) && !out.includes(q.tag)) out.push(q.tag); }
+    return out;
+  }
+  LD.ncDevs = ncDevs;
 
   /* ---------- who writes an address ---------- */
   function writers(prog, a) {
@@ -291,6 +315,8 @@
       if (b.area === 'I') {
         const w = LD.wiredTo(c, p, 'I' + b.i), vin = st.i[b.i] ? '24 V' : '0 V';
         if (!w.length) return E('Nothing is wired to terminal ' + TN('I', b.i) + ' of ' + p.tag + '.', 'مفيش حاجة متوصلة على طرف ' + TN('I', b.i) + ' في ' + p.tag + '.');
+        const nc = kind === 'NC' && v && c && !readsNO(a) ? ncDevs(c, p, b.i) : [];
+        if (nc.length) return E(nc.join(', ') + ' is an NC (stop) contact, so the input is 1 while nobody presses it. The program reads it with an NC contact too (double NC): change it to an NO contact.', nc.join('، ') + ' كونتاكت NC (ستوب)، فالمدخل بيبقى 1 طول ما محدش داسس عليه. والبرنامج كمان بيقراه بكونتاكت NC (NC مرتين): غيّره لكونتاكت NO.');
         return E('The input sees ' + vin + ' from ' + w.join(', ') + '. Either that device really is in this state, or it or its wire to ' + p.tag + ':' + TN('I', b.i) + ' is faulty: check with the meter.', 'المدخل شايف ' + vin + ' من ' + w.join('، ') + '. يا إما الجهاز ده فعلا في الحالة دي، يا إما هو أو سلكه لـ' + p.tag + ':' + TN('I', b.i) + ' فيه عطل: افحص بالميتر.');
       }
       if (b.area === 'T') {
@@ -309,6 +335,7 @@
       }
       return E('', '');
     }
+    function readsNO(a) { let f = false; const w = (items) => items.forEach((it) => { if (it.t === 'PAR') it.br.forEach(w); else if (it.t !== 'NC' && it.t !== 'CMP' && LD.norm(it.a) === a) f = true; }); prog.nets.forEach((nn) => w(nn.s)); return f; }
     function setsOf(a) { a = LD.norm(a); const o = { set: [], rst: [] }; prog.nets.forEach((nn, k) => nn.o.forEach((x) => { if (LD.norm(x.a) === a && x.t === 'SET') o.set.push(k); if (LD.norm(x.a) === a && x.t === 'RST') o.rst.push(k); })); return o; }
     function wordTrail(a) {
       const w = LD.wordInfo(a); if (!w || w.area !== 'MW') return ['', ''];
@@ -333,10 +360,13 @@
     const noteRead = (a, ni) => { a = LD.norm(a); if (!reads.has(a)) reads.set(a, ni); };
     const checkBit = (a, ni, what) => { if (!LD.bitInfo(a, nQ, nI)) add('bad', ni, E(what + ' "' + (a || '?') + '" is not a valid bit address (' + rI + ', ' + rQ + ', M0.0-M15.7, T0-T31, C0-C15).', what + ' "' + (a || '?') + '" مش عنوان بت صحيح (' + rI + '، ' + rQ + '، M0.0-M15.7، T0-T31، C0-C15).')); };
     const checkWord = (a, ni, what) => { if (!LD.wordInfo(a)) add('bad', ni, E(what + ' "' + (a || '?') + '" is not a number or word address (MW0-MW62, IW64, IW66, QW80, T1, C1).', what + ' "' + (a || '?') + '" مش رقم ولا عنوان وورد (MW0-MW62، IW64، IW66، QW80، T1، C1).')); };
+    const ncIn = new Map(), noIn = new Set(); // inputs read with an NC contact / with NO or edge contacts
     const walk = (items, ni) => items.forEach((it) => {
       if (it.t === 'PAR') { it.br.forEach((b) => walk(b, ni)); return; }
       if (it.t === 'CMP') { checkWord(it.a, ni, 'Compare'); checkWord(it.b, ni, 'Compare'); noteRead(it.a, ni); noteRead(it.b, ni); return; }
       checkBit(it.a, ni, 'Contact'); noteRead(it.a, ni);
+      if (it.t === 'NC' && !ncIn.has(LD.norm(it.a))) ncIn.set(LD.norm(it.a), ni);
+      if (it.t !== 'NC') noIn.add(LD.norm(it.a));
     });
     prog.nets.forEach((n, ni) => {
       walk(n.s, ni);
@@ -370,6 +400,15 @@
       if (!b && w && w.area === 'MW' && !writers(prog, a).length) add('warn', ni, E(a + ' is read but never written, so it stays 0.', a + ' بيتقري ومحدش بيكتب فيه، فهيفضل 0.'));
       if (b && b.area === 'I' && c && !LD.wiredTo(c, p, 'I' + b.i).length) add('warn', ni, E(a + ' is used, but nothing is wired to terminal ' + TN('I', b.i) + ' of ' + p.tag + '.', a + ' مستخدم، لكن مفيش حاجة متوصلة على طرف ' + TN('I', b.i) + ' في ' + p.tag + '.'));
       if (w && w.area === 'IW' && c && !LD.wiredTo(c, p, 'AI' + w.i).length) add('warn', ni, E(a + ' reads analog input AI' + w.i + ', but nothing is wired to it.', a + ' بيقرا المدخل الأنالوج AI' + w.i + ' ومفيش حاجة متوصلة عليه.'));
+    }
+    if (c) for (const [a, ni] of ncIn) {
+      if (noIn.has(a)) continue; // also read as NO somewhere: the NC use is deliberate (e.g. "hold Stop and press Start")
+      const b = LD.bitInfo(a, nQ, nI), d = b && b.area === 'I' ? ncDevs(c, p, b.i) : [];
+      if (d.length) add('warn', ni, E(a + ' is wired to ' + d.join(', ') + ', an NC (stop) contact: the input reads 1 while nobody presses it, and the program only reads it with NC contacts, so those contacts are open until someone presses the button. For a stop use an NO contact: then pressing the button or a broken wire both stop (fail-safe).', a + ' متوصل على ' + d.join('، ') + '، وده كونتاكت NC (ستوب): المدخل بيقرا 1 طول ما محدش داسس عليه، والبرنامج بيقراه بكونتاكت NC بس، فالكونتاكتات دي مفتوحة لحد ما حد يدوس على الزرار. للإيقاف استخدم كونتاكت NO: ساعتها الضغط على الزرار أو السلك المقطوع الاتنين بيوقفوا (أمان).'));
+    }
+    if (c) for (let i = 0; i < nI; i++) {
+      const es = ncDevs(c, p, i, true);
+      if (es.length) add('info', reads.has(LD.ioAddr('I', i)) ? reads.get(LD.ioAddr('I', i)) : -1, E('Emergency stop ' + es.join(', ') + ' goes straight into input ' + LD.ioAddr('I', i) + ' of a standard PLC. An E-stop must also cut the power by hard wiring or a safety relay (IEC 60204-1, ISO 13850): the PLC input is only the signal.', 'زرار الطوارئ ' + es.join('، ') + ' داخل على المدخل ' + LD.ioAddr('I', i) + ' في PLC عادي على طول. الطوارئ لازم كمان تفصل الباور بتوصيل مباشر أو ريلاي أمان (IEC 60204-1، ISO 13850): مدخل الـPLC مجرد إشارة.'));
     }
     if (c) for (const [a] of coils) {
       const b = LD.bitInfo(a, nQ, nI);

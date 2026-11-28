@@ -45,7 +45,7 @@
     receiver: A('Inlet valve locked closed, drain open, gauge at 0 bar. Keep the drain open.', 'فالف الدخل مقفول بقفل، الدرين مفتوح، العداد 0 بار. سيب الدرين مفتوح.'),
     accum: A('Pump locked out, bleed valve open to tank, oil gauge at 0 bar. The gas pre-charge stays.', 'الطلمبة مقفولة، فالف التفريغ مفتوح للتانك، عداد الزيت 0 بار. شحنة الغاز بتفضل.'),
     capbank: A('Supply locked, wait done, discharged with a resistor stick. Meter reads 0 V.', 'المصدر مقفول، الانتظار خلص، التفريغ بعصاية مقاومة. الجهاز بيقرا 0 فولت.'),
-    ram: A('Air isolated and vented, safety block under the ram, padlock on the block.', 'الهوا معزول ومفرّغ، بلوكة أمان تحت الرام، قفل على البلوكة.'),
+    ram: A('Safety block under the ram first, then air isolated and vented, padlock on the block.', 'بلوكة الأمان تحت الرام الأول، وبعدين الهوا معزول ومفرّغ، وقفل على البلوكة.'),
     spring: A('Spring released or held by a pin. The pin carries a padlock.', 'السوستة متحررة أو ماسكها بنّ. البنّ عليه قفل.'),
     hotpipe: A('Isolated, drained and cooled. Surface below the limit, area barriered and tagged.', 'معزولة ومصرّفة ومبردة. حرارة السطح أقل من الحد، المنطقة محاطة بحاجز وتاج.'),
     padlock: A('Your own lock, your own key. The key stays on you.', 'قفلك انت ومفتاحك انت. المفتاح معاك.'),

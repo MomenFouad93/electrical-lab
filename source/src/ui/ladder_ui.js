@@ -384,7 +384,7 @@
       if (LU.issues) {
         const c = h('div', { class: 'card' }, h('h3', { text: T(['Program check', 'فحص البرنامج']) }));
         if (!LU.issues.length) c.appendChild(h('p', { class: 'mute', text: T(['No problems found.', 'مفيش مشاكل.']) }));
-        for (const x of LU.issues) c.appendChild(h('div', { class: 'pl-prob ' + x.lvl, onclick: () => { LU.sel = null; const el = nets.children[x.ni]; if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1200); } } }, h('b', { text: 'N' + (x.ni + 1) }), ' ', T(x.msg)));
+        for (const x of LU.issues) c.appendChild(h('div', { class: 'pl-prob ' + x.lvl, onclick: () => { LU.sel = null; const el = nets.children[x.ni]; if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1200); } } }, x.ni >= 0 ? h('b', { text: 'N' + (x.ni + 1) }) : null, x.ni >= 0 ? ' ' : null, T(x.msg)));
         root.appendChild(c);
       }
       root.appendChild(h('div', { class: 'card' }, h('h3', { text: T(['Watch table', 'جدول المراقبة']) }), h('p', { class: 'mute sm', text: T(['Live values from the PLC. Tap an M bit to change it (modify).', 'القيم الحية من الـPLC. اضغط على بت M عشان تغيّره.']) }), h('div', { id: 'ldWatch', class: 'ld-watch' })));

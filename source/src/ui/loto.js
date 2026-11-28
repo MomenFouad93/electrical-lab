@@ -71,6 +71,8 @@
   function release(e) {
     const R = LO.run, a = R.en[e.id];
     if (!e.pts.every((pid) => !pst(pid).on && locked(pid))) { fb('bad', ['Isolate and lock the sources first, then release the stored energy.', 'اعزل واقفل المصادر الأول وبعدين فرّغ الطاقة المخزنة.'], 6, 'releaseearly_' + e.id); return; }
+    const grav = R.sc.energies.find((x) => x.kind === 'grav' && x.release && !R.en[x.id].rel);
+    if (e.kind === 'pneu' && grav) fb('bad', ['The ram drops when you vent the air! Put the safety block under the raised ram first, then vent.', 'الرام بيقع لما تفرّغ الهوا! حط بلوكة الأمان تحت الرام المرفوع الأول وبعدين فرّغ.'], 35, 'ventbeforeblock');
     if (e.release.id === 'wait') { R.f.wait += 1; fb('', ['Waiting... DC bus now ' + busV().toFixed(0) + ' V.', 'بنستنى... الـDC bus دلوقتي ' + busV().toFixed(0) + ' فولت.']); if (busV() < 50) a.rel = true; }
     else if (e.release.id === 'block') { a.rel = true; R.f.block = true; fb('ok', ['The safety block is under the ram.', 'بلوكة الأمان تحت الرام.']); }
     else { a.rel = true; fb('ok', ['Pressure vented through the bleed valve.', 'الضغط اتفرّغ من فالف التفريغ.']); }
@@ -322,7 +324,7 @@
       const a = R.en[e.id], extra = e.release.id === 'wait' ? h('div', { class: 'mute', text: T(['DC bus: ', 'DC bus: ']) + busV().toFixed(0) + ' V   (' + R.f.wait + ' min)' }) : null;
       er.appendChild(h('div', { class: 'kv', style: { alignItems: 'center' } }, h('span', {}, T(e.name), extra), h('button', { class: 'btn sm' + (a.rel ? ' ok' : ''), onclick: () => release(e), text: (a.rel ? '✔ ' : '') + T(e.release.label) })));
     }
-    sec(4, h('div', {}, hint(['After the sources are isolated and locked, release trapped pressure, hold raised parts and let capacitors discharge.', 'بعد ما المصادر تتعزل وتتقفل، فرّغ الضغط المحبوس وثبّت الأجزاء المرفوعة وسيب الكباسيتورات تفضى.']), er));
+    sec(4, h('div', {}, hint(['After the sources are isolated and locked, block raised parts first, then release trapped pressure and let capacitors discharge.', 'بعد ما المصادر تتعزل وتتقفل، ثبّت الأجزاء المرفوعة الأول، وبعدين فرّغ الضغط المحبوس وسيب الكباسيتورات تفضى.']), er));
     sec(5, verifyBody(R));
     grid.appendChild(right); right.appendChild(acc);
     root.appendChild(grid);

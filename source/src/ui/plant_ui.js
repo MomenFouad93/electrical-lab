@@ -188,7 +188,7 @@
       }
       if (G.moved) { if (G.unit) changed(); return; }
       if (G.unit) {
-        if (G.unit.type === 'CTRL' && G.act && WT()) { B().ed.push(); const m = WT().ctrlAct(G.unit, G.act); if (m) { ui.click(); ui.toast(G.unit.tag + ': ' + T(m), '', 1800); } changed(); }
+        if (G.unit.type === 'CTRL' && G.act && WT()) { B().ed.push(); const m = WT().ctrlAct(G.unit, G.act, plant()); if (m) { ui.click(); ui.toast(G.unit.tag + ': ' + T(m), '', 1800); } changed(); }
         else if (G.unit.type === 'BOTTLE' && G.act === 'reset') { B().ed.push(); PL.bottleReset(G.unit); ui.click(); ui.toast(G.unit.tag + ': ' + T(['jam reset', 'الزرجنة اتعملها ريست']), 'ok', 1800); changed(); }
         else if (G.act === 'toggle' || ((G.unit.type === 'VALVE' || G.unit.type === 'POU') && B().ed.mode === 'test')) toggleValve(G.unit);
         select(G.unit.id, null);
@@ -347,7 +347,7 @@
     style: ['Drawing style', 'شكل الرسمة'], stock: ['Liquid in it (L, 0 = endless)', 'الكمية اللي فيه (لتر، 0 = مالهاش آخر)'],
     s1: ['S1: bottle under the filler (panel sensor)', 'S1: زجاجة تحت التعبئة (سنسور في اللوحة)'], s2: ['S2: bottle under the capper (panel sensor)', 'S2: زجاجة تحت الكابس (سنسور في اللوحة)'],
     cyl: ['Capping cylinder: 5/2 valve coil (panel)', 'سلندر الغطا: كويل فالف 5/2 (اللوحة)'], rup: ['Cylinder up reed switch (panel, optional)', 'ريد سويتش السلندر فوق (اللوحة، اختياري)'], rdn: ['Cylinder down reed switch (panel, optional)', 'ريد سويتش السلندر تحت (اللوحة، اختياري)'],
-    bvol: ['Bottle volume (L)', 'حجم الزجاجة (لتر)'], rate: ['Bottles fed per minute', 'زجاجات داخلة في الدقيقة'], speed: ['Belt speed at full motor speed (m/min)', 'سرعة السير على أقصى سرعة موتور (م/د)'],
+    bvol: ['Bottle volume (L)', 'حجم الزجاجة (لتر)'], screw: ['Infeed timing screw (fixed bottle spacing)', 'بريمة تغذية (مسافة ثابتة بين الزجاجات)'], rate: ['Bottles fed per minute', 'زجاجات داخلة في الدقيقة'], speed: ['Belt speed at full motor speed (m/min)', 'سرعة السير على أقصى سرعة موتور (م/د)'],
     eff: ['Effectiveness (0-1)', 'الكفاءة (0-1)'], tx: ['Transmitter (panel)', 'الترانسميتر (اللوحة)'], range: ['Range (full scale)', 'المدى (أقصى قراءة)'], sw: ['Switch (panel)', 'السويتش (اللوحة)'], set: ['Set point', 'نقطة الضبط'],
   };
   const LT = PL.linkTypes;
@@ -384,7 +384,9 @@
     return s.tag;
   }
   PU.inspector = function () {
-    if (B().view !== 'plant') return;
+    const bv = B().view;
+    if (bv === 'all' && !PU.sel && !PU.selPipe) { B().inspector(B().ed); return; } // Whole plant with no unit picked: the panel card
+    if (bv !== 'plant' && bv !== 'all') return;
     const root = $('#pane-part'); root.innerHTML = '';
     const pl = plant();
     const u = pl && PU.sel ? pl.units.find((x) => x.id === PU.sel) : null;

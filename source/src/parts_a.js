@@ -108,16 +108,19 @@
     init(p) { p.state = { vp: 0, ph: 0 }; },
     elements(p, ctx) {
       const out = [];
-      if (p.fault !== 'open_pri') out.push(Z(P(p, 'P1'), P(p, 'P2'), p.props.pri * p.props.pri / 100, 0, { tag: 'pri' }));
+      // the primary draws the no-load current (about 8 VA) plus what the secondary delivers (efficiency 90 %), so a primary fuse sees a secondary overload or short
+      if (p.fault !== 'open_pri') out.push(Z(P(p, 'P1'), P(p, 'P2'), p.props.pri * p.props.pri / (8 + (p.state.sl || 0) / 0.9), 0, { tag: 'pri' }));
       const v = (ctx.dead ? 0 : p.state.vp) * (p.props.sec / p.props.pri);
       if (p.fault !== 'open_pri') {
         const n = INT(p, 's');
-        out.push(VS(P(p, 'S2'), n, { vac: v, ph: p.state.ph, f: 50, tag: 's' }), Z(n, P(p, 'S1'), 0.3, 0, { tag: 'sz' }));
+        // short-circuit impedance uk about 5 % of 100 VA: 0.3 Ω at 24 V, 27.5 Ω at 230 V (a short gives about 19 x rated current)
+        out.push(VS(P(p, 'S2'), n, { vac: v, ph: p.state.ph, f: 50, tag: 's' }), Z(n, P(p, 'S1'), 0.052 * p.props.sec * p.props.sec / 100, 0, { tag: 'sz' }));
       }
       return out;
     },
     update(p, sim) {
-      const e = sim.e(p.id, 'pri');
+      const e = sim.e(p.id, 'pri'), s = sim.e(p.id, 'sz');
+      p.state.sl = s ? Math.min(50000, (p.state.vp || 0) * (p.props.sec / p.props.pri) * cabs(s.r_.iac)) : 0; // VA delivered by the secondary
       if (!e) { p.state.vp = 0; return; }
       p.state.vp = cabs(e.r_.vac);
       p.state.ph = EL.carg(e.r_.vac);
@@ -165,8 +168,10 @@
         const mag = kind === 'MPCB' ? 13 : { B: 5, C: 10, D: 20 }[p.props.curve] || 10;
         if (I > mag * In) { st.tripped = true; st.on = false; st.cause = 'short'; EL.emit('trip', p, 'magnetic'); return; }
         const r = I / In;
-        const K = kind === 'MPCB' ? 508 : 250;
-        if (r > 1.13) st.heat += dt * (r * r - 1) / K; else st.heat = Math.max(0, st.heat - dt * st.heat / 120);
+        // MCB: typical IEC 60898 thermal curve (no trip at 1.13 x, about 7 min at 1.45 x, 24 s at 2.55 x, 4 s at 4 x).
+        // MPCB: class 10 (10 s at 7.2 x Ir, about 7 min at 1.5 x).
+        const tTrip = kind === 'MPCB' ? 508 / (r * r - 1) : 60 / (r * r - 1) + 900 * Math.exp(-3 * (r - 1.13));
+        if (r > 1.13) st.heat += dt / tTrip; else st.heat = Math.max(0, st.heat - dt * st.heat / 120);
         if (st.heat >= 1) { st.tripped = true; st.on = false; st.cause = 'overload'; EL.emit('trip', p, 'thermal'); }
       },
       press(p, ev) {
@@ -269,7 +274,7 @@
     elements(p, ctx) {
       const s = p.state, out = [];
       if (p.fault === 'dead') { return out; }
-      const star = INT(p, 'sn'), Rin = Math.max(200, (230 * 230) / (s.pin / 3));
+      const star = INT(p, 'sn'), Rin = (230 * 230) / (Math.max(25, Math.min(s.pin, 1600 * +p.props.kw + 25)) / 3); // input power = output / 0.96 (up to 1.6 x the drive size)
       for (const ph of ['R', 'S', 'T']) out.push(Z(P(p, ph), star, Rin, 0, { tag: 'in' + ph }));
       if (s.bus > 5 && !ctx.dead) { const n = INT(p, 'bus'); out.push(VS(P(p, 'BN'), n, { vdc: s.bus, tag: 'bus' }), Z(n, P(p, 'BP'), 500, 0, { tag: 'busz' })); }
       if (s.bus > 300 && !ctx.dead) {
@@ -304,7 +309,7 @@
         if (s.bus < 450 && s.out) { s.out = false; }
       }
       if (s.bus < 5) s.bus = 0;
-      if (s.bus < 350) { s.f = 0; s.out = false; s.run = false; return; }
+      if (s.bus < 350) { s.f = 0; s.out = false; s.run = false; s.pin = 25; return; }
       // commands
       const di1 = sim.vdc(P(p, 'DI1'), P(p, 'DCM')) > 15, di2 = sim.vdc(P(p, 'DI2'), P(p, 'DCM')) > 15;
       let run = false, dir = 1;
@@ -314,7 +319,7 @@
       let fr = p.props.ref === 'ai' ? fmax * Math.max(0, Math.min(1, sim.vdc(P(p, 'AI1'), P(p, 'AGM')) / 10)) : +p.props.fset;
       fr = Math.min(fr, 100);
       s.fref = fr;
-      if (s.fault) { s.out = false; s.f = Math.max(0, s.f - dt * 50); if (s.f < 0.05) s.f = 0; return; }
+      if (s.fault) { s.out = false; s.f = Math.max(0, s.f - dt * 50); if (s.f < 0.05) s.f = 0; s.pin = 25; return; }
       if (run) {
         if (dir !== s.fwd && s.f > 0.5) { // decelerate to zero before reversing
           s.f = Math.max(0, s.f - dt * 50 / p.props.ramp);

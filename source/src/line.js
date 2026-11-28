@@ -23,6 +23,9 @@
     return { al: W, ac: L, h: H };
   };
 
+  /* tipping ratio: height over the base along the flow (starts, stops, speed steps); sideways too when the guides do not hold the carton */
+  LN.tip = (f, gw) => Math.max(f.h / f.al, gw == null || +gw > f.ac + 8 ? f.h / f.ac : 0);
+
   /* ---------- element definitions ---------- */
   const D = (LN.defs = {});
   const conv = { speed: 30, chain: 152.4, guide: 125 };
@@ -37,7 +40,7 @@
   D.GAP = { pre: 'G', name: E('Spacing belt', 'سير فتح مسافات'), cells: 1, props: { speed: 45, chain: 152.4, guide: 125, belt: true },
     info: E('Runs faster than the conveyor before it, so the gap between cartons opens.', 'بيمشي أسرع من السير اللي قبله، فالمسافة بين العلب بتزيد.') };
   D.CW = { pre: 'CW', name: E('Checkweigher', 'ميزان تشيك ويجر'), cells: 2, machine: true, props: { speed: 45, guide: 125, chain: 152.4, belt: true, pan: 300, nom: 40, tol: 2, maxcpm: 300 },
-    info: E('Weighs every carton and rejects under or over weight. Only one carton may be on the weigh pan: pitch must be at least pan length + carton length.', 'بيوزن كل علبة ويرفض الناقصة أو الزايدة. لازم علبة واحدة بس على كفة الميزان: المسافة لازم تبقى أكبر من طول الكفة + طول العلبة.') };
+    info: E('Weighs every carton and rejects under or over weight. Only one carton may be on the weigh pan while it is weighed: the pitch (front to front) must be at least the pan length, and the carton needs ≥ 150 ms fully on the pan.', 'بيوزن كل علبة ويرفض الناقصة أو الزايدة. لازم علبة واحدة بس على كفة الميزان وهي بتتوزن: المسافة من بوز علبة لبوز اللي بعدها لازم تبقى أكبر من طول الكفة، والعلبة محتاجة ≥ 150 ملي ثانية كلها على الكفة.') };
   D.SER = { pre: 'SN', name: E('Serialization: print + camera', 'سيريالايزيشن: طباعة + كاميرا'), cells: 2, machine: true, props: { speed: 45, guide: 125, chain: 152.4, belt: true, mingap: 40, maxcpm: 300 },
     info: E('Prints the GS1 DataMatrix (GTIN, serial, lot, expiry) and reads it back. Cartons must lie flat, be stable and have a gap so the sensor sees each one.', 'بيطبع كود GS1 داتا ماتريكس (GTIN والسيريال واللوط والصلاحية) ويقراه تاني. العلبة لازم تبقى نايمة وثابتة وبينها وبين اللي قدامها مسافة عشان الحساس يشوف كل واحدة.') };
   D.TE = { pre: 'TE', name: E('Tamper-evident labeler', 'ليبلر قفل العلبة'), cells: 1, machine: true, props: { speed: 45, guide: 125, chain: 152.4, maxcpm: 300 },
@@ -161,7 +164,7 @@
         const Ri = +p.ri, Gw = +p.guide;
         if (Math.sqrt((Ri + f2.ac) ** 2 + (f2.al / 2) ** 2) > Ri + Gw - 1) add('bad', e, E('Curve too tight for this carton (inner radius ' + Ri + ' mm, carton ' + f2.al + ' along): it will jam. Use a bigger radius or turn the carton first.', 'الكيرف ضيق على العلبة دي (نص قطر داخلي ' + Ri + ' مم، العلبة ' + f2.al + ' بالطول): هتزنق. كبّر النص قطر أو لف العلبة الأول.'));
       }
-      const tip = f2.h / Math.min(f2.al, f2.ac);
+      const tip = LN.tip(f2, e.type === 'TWIST' ? 0 : p.guide); // a twist belt holds the carton between its belts
       if (tip > 3) add('bad', e, E('A standing carton tips over here (height/base ' + tip.toFixed(1) + ').', 'العلبة الواقفة هتقع هنا (الارتفاع على القاعدة ' + tip.toFixed(1) + ').'));
       else if (tip > 2 && +p.speed > 30) add('warn', e, E('Standing carton at ' + p.speed + ' m/min: keep it ≤ 30 m/min.', 'علبة واقفة على ' + p.speed + ' متر/د: خليها ≤ 30 متر/د.'));
       if (p.speed != null && vPrev > 0) {
@@ -173,6 +176,7 @@
       }
       if (p.maxcpm != null && +p.maxcpm < rate * 1.1) add(+p.maxcpm < rate ? 'bad' : 'warn', e, E(e.tag + ' handles ' + p.maxcpm + ' cartons/min, the cartoner makes ' + rate + '. Downstream machines need 110-130 % of the cartoner rate.', e.tag + ' بيشيل ' + p.maxcpm + ' علبة/د والكارتونر بيطلع ' + rate + '. الماكينات بعد الكارتونر محتاجة 110-130% من معدله.'));
       if (e.type === 'CW') { const pitch = (+p.speed * 1000) / rate, dwell = (+p.pan - f2.al) / (+p.speed * 1000 / 60); if (pitch < +p.pan) add('bad', e, E('Pitch ' + Math.round(pitch) + ' mm < weigh pan ' + p.pan + ' mm: two cartons on the pan, false rejects. Speed up the conveyor before it.', 'المسافة ' + Math.round(pitch) + ' مم أقل من الكفة ' + p.pan + ' مم: علبتين على الكفة ورفض غلط. سرّع السير اللي قبله.')); else if (dwell < 0.15) add('warn', e, E('Only ' + Math.round(dwell * 1000) + ' ms on the pan (need ≥ 150 ms for the load cell to settle): use a longer pan or a lower speed.', 'العلبة بتقعد ' + Math.round(dwell * 1000) + ' ملي ثانية بس على الكفة (محتاج ≥ 150 عشان اللود سيل يستقر): طوّل الكفة أو قلل السرعة.')); if (ori !== 'fa' && ori !== 'fl') add('bad', e, E('A checkweigher needs a flat carton.', 'الميزان محتاج العلبة نايمة.')); }
+      if (e.type === 'SER' && +p.speed > 0) { const gap = (+p.speed * 1000) / rate - f2.al; if (gap < +p.mingap) add('bad', e, E('Gap between cartons ' + Math.round(gap) + ' mm < ' + p.mingap + ' mm: the camera trigger sees two cartons as one, codes are not printed. Speed up the serialization belt.', 'المسافة بين العلب ' + Math.round(gap) + ' مم أقل من ' + p.mingap + ' مم: حساس الكاميرا بيشوف علبتين كأنهم واحدة والكود مش بيتطبع. سرّع سير السيريالايزيشن.')); }
       if (e.type === 'SER' && ori !== 'fa' && ori !== 'fl') add('bad', e, E('Serialization prints on the top panel: the carton must lie flat.', 'السيريالايزيشن بيطبع على الوش اللي فوق: العلبة لازم تبقى نايمة.'));
       if (e.type === 'TE' && ori !== 'fa') add('bad', e, E('The labeler needs the end flaps to the sides (flat, long side across).', 'الليبلر محتاج الأطراف على الجناب (نايمة وطولها بالعرض).'));
       if (e.type === 'CP' && ori !== p.need) add('bad', e, E('Case packer is set for ' + p.need + ' but cartons arrive ' + ori + '.', 'الكيس باكر متظبط على ' + p.need + ' والعلب واصلة ' + ori + '.'));
@@ -197,6 +201,12 @@
   LN.step = function (c, dt) {
     const ln = c.line;
     if (!ln || !ln.els.length) return;
+    // big ticks (300x speed steps 1 s) would jump cartons over short elements: split them
+    if (dt > 0.05 + 1e-9) { const n = Math.min(400, Math.ceil(dt / 0.05)); for (let i = 0; i < n; i++) stepOne(c, dt / n); return; }
+    stepOne(c, dt);
+  };
+  function stepOne(c, dt) {
+    const ln = c.line;
     if (!ln.cartons) LN.reset(ln);
     const r = LN.route(ln), S = ln.stats, car = ln.carton;
     S.t += dt;
@@ -220,7 +230,7 @@
       const f = LN.foot(car, sp.ori), last = ln.cartons[ln.cartons.length - 1];
       const room = !last || last.s - LN.foot(car, last.o).al / 2 >= f.al / 2;
       if (room && !ln.held && !src.st.stop && !ln.jam) { ln.cartons.push({ id: ++S.made, s: f.al / 2, o: sp.ori, born: S.t, w: +car.g + gauss() * 0.6 + (+car.dg || 0), flag: null, skew: 0, done: {} }); src.st.acc -= 1; }
-      else src.st.acc = Math.min(src.st.acc, 1.5);
+      else src.st.acc = 1; // a held cartoner restarts on its next cycle, no burst
     }
     // move from the front of the line backwards so each carton sees its leader's new position
     const end = r.total;
@@ -235,8 +245,14 @@
       const lead = ln.cartons[i - 1];
       const fa = LN.foot(car, k.o).al;
       if (lead) { const lim = lead.s - LN.foot(car, lead.o).al / 2 - fa / 2; if (ns > lim) ns = Math.max(k.s, lim); }
+      // machine cycle: a machine takes at most maxcpm cartons a minute; the next one waits at its infeed
+      let sg2 = LN.segAt(r, ns);
+      if (sg2 !== sg && sg2.s0 > k.s && +sg2.e.props.maxcpm > 0) {
+        const st = sg2.e.st, T = 60 / +sg2.e.props.maxcpm;
+        if (st.nx != null && S.t < st.nx) { ns = Math.max(k.s, sg2.s0 - 0.01); sg2 = LN.segAt(r, ns); }
+        else st.nx = Math.max(st.nx || 0, S.t - dt) + T;
+      }
       // entering a new element: apply its effect once
-      const sg2 = LN.segAt(r, ns);
       if (sg2 !== sg || !k.done[sg2.e.id]) {
         if (!k.done[sg2.e.id] && ns - sg2.s0 >= Math.min(sg2.G.len / 2, 1e9)) {
           k.done[sg2.e.id] = 1;
@@ -254,14 +270,14 @@
     }
     // rate in the last 60 s
     S.done = S.done.filter((t) => S.t - t <= 60);
-  };
+  }
   function flag(k, why) { if (!k.flag) k.flag = why; }
   function enter(c, ln, e, k, i) {
     const p = e.props, car = ln.carton, f = LN.foot(car, k.o), S = ln.stats;
     if (p.guide != null && +p.guide < f.ac + 2) { k.jamMsg = E('Carton jammed in ' + e.tag + ': guides ' + p.guide + ' mm, carton ' + f.ac + ' mm across.', 'العلبة زنقت في ' + e.tag + ': الجايد ' + p.guide + ' مم والعلبة ' + f.ac + ' مم بالعرض.'); return 'jam'; }
     if (p.guide != null && +p.guide > f.ac + 8) k.skew = 1;
     if (e.type === 'CURVE' && Math.sqrt((+p.ri + f.ac) ** 2 + (f.al / 2) ** 2) > +p.ri + +p.guide - 1) { k.jamMsg = E('Carton stuck in curve ' + e.tag + ': radius too tight for its length along the flow.', 'العلبة وقفت في الكيرف ' + e.tag + ': النص قطر ضيق على طولها.'); return 'jam'; }
-    if (f.h / f.al > 3) { k.jamMsg = E('Carton tipped over in ' + e.tag + ' (standing on its end).', 'العلبة وقعت في ' + e.tag + ' (كانت واقفة على طرفها).'); return 'jam'; }
+    if (LN.tip(f, e.type === 'TWIST' ? 0 : p.guide) > 3) { k.jamMsg = E('Carton tipped over in ' + e.tag + ' (standing on its end).', 'العلبة وقعت في ' + e.tag + ' (كانت واقفة على طرفها).'); return 'jam'; }
     if (e.type === 'TURN') { const lead = ln.cartons[i - 1]; if (lead && !lead.jam && lead.s - LN.foot(car, lead.o).al / 2 - (k.s + f.al / 2) < 10) { k.jamMsg = E('Cartons touching at turner ' + e.tag + ': they wedge. Put a spacing belt before it.', 'العلب لازقة في بعض عند الترنر ' + e.tag + ': بتزنق. حط سير فتح مسافات قبله.'); return 'jam'; } }
     if (e.type === 'TURN') { if (k.o === 'fa' || k.o === 'fl') k.o = k.o === 'fa' ? 'fl' : 'fa'; else { k.jamMsg = E('Standing carton jammed in turner ' + e.tag + '.', 'علبة واقفة زنقت في الترنر ' + e.tag + '.'); return 'jam'; } }
     if (e.type === 'TWIST') k.o = { fl: 'edge', fa: 'end', edge: 'fl', end: 'fa' }[k.o];
@@ -299,10 +315,10 @@
     S.good++; S.done.push(S.t); S.tr.push(S.t - k.born); if (S.tr.length > 200) S.tr.shift();
     if (e.type === 'CP') { S.inCase++; if (S.inCase >= +e.props.per) { S.inCase = 0; S.cases++; e.st.busy = Math.max(0, +e.props.change || 0); } }
   }
-  LN.clearJam = function (ln) { if (!ln.cartons) return; ln.cartons = ln.cartons.filter((k) => !k.jam); ln.jam = null; ln.run = true; for (const e of ln.els) if (e.type === 'REJ') e.st.bin = 0; };
+  LN.clearJam = function (ln) { if (!ln.cartons) return; const n = ln.cartons.filter((k) => k.jam).length; if (n && ln.stats) ln.stats.rej.hand = (ln.stats.rej.hand || 0) + n; ln.cartons = ln.cartons.filter((k) => !k.jam); ln.jam = null; ln.run = true; for (const e of ln.els) if (e.type === 'REJ') e.st.bin = 0; };
   LN.rate = (ln) => (ln.stats ? ln.stats.done.length * (60 / Math.max(1, Math.min(60, ln.stats.t))) : 0);
   LN.transit = (ln) => (ln.stats && ln.stats.tr.length ? ln.stats.tr.reduce((a, b) => a + b, 0) / ln.stats.tr.length : 0);
-  LN.REJ = { pan: E('two on the weigh pan', 'علبتين على الكفة'), weight: E('wrong weight', 'وزن غلط'), print: E('code not printed / read', 'الكود ما اتطبعش / ما اتقراش'), grade: E('bad code grade (skewed carton)', 'جودة كود وحشة (علبة ملفوفة)'), label: E('label on the wrong face', 'ليبل على وش غلط'), escaped: E('bad cartons that reached the end', 'علب غلط وصلت للآخر') };
+  LN.REJ = { pan: E('two on the weigh pan', 'علبتين على الكفة'), weight: E('wrong weight', 'وزن غلط'), print: E('code not printed / read', 'الكود ما اتطبعش / ما اتقراش'), grade: E('bad code grade (skewed carton)', 'جودة كود وحشة (علبة ملفوفة)'), label: E('label on the wrong face', 'ليبل على وش غلط'), escaped: E('bad cartons that reached the end', 'علب غلط وصلت للآخر'), hand: E('removed by hand at a jam', 'اتشالت بالإيد عند زنقة') };
 
   /* ---------- serialisation ---------- */
   const SAFE = (s, n) => String(s == null ? '' : s).replace(/[<>&"'`]/g, '').slice(0, n || 16);

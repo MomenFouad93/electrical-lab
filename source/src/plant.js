@@ -121,7 +121,7 @@
     pre: 'CV', name: E('Bottle filling and capping conveyor', 'سير تعبئة وغلق زجاجات'), w: 520, h: 220,
     info: E('Empty bottles come in at the left and ride the belt (gear motor on the panel). S1 sees a bottle under the filling nozzle, S2 a bottle under the capper. Water that reaches the nozzle fills the bottle under it, or spills on the floor. The capping cylinder (5/2 valve coil on the panel) presses a cap on. Moving the belt while the cylinder is down jams the line. Bottles at least 95 % full and capped count as good.', 'الزجاجات الفاضية بتدخل من الشمال وتمشي على السير (موتور الجير في اللوحة). S1 بيشوف الزجاجة اللي تحت بزبوز التعبئة، وS2 الزجاجة اللي تحت الكابس. المية اللي توصل للبزبوز بتملا الزجاجة اللي تحته، أو تقع على الأرض. سلندر الغطا (كويل فالف 5/2 في اللوحة) بيكبس الغطا. لو السير اتحرك والسلندر نازل الخط بيزرجن. الزجاجة المليانة 95٪ على الأقل ومقفولة بتتحسب سليمة.'),
     ports: [['fill', BT.fpx, 0, 'u']],
-    props: { motor: '', s1: '', s2: '', cyl: '', rup: '', rdn: '', bvol: 0.5, rate: 20, speed: 12 },
+    props: { motor: '', s1: '', s2: '', cyl: '', rup: '', rdn: '', bvol: 0.5, rate: 20, speed: 12, screw: false },
     init(u) { u.state = { b: [], ok: 0, bad: 0, spill: 0, jam: 0, ext: 0, v: 0, feed: 1 }; },
   };
   PL.order = ['SUPPLY', 'TANK', 'PUMP', 'VALVE', 'SOLV', 'CHECK', 'FILTER', 'RO', 'HX', 'PG', 'FM', 'PT', 'PS', 'FS', 'TT', 'JUNC', 'DRAIN', 'BOTTLE'];
@@ -420,14 +420,16 @@
       else for (let i = B.length - 1; i >= 0; i--) nx[i] = Math.max(B[i].x + v * dt, i < B.length - 1 ? nx[i + 1] + BT.pitch : 0);
       if (down && B.some((b, i) => Math.abs(nx[i] - BT.xc) < BT.jTol || Math.abs(b.x - BT.xc) < BT.jTol)) {
         v = 0;
-        if (!st.jam) { st.jam = 1; EL.emit('alarm', { id: u.id, tag: u.tag }, 'conveyor jammed: belt moved while the capping cylinder was down'); }
+        if (!st.jam) { st.jam = 1; EL.emit('alarm', { id: u.id, tag: u.tag }, { k: E('Conveyor jammed', 'السير زرجن'), n: E('the belt moved while the capping cylinder was down', 'السير اتحرك والسلندر نازل') }); }
       } else B.forEach((b, i) => { b.x = nx[i]; });
     }
     st.v = v;
     if (m && m.state && powered) m.state.pl = st.jam ? 1.15 : 0.45;
-    // infeed: one bottle every 60/rate s when there is room
-    st.feed = Math.min(1, (st.feed || 0) + (dt * clamp(+pr.rate || 20, 0, 200)) / 60);
-    if (st.feed >= 1 && B.length < 40 && (!B.length || B[B.length - 1].x >= BT.pitch)) { B.push({ x: 0, f: 0, cap: 0 }); st.feed = 0; }
+    // infeed: one bottle every 60/rate s when there is room (a queue on an infeed table);
+    // screw: an infeed timing screw driven by the belt gives one bottle per speed/rate metres of belt travel (fixed pitch)
+    const vn = clamp(+pr.speed || 12, 0.1, 120) / 60;
+    st.feed = Math.min(1, (st.feed || 0) + (dt * clamp(+pr.rate || 20, 0, 200)) / 60 * (pr.screw ? Math.abs(v) / vn : 1));
+    if (st.feed >= 1 && B.length < 40 && (!B.length || B[B.length - 1].x >= BT.pitch)) { B.push({ x: 0, f: 0, cap: 0 }); st.feed = pr.screw ? st.feed - 1 : 0; }
     // filling nozzle
     const q = fx ? Math.max(0, fx.q) : 0; st.fq = q;
     const under = (x0, tol) => B.find((b) => Math.abs(b.x - x0) < tol);
@@ -488,7 +490,7 @@
             else if (ht) ht.state.dry = 0;
             st.T += (st.heatW * dt) / (4186 * m);
           }
-          st.T += -(pr.ins ? 0.00004 : 0.0004) * Math.cbrt(300 / vol) * (st.T - 20) * dt; // insulated tanks lose heat 10x slower; bigger tanks have less wall per litre
+          st.T += -(pr.ins ? 0.000004 : 0.0004) * Math.cbrt(300 / vol) * (st.T - 20) * dt; // bare tanks: sped up about 25x for training (a hot tank cools in minutes); insulated tanks about real (under 1 °C/h at 80 °C), so heat-up matches m·cp·ΔT / kW; bigger tanks have less wall per litre
           if (+pr.jkt > 0 && st.v > 0.1 * vol && st.T < +pr.jkt) st.T = Math.min(+pr.jkt, st.T + 0.08 * dt); // steam jacket holds the set temperature
           st.T = clamp(st.T, 0, 99);
           st.lvl = 100 * st.v / vol;

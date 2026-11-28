@@ -1,0 +1,719 @@
+#7228
+Ordre : préparer et prévenir, arrêt normal, isoler chaque source d'énergie, poser votre propre cadenas et étiquette, libérer ou bloquer l'énergie résiduelle, puis vérifier par un essai de démarrage (remettre les commandes sur OFF ensuite) et avec un testeur (tester-prouver-tester).
+Ordem: preparar e avisar, parada normal, isolar todas as fontes de energia, aplicar o seu próprio cadeado e etiqueta, liberar ou bloquear a energia armazenada e, por fim, verificar com uma tentativa de partida (colocar os comandos de volta em OFF depois) e um testador (testar-provar-testar).
+顺序:准备并通知、正常停机、隔离每一个能源、挂上自己的锁和标签、释放或锁定储存的能量,然后通过试启动(之后把控制器恢复到 OFF)和验电器进行验证(验证-测试-再验证)。
+Порядок: подготовиться и оповестить, штатно остановить, изолировать каждый источник энергии, установить свой замок и бирку, снять или заблокировать накопленную энергию, затем проверить пробным пуском (после него вернуть органы управления в положение OFF) и тестером (проверка-тест-проверка).
+Kolejność: przygotować i powiadomić, normalne zatrzymanie, odizolować każde źródło energii, założyć własną kłódkę i tabliczkę, rozładować lub zablokować energię zgromadzoną, potem sprawdzić próbą rozruchu (po niej ustawić sterowanie z powrotem na OFF) i próbnikiem (sprawdź-zmierz-sprawdź).
+Sorrend: előkészítés és tájékoztatás, normál leállítás, minden energiaforrás leválasztása, saját lakat és címke felhelyezése, a tárolt energia kiengedése vagy rögzítése, majd ellenőrzés próbaindítással (utána a vezérlőket vissza OFF állásba) és feszültségvizsgálóval (ellenőrzés-mérés-ellenőrzés).
+Orden: preparar y avisar, parada normal, aislar cada fuente de energía, colocar su propio candado y etiqueta, liberar o bloquear la energía almacenada y luego verificar con un intento de arranque (volver a poner los mandos en OFF después) y un comprobador (probar-medir-probar).
+
+#7229
+Énergie stockée : réservoirs d'air, ressorts, charges levées, condensateurs, conduites chaudes ou sous pression. Bloquez les charges levées avant de purger l'air ou l'huile qui les maintient, libérez le reste et continuez à vérifier.
+Energia armazenada: reservatórios de ar, molas, cargas suspensas, capacitores, linhas quentes ou pressurizadas. Trave as cargas suspensas antes de despressurizar o ar ou o óleo que as sustenta, libere o resto e continue verificando.
+储存的能量:储气罐、弹簧、被抬起的负载、电容器、高温或带压管路。先锁定被抬起的负载,再泄放托住它们的空气或油液,然后释放其余能量,并持续检查。
+Накопленная энергия: ресиверы, пружины, поднятые грузы, конденсаторы, горячие или находящиеся под давлением линии. Зафиксируйте поднятые грузы, прежде чем сбрасывать воздух или масло, которые их удерживают, снимите остальную энергию и продолжайте проверять.
+Energia zgromadzona: zbiorniki powietrza, sprężyny, podniesione ładunki, kondensatory, gorące lub znajdujące się pod ciśnieniem przewody. Zablokuj podniesione ładunki, zanim spuścisz powietrze lub olej, które je utrzymują, rozładuj resztę i stale sprawdzaj.
+Tárolt energia: légtartályok, rugók, megemelt terhek, kondenzátorok, forró vagy nyomás alatti vezetékek. A megemelt terheket rögzítse, mielőtt leengedi az őket tartó levegőt vagy olajat, a többit engedje ki, és közben folyamatosan ellenőrizzen.
+Energía almacenada: depósitos de aire, resortes, cargas elevadas, condensadores, líneas calientes o a presión. Bloquee las cargas elevadas antes de purgar el aire o el aceite que las sostiene, libere el resto y siga comprobando.
+
+#7230
+Onglet Mécanique : pièces 3D, atelier, quiz
+Aba Mecânica: peças 3D, oficina, quiz
+机械标签页:3D 零件、车间、测验
+Вкладка «Механика»: 3D-детали, мастерская, тест
+Karta Mechanika: części 3D, warsztat, quiz
+Mechanika fül: 3D alkatrészek, műhely, kvíz
+Pestaña Mecánica: piezas 3D, taller, cuestionario
+
+#7231
+Bibliothèque : choisissez un composant (roulements, garnitures, vannes, pompes, accouplements, outils...). Tournez-le avec un doigt, pincez pour zoomer. Éclaté écarte les pièces, Coupe montre l'intérieur, Fonctionner le fait bouger, Noms étiquette chaque pièce ; touchez une pièce pour voir son rôle. Le texte en dessous indique ce que c'est, où on le trouve, comment il fonctionne, comment il tombe en panne et comment l'entretenir.
+Biblioteca: escolha um componente (rolamentos, vedações, válvulas, bombas, acoplamentos, ferramentas...). Gire com um dedo e use o gesto de pinça para dar zoom. Explodir separa as peças, Corte mostra o interior, Operar o movimenta, Nomes identifica cada peça; toque em uma peça para ver sua função. O texto abaixo diz o que é, onde se encontra, como funciona, como falha e como fazer a manutenção.
+库:选择一个部件(轴承、密封、阀门、泵、联轴器、工具……)。单指旋转,双指捏合缩放。“分解”会展开各零件,“剖切”显示内部,“运行”让它动起来,“名称”标出每个零件;点按零件可查看其作用。下方文字说明它是什么、在哪里能找到、如何工作、如何失效以及如何维护。
+Библиотека: выберите компонент (подшипники, уплотнения, клапаны, насосы, муфты, инструмент...). Вращайте одним пальцем, масштабируйте щипком. «Разнести» раздвигает детали, «Разрез» показывает внутреннее устройство, «Привести в действие» двигает узел, «Названия» подписывает каждую деталь; коснитесь детали, чтобы узнать её назначение. Текст под ним объясняет, что это, где встречается, как работает, как выходит из строя и как его обслуживать.
+Biblioteka: wybierz element (łożyska, uszczelnienia, zawory, pompy, sprzęgła, narzędzia...). Obracaj jednym palcem, powiększaj szczypnięciem. Rozbij rozsuwa części, Przekrój pokazuje wnętrze, Uruchom wprawia element w ruch, Nazwy opisuje każdą część; dotknij części, aby zobaczyć jej rolę. Tekst pod spodem mówi, czym jest, gdzie ją spotkasz, jak działa, jak się psuje i jak ją konserwować.
+Könyvtár: válasszon egy alkatrészt (csapágyak, tömítések, szelepek, szivattyúk, tengelykapcsolók, szerszámok...). Egy ujjal forgassa, két ujjal nagyítson. A Szétszedés széthúzza az alkatrészeket, a Metszet megmutatja a belsejét, az Üzemeltetés mozgatja, a Nevek feliratozza az egyes részeket; érintsen meg egy részt a szerepéért. Az alatta lévő szöveg elmondja, mi az, hol található, hogyan működik, hogyan hibásodik meg és hogyan kell karbantartani.
+Biblioteca: elija un componente (rodamientos, sellos, válvulas, bombas, acoplamientos, herramientas...). Gírelo con un dedo y pellizque para hacer zoom. Despiece separa las piezas, Corte muestra el interior, Operar lo mueve, Nombres etiqueta cada pieza; toque una pieza para ver su función. El texto de abajo explica qué es, dónde se encuentra, cómo funciona, cómo falla y cómo mantenerlo.
+
+#7232
+Montage : remettez les pièces dans le bon ordre, comme sur le terrain. Atelier : construisez une machine (skid de pompe, cuve de mélange, entraînement de ventilateur) en plaçant la bonne pièce sur chaque point +, puis Vérifier : chaque mauvais choix vous explique pourquoi. Quiz : questions courtes sur tous les composants.
+Montagem: recoloque as peças na ordem certa, como no trabalho real. Oficina: monte uma máquina (skid de bomba, tanque de mistura, acionamento de ventilador) colocando a peça certa em cada ponto +, depois Verificar: cada escolha errada explica o motivo. Quiz: perguntas curtas sobre todos os componentes.
+装配:按正确顺序把零件装回去,就像实际工作一样。车间:在每个 + 点放上正确的零件,搭建一台机器(泵撬、搅拌罐、风机传动),然后点“检查”:每个错误选择都会告诉你原因。测验:涵盖所有部件的简短问题。
+Сборка: верните детали на место в правильном порядке, как на реальной работе. Мастерская: соберите машину (насосный блок, мешалку-бак, привод вентилятора), поставив нужную деталь на каждую точку +, затем «Проверить»: каждый неверный выбор объяснит, почему. Тест: короткие вопросы по всем компонентам.
+Montaż: włóż części z powrotem we właściwej kolejności, jak w prawdziwej pracy. Warsztat: zbuduj maszynę (zespół pompowy, zbiornik mieszający, napęd wentylatora), umieszczając właściwą część w każdym punkcie +, potem Sprawdź: każdy zły wybór podpowiada, dlaczego. Quiz: krótkie pytania ze wszystkich elementów.
+Összeszerelés: tegye vissza az alkatrészeket a helyes sorrendben, mint a valódi munkában. Műhely: építsen gépet (szivattyúegység, keverőtartály, ventilátorhajtás) úgy, hogy minden + pontra a megfelelő alkatrészt teszi, majd Ellenőrzés: minden rossz választás megmondja, miért. Kvíz: rövid kérdések az összes alkatrészből.
+Montaje: vuelva a colocar las piezas en el orden correcto, como en el trabajo real. Taller: construya una máquina (skid de bomba, tanque de mezcla, accionamiento de ventilador) colocando la pieza correcta en cada punto +, y luego Comprobar: cada elección errónea explica por qué. Cuestionario: preguntas cortas de todos los componentes.
+
+#7233
+1) Préparer : connaître les sources d'énergie, informer les personnes. 2) Arrêter normalement. 3) Isoler chaque source. 4) Cadenasser et étiqueter chaque point. 5) Libérer l'énergie résiduelle. 6) Vérifier : tenter un démarrage, remettre les commandes sur OFF, puis prouver avec un testeur.
+1) Preparar: conhecer as fontes de energia, avisar as pessoas. 2) Parar normalmente. 3) Isolar cada fonte. 4) Travar e etiquetar cada ponto. 5) Liberar a energia armazenada. 6) Verificar: tentar partir, colocar os comandos de volta em OFF e depois comprovar com um testador.
+1) 准备:了解能源种类,通知相关人员。2) 正常停机。3) 隔离每一个能源。4) 对每个点上锁挂牌。5) 释放储存的能量。6) 验证:尝试启动,把控制器恢复到 OFF,然后用验电器确认。
+1) Подготовка: определите источники энергии, оповестите людей. 2) Штатная остановка. 3) Изолируйте каждый источник. 4) Заблокируйте и пометьте бирками каждую точку. 5) Снимите накопленную энергию. 6) Проверка: попробуйте запустить, верните органы управления в положение OFF, затем подтвердите тестером.
+1) Przygotowanie: poznaj źródła energii, powiadom ludzi. 2) Normalne zatrzymanie. 3) Odizoluj każde źródło. 4) Zablokuj kłódką i oznacz każdy punkt. 5) Rozładuj energię zgromadzoną. 6) Sprawdzenie: spróbuj uruchomić, ustaw sterowanie z powrotem na OFF, potem potwierdź próbnikiem.
+1) Előkészítés: ismerje az energiaforrásokat, tájékoztassa az embereket. 2) Normál leállítás. 3) Minden forrás leválasztása. 4) Minden ponton lakat és címke. 5) A tárolt energia kiengedése. 6) Ellenőrzés: próbáljon indítani, a vezérlőket vissza OFF állásba, majd igazolja feszültségvizsgálóval.
+1) Preparar: conocer las fuentes de energía, informar a las personas. 2) Parar con normalidad. 3) Aislar cada fuente. 4) Bloquear y etiquetar cada punto. 5) Liberar la energía almacenada. 6) Verificar: intentar arrancar, volver a poner los mandos en OFF y luego comprobar con un comprobador.
+
+#7234
+Essayez de démarrer la machine avec ses commandes normales (tout le monde à l'écart) et remettez les commandes sur OFF, puis prouvez avec un testeur : testez sur une source sous tension connue, testez chaque paire et vers la terre, testez à nouveau la source connue. Vérifiez les manomètres pour la pression des fluides et le bus DC du variateur. Ne vous fiez pas à un seul résultat.
+Tente dar partida na máquina pelos comandos normais (com todos afastados) e coloque os comandos de volta em OFF; depois comprove com um testador: teste em uma fonte viva conhecida, teste cada par e para a terra, teste novamente a fonte conhecida. Verifique os manômetros de pressão de fluido e o barramento CC do inversor. Não confie em um único resultado.
+用正常控制器尝试启动机器(确保所有人都已离开),再把控制器恢复到 OFF,然后用验电器确认:先在已知带电的电源上测试,测量每一对相线以及对地,再次测试已知电源。检查压力表确认流体压力,并检查变频器直流母线。不要只相信一次结果。
+Попробуйте запустить машину штатными органами управления (все посторонние отошли) и верните их в положение OFF, затем подтвердите тестером: проверьте на заведомо находящемся под напряжением источнике, проверьте каждую пару и относительно земли, снова проверьте заведомый источник. Проверьте манометры давления среды и звено постоянного тока привода. Не доверяйте одному результату.
+Spróbuj uruchomić maszynę z normalnych elementów sterowania (gdy wszyscy są z dala) i ustaw sterowanie z powrotem na OFF, potem potwierdź próbnikiem: sprawdź na znanym źródle pod napięciem, sprawdź każdą parę i względem ziemi, sprawdź ponownie znane źródło. Sprawdź manometry ciśnienia czynnika i szynę DC napędu. Nie ufaj jednemu wynikowi.
+Próbálja meg elindítani a gépet a normál vezérlőkkel (mindenki távol van), majd állítsa a vezérlőket vissza OFF állásba, és igazolja feszültségvizsgálóval: tesztelje egy ismert feszültség alatti forráson, mérje meg az összes párt és a földhöz képest, majd tesztelje újra az ismert forrást. Ellenőrizze a nyomásmérőket a közegnyomáshoz és a hajtás DC közbenső körét. Ne bízzon egyetlen eredményben.
+Intente arrancar la máquina con sus mandos normales (con todos alejados) y vuelva a poner los mandos en OFF; luego compruebe con un comprobador: pruebe en una fuente con tensión conocida, pruebe cada par y a tierra, y vuelva a probar la fuente conocida. Revise los manómetros de presión de fluido y el bus de CC del variador. No se fíe de un solo resultado.
+
+#7235
+OSHA 1910.147 / la procédure de consignation du site. Vérifiez toujours que la pression est nulle.
+OSHA 1910.147 / o procedimento de bloqueio (LOTO) do local. Sempre verifique pressão zero.
+OSHA 1910.147 / 现场的上锁挂牌程序。务必确认压力为零。
+OSHA 1910.147 / процедура LOTO на предприятии. Всегда проверяйте, что давление равно нулю.
+OSHA 1910.147 / procedura LOTO obowiązująca w zakładzie. Zawsze sprawdź, czy ciśnienie wynosi zero.
+OSHA 1910.147 / a telephelyi LOTO eljárás. Mindig ellenőrizze, hogy a nyomás nulla.
+OSHA 1910.147 / el procedimiento LOTO de la planta. Verifique siempre que la presión sea cero.
+
+#7236
+Arrêtez la presse avec le coulisseau en bas si possible. S'il doit rester en haut : consignez d'abord l'alimentation électrique (aucun cycle ne peut démarrer), puis glissez la cale de sécurité par sa poignée tant que l'air maintient encore le coulisseau.
+Pare a prensa com o êmbolo embaixo, se possível. Se ele precisar ficar levantado: bloqueie primeiro a energia elétrica (nenhum ciclo pode iniciar) e depois encaixe o bloco de segurança pela sua alça enquanto o ar ainda sustenta o êmbolo.
+如果可以,让滑块停在底部再停止压力机。如果必须保持在上方:先对电源上锁(确保不会启动任何循环),然后在空气仍托住滑块时,握住手柄把安全块插入。
+По возможности остановите пресс с ползуном внизу. Если он должен остаться вверху: сначала заблокируйте электропитание (ни один цикл не сможет начаться), затем вставьте предохранительный упор за рукоятку, пока воздух ещё удерживает ползун.
+Zatrzymaj prasę z suwakiem na dole, jeśli to możliwe. Jeśli musi zostać u góry: najpierw zablokuj zasilanie (żaden cykl nie może się zacząć), potem wsuń blok bezpieczeństwa za uchwyt, gdy powietrze jeszcze trzyma suwak.
+Ha lehet, állítsa le a sajtót úgy, hogy az ütköző alul legyen. Ha fent kell maradnia: először zárolja az áramellátást (egyetlen ciklus sem indulhat el), majd tolja be a biztonsági blokkot a fogantyújánál, amíg a levegő még tartja az ütközőt.
+Detenga la prensa con el carro abajo si puede. Si debe quedar arriba: primero bloquee la alimentación eléctrica (ningún ciclo puede arrancar) y luego deslice el bloque de seguridad por su asa mientras el aire aún sostiene el carro.
+
+#7237
+Isolez ensuite et verrouillez l'air, puis purgez-le : le coulisseau se pose sur la cale.
+Depois isole e trave o ar e despressurize-o: o êmbolo assenta sobre o bloco.
+然后隔离并锁定气源,再泄压:滑块落在安全块上。
+Затем изолируйте и заблокируйте подачу воздуха и сбросьте его: ползун опустится на упор.
+Następnie odizoluj i zablokuj powietrze i spuść je: suwak osiądzie na bloku.
+Ezután válassza le és zárolja a levegőt, majd engedje ki: az ütköző ráül a blokkra.
+Después aísle y bloquee el aire y purgue: el carro se asienta sobre el bloque.
+
+#7238
+EN ISO 13732-1 : limites de température des surfaces touchables.
+EN ISO 13732-1: limites de temperatura de superfícies tocáveis.
+EN ISO 13732-1:可触及表面温度限值。
+EN ISO 13732-1: предельные температуры доступных для прикосновения поверхностей.
+EN ISO 13732-1: graniczne temperatury powierzchni dotykanych.
+EN ISO 13732-1: megérinthető felületek hőmérséklethatárai.
+EN ISO 13732-1: límites de temperatura de las superficies tocables.
+
+#7239
+D'abord la cale de sécurité sous le coulisseau, puis l'air isolé et purgé, cadenas sur la cale.
+Primeiro o bloco de segurança sob o êmbolo, depois o ar isolado e despressurizado e o cadeado no bloco.
+先把安全块放在滑块下面,再隔离并泄放气源,然后在安全块上挂锁。
+Сначала предохранительный упор под ползун, затем воздух изолирован и сброшен, замок на упоре.
+Najpierw blok bezpieczeństwa pod suwakiem, potem powietrze odizolowane i spuszczone, kłódka na bloku.
+Először a biztonsági blokk az ütköző alá, aztán a levegő leválasztva és kiengedve, lakat a blokkon.
+Primero el bloque de seguridad bajo el carro, luego el aire aislado y purgado, y el candado en el bloque.
+
+#7240
+8. Essayer START : rien ne bouge. Remettre les commandes sur OFF. Intervention possible en sécurité.
+8. Tente START: nada se move. Coloque os comandos de volta em OFF. Seguro para trabalhar.
+8. 尝试按 START:没有任何东西动作。把控制器恢复到 OFF。可以安全作业。
+8. Попробуйте START: ничего не движется. Верните органы управления в положение OFF. Можно безопасно работать.
+8. Spróbuj START: nic się nie rusza. Ustaw sterowanie z powrotem na OFF. Można bezpiecznie pracować.
+8. Próbálja a START-ot: semmi sem mozdul. A vezérlőket vissza OFF állásba. Biztonságosan lehet dolgozni.
+8. Pruebe START: nada se mueve. Vuelva a poner los mandos en OFF. Es seguro trabajar.
+
+#7241
+Le coulisseau tombe quand vous purgez l'air ! Placez d'abord la cale de sécurité sous le coulisseau relevé, puis purgez.
+O êmbolo cai quando você despressuriza o ar! Coloque primeiro o bloco de segurança sob o êmbolo levantado e só então despressurize.
+泄放空气时滑块会掉下来!先把安全块放到抬起的滑块下面,再泄压。
+Ползун падает, когда вы сбрасываете воздух! Сначала поставьте предохранительный упор под поднятый ползун, затем сбрасывайте.
+Suwak opada, gdy spuścisz powietrze! Najpierw podłóż blok bezpieczeństwa pod podniesiony suwak, potem spuść powietrze.
+Az ütköző leesik, ha kiengedi a levegőt! Először tegye a biztonsági blokkot a megemelt ütköző alá, csak utána engedje ki.
+¡El carro cae cuando purga el aire! Coloque primero el bloque de seguridad bajo el carro elevado y después purgue.
+
+#7242
+Après avoir isolé et verrouillé les sources, bloquez d'abord les pièces levées, puis libérez la pression emprisonnée et laissez les condensateurs se décharger.
+Depois de isolar e travar as fontes, trave primeiro as partes levantadas, depois libere a pressão retida e deixe os capacitores descarregarem.
+隔离并上锁各能源后,先锁定被抬起的部件,再释放被困的压力,并让电容器放电。
+После изоляции и блокировки источников сначала зафиксируйте поднятые части, затем сбросьте запертое давление и дайте конденсаторам разрядиться.
+Po odizolowaniu i zablokowaniu źródeł najpierw zablokuj podniesione części, potem uwolnij uwięzione ciśnienie i pozwól kondensatorom się rozładować.
+A források leválasztása és zárolása után először rögzítse a megemelt részeket, majd engedje ki a bezárt nyomást, és hagyja a kondenzátorokat kisülni.
+Una vez aisladas y bloqueadas las fuentes, bloquee primero las partes elevadas, luego libere la presión atrapada y deje que los condensadores se descarguen.
+
+#7243
+Ingénieur électricien
+Engenheiro eletricista
+电气工程师
+Инженер-электрик
+Inżynier elektryk
+Villamosmérnök
+Ingeniero electricista
+
+#7244
+Pompe de 11 kW : démarreur étoile-triangle dimensionné d'après la plaque signalétique
+Bomba de 11 kW: partida estrela-triângulo dimensionada pela placa de identificação
+11 kW 水泵:按铭牌选型的星-三角启动器
+Насос 11 kW: пускатель «звезда-треугольник», рассчитанный по паспортной табличке
+Pompa 11 kW: rozrusznik gwiazda-trójkąt dobrany z tabliczki znamionowej
+11 kW-os szivattyú: a adattábla alapján méretezett csillag-delta indító
+Bomba de 11 kW: arrancador estrella-triángulo dimensionado según la placa de características
+
+#7245
+Un moteur de pompe de 11 kW, 4 pôles, 400 V Δ, démarré en étoile-triangle. Tout est dimensionné d'après la plaque signalétique : le disjoncteur moteur QM1 (Ir 22 A) protège le câble d'alimentation de 4 mm², le relais thermique FR1 est placé dans la branche d'enroulement (U1 V1 W1) et réglé donc sur le courant de phase In / √3, KT1 donne 12 s d'étoile. La commande fonctionne en 24 V AC depuis TC1, prélevé sur l'alimentation entrante (fusibles FU1 FU2 au primaire, FU3 au secondaire, 0 V à la terre). Mesurez avec la pince ampèremétrique et comparez avec votre propre calcul.
+Um motor de bomba de 11 kW, 4 polos, 400 V Δ, com partida estrela-triângulo. Tudo é dimensionado pela placa de identificação: o disjuntor-motor QM1 (Ir 22 A) protege o alimentador de 4 mm², o relé térmico FR1 fica no ramo do enrolamento (U1 V1 W1) e por isso é ajustado para a corrente de fase In / √3, e KT1 dá 12 s de estrela. O comando funciona em 24 V CA a partir de TC1, derivado da alimentação de entrada (fusíveis FU1 FU2 no primário, FU3 no secundário, 0 V aterrado). Meça com o alicate amperímetro e compare com o seu próprio cálculo.
+一台 11 kW、4 极、400 V Δ 接法的水泵电机,采用星-三角启动。所有参数都按铭牌选定:电机断路器 QM1(Ir 22 A)保护 4 mm² 馈电线,热继电器 FR1 接在绕组支路(U1 V1 W1)中,所以整定为相电流 In / √3,KT1 给出 12 s 的星形运行。控制回路由 TC1 提供 24 V AC,TC1 从进线电源取电(一次侧熔断器 FU1 FU2,二次侧熔断器 FU3,0 V 接地)。用钳形表测量,并与自己的计算结果对比。
+Двигатель насоса 11 kW, 4 полюса, 400 V Δ, пуск «звезда-треугольник». Всё рассчитано по паспортной табличке: автомат защиты двигателя QM1 (Ir 22 A) защищает питающий кабель 4 mm², тепловое реле FR1 стоит в ветви обмотки (U1 V1 W1), поэтому уставка равна фазному току In / √3, реле KT1 задаёт 12 s работы в звезде. Цепь управления питается 24 V AC от TC1, подключённого к входному питанию (предохранители FU1 FU2 в первичной цепи, FU3 во вторичной, 0 V заземлён). Измерьте токовыми клещами и сравните со своим расчётом.
+Silnik pompy 11 kW, 4-biegunowy, 400 V Δ, rozruch gwiazda-trójkąt. Wszystko dobrano z tabliczki znamionowej: wyłącznik silnikowy QM1 (Ir 22 A) chroni przewód zasilający 4 mm², przekaźnik termiczny FR1 jest w gałęzi uzwojenia (U1 V1 W1), więc ma nastawę prądu fazowego In / √3, KT1 daje 12 s gwiazdy. Sterowanie zasilane jest 24 V AC z TC1, zasilanego z wejścia (bezpieczniki FU1 FU2 po stronie pierwotnej, FU3 po wtórnej, 0 V uziemione). Zmierz cęgami i porównaj z własnymi obliczeniami.
+Egy 11 kW teljesítményű, 4 pólusú, 400 V Δ szivattyúmotor csillag-delta indítással. Minden az adattábla alapján van méretezve: az QM1 motorvédő kapcsoló (Ir 22 A) a 4 mm² keresztmetszetű betáp kábelt védi, az FR1 hőrelé a tekercságban (U1 V1 W1) van, ezért fázisáramra, In / √3, van állítva, a KT1 12 s csillagot ad. A vezérlés 24 V AC-ról működik a TC1, a bejövő betáplálásról leágaztatott transzformátorról, (FU1 FU2 biztosítók az elsődlegesen, FU3 a másodlagoson, a 0 V földelve). Mérjen lakatfogóval, és hasonlítsa össze a saját számításával.
+Un motor de bomba de 11 kW, 4 polos, 400 V Δ, arrancado en estrella-triángulo. Todo se dimensiona según la placa de características: el guardamotor QM1 (Ir 22 A) protege la línea de 4 mm², el relé térmico FR1 está en la rama del devanado (U1 V1 W1), por lo que se ajusta a la corriente de fase In / √3, y KT1 da 12 s de estrella. El mando funciona a 24 V CA desde TC1, derivado de la alimentación de entrada (fusibles FU1 FU2 en el primario, FU3 en el secundario, 0 V a tierra). Mida con la pinza amperimétrica y compare con su propio cálculo.
+
+#7246
+D'abord la plaque signalétique (panneau Pièce de M1) : In = P / (√3 · U · cosφ · η) = 11000 / (1.732 × 400 × 0.85 × 0.914) = 20.4 A. FR1 ne porte qu'un seul enroulement, réglez-le donc sur In / √3 = 11.8 A (c'est le cas). Lancez le diagnostic : aucun avertissement sur FR1, QM1 ni sur les sections de fils.
+Primeiro a placa de identificação (painel Peça do M1): In = P / (√3 · U · cosφ · η) = 11000 / (1.732 × 400 × 0.85 × 0.914) = 20.4 A. O FR1 conduz apenas um enrolamento, então ajuste-o para In / √3 = 11.8 A (já está). Execute o Diagnóstico: nenhum aviso sobre FR1, QM1 ou as bitolas dos fios.
+先看铭牌(M1 的零件面板):In = P / (√3 · U · cosφ · η) = 11000 / (1.732 × 400 × 0.85 × 0.914) = 20.4 A。FR1 只通过一个绕组的电流,所以整定为 In / √3 = 11.8 A(已经是这个值)。运行诊断:FR1、QM1 和导线截面都没有警告。
+Сначала паспортная табличка (панель «Деталь» для M1): In = P / (√3 · U · cosφ · η) = 11000 / (1.732 × 400 × 0.85 × 0.914) = 20.4 A. Через FR1 идёт ток только одной обмотки, поэтому уставка In / √3 = 11.8 A (так и есть). Запустите диагностику: нет предупреждений по FR1, QM1 и сечениям проводов.
+Najpierw tabliczka znamionowa (panel Część dla M1): In = P / (√3 · U · cosφ · η) = 11000 / (1.732 × 400 × 0.85 × 0.914) = 20.4 A. FR1 przewodzi prąd tylko jednego uzwojenia, więc ustaw go na In / √3 = 11.8 A (tak jest). Uruchom diagnostykę: brak ostrzeżeń dla FR1, QM1 i przekrojów przewodów.
+Először az adattábla (az M1 Alkatrész panelje): In = P / (√3 · U · cosφ · η) = 11000 / (1.732 × 400 × 0.85 × 0.914) = 20.4 A. Az FR1 csak egy tekercs áramát vezeti, ezért állítsa In / √3 = 11.8 A-re (így is van). Futtassa a Diagnosztikát: nincs figyelmeztetés az FR1-re, QM1-re és a vezetékkeresztmetszetekre.
+Primero la placa de características (panel Pieza de M1): In = P / (√3 · U · cosφ · η) = 11000 / (1.732 × 400 × 0.85 × 0.914) = 20.4 A. FR1 solo lleva un devanado, así que ajústelo a In / √3 = 11.8 A (ya lo está). Ejecute el Diagnóstico: ninguna advertencia sobre FR1, QM1 ni las secciones de los cables.
+
+#7247
+Contrôle du câble (sélectionnez un fil, Section) : alimentation 4 mm² = Iz 30 A. Règle Ib ≤ In ≤ Iz : 20.4 ≤ 22 ≤ 30, OK. Changez le fil QM1:2 – KM1:1 en 1.5 mm² (Iz 16 A) et lancez le diagnostic : avertissement « In ne doit pas dépasser Iz ». Le 2.5 mm² (Iz 23 A) passe sur le papier, mais avec trois conducteurs chargés le tableau ne donne que 20 A, donc 4 mm² est le choix sûr. Remettez 4 mm².
+Verificação do cabo (selecione um fio, Bitola): alimentador de 4 mm² = Iz 30 A. Regra Ib ≤ In ≤ Iz: 20.4 ≤ 22 ≤ 30, OK. Troque o fio QM1:2 – KM1:1 para 1.5 mm² (Iz 16 A) e execute o Diagnóstico: aviso "In não deve ser maior que Iz". 2.5 mm² (Iz 23 A) passa no papel, mas com três condutores carregados a tabela dá só 20 A, então 4 mm² é a escolha segura. Volte para 4 mm².
+电缆检查(选中一根导线,点“线径”):4 mm² 馈电线 = Iz 30 A。规则 Ib ≤ In ≤ Iz:20.4 ≤ 22 ≤ 30,正确。把导线 QM1:2 – KM1:1 改为 1.5 mm²(Iz 16 A)并运行诊断:出现警告“In 不得大于 Iz”。2.5 mm²(Iz 23 A)纸面上可以通过,但三根带载导体时表中只有 20 A,所以 4 mm² 才是安全的选择。改回 4 mm²。
+Проверка кабеля (выберите провод, «Сечение»): питающий кабель 4 mm² = Iz 30 A. Правило Ib ≤ In ≤ Iz: 20.4 ≤ 22 ≤ 30, OK. Замените провод QM1:2 – KM1:1 на 1.5 mm² (Iz 16 A) и запустите диагностику: предупреждение «In не должен превышать Iz». 2.5 mm² (Iz 23 A) проходит на бумаге, но при трёх нагруженных жилах по таблице получается только 20 A, поэтому безопасный выбор 4 mm². Верните 4 mm².
+Kontrola kabla (wybierz przewód, Przekrój): przewód zasilający 4 mm² = Iz 30 A. Reguła Ib ≤ In ≤ Iz: 20.4 ≤ 22 ≤ 30, OK. Zmień przewód QM1:2 – KM1:1 na 1.5 mm² (Iz 16 A) i uruchom diagnostykę: ostrzeżenie „In nie może być większe niż Iz”. 2.5 mm² (Iz 23 A) przechodzi na papierze, ale przy trzech obciążonych żyłach tabela daje tylko 20 A, więc bezpiecznym wyborem jest 4 mm². Przywróć 4 mm².
+Kábelellenőrzés (jelöljön ki egy vezetéket, Keresztmetszet): a 4 mm²-es betáp = Iz 30 A. Szabály Ib ≤ In ≤ Iz: 20.4 ≤ 22 ≤ 30, rendben. Cserélje a QM1:2 – KM1:1 vezetéket 1.5 mm²-re (Iz 16 A), és futtassa a Diagnosztikát: figyelmeztetés: „In nem lehet nagyobb Iz-nél”. A 2.5 mm² (Iz 23 A) papíron megfelel, de három terhelt vezetőnél a táblázat csak 20 A-t ad, ezért a 4 mm² a biztonságos választás. Állítsa vissza 4 mm²-re.
+Comprobación del cable (seleccione un cable, Sección): línea de 4 mm² = Iz 30 A. Regla Ib ≤ In ≤ Iz: 20.4 ≤ 22 ≤ 30, correcto. Cambie el cable QM1:2 – KM1:1 a 1.5 mm² (Iz 16 A) y ejecute el Diagnóstico: aviso «In no debe superar Iz». 2.5 mm² (Iz 23 A) pasa sobre el papel, pero con tres conductores cargados la tabla da solo 20 A, así que 4 mm² es la opción segura. Vuelva a poner 4 mm².
+
+#7248
+Appuyez sur SB2. En étoile, la pince sur le fil U1 indique environ 40 A au premier instant : un démarrage direct prendrait environ 5.8 x 20.4 = 118 A, l'étoile en prend un tiers (chaque enroulement reçoit 230 V au lieu de 400 V). Le courant tombe à environ 7 A quand la pompe monte en vitesse.
+Pressione SB2. Em estrela, o alicate no fio U1 mede cerca de 40 A no primeiro instante: uma partida direta consumiria cerca de 5.8 x 20.4 = 118 A, a estrela consome um terço (cada enrolamento recebe 230 V em vez de 400 V). A corrente cai para cerca de 7 A à medida que a bomba ganha velocidade.
+按下 SB2。星形接法时,钳形表夹在导线 U1 上,起始瞬间读数约 40 A:直接启动约需 5.8 x 20.4 = 118 A,星形只取其三分之一(每个绕组承受 230 V 而不是 400 V)。随着水泵升速,电流降到约 7 A。
+Нажмите SB2. В звезде токовые клещи на проводе U1 в первый момент показывают около 40 A: прямой пуск потребовал бы около 5.8 x 20.4 = 118 A, звезда берёт одну треть (каждая обмотка получает 230 V вместо 400 V). По мере разгона насоса ток падает примерно до 7 A.
+Naciśnij SB2. W gwieździe cęgi na przewodzie U1 pokazują w pierwszej chwili około 40 A: rozruch bezpośredni pobrałby około 5.8 x 20.4 = 118 A, gwiazda pobiera jedną trzecią (każde uzwojenie dostaje 230 V zamiast 400 V). Prąd spada do około 7 A w miarę rozpędzania się pompy.
+Nyomja meg az SB2-t. Csillagban az U1 vezetéken a lakatfogó az első pillanatban kb. 40 A-t mutat: a közvetlen indítás kb. 5.8 x 20.4 = 118 A-t venne fel, a csillag ennek a harmadát (minden tekercs 230 V-ot kap 400 V helyett). Az áram kb. 7 A-re csökken, ahogy a szivattyú felpörög.
+Pulse SB2. En estrella, la pinza en el cable U1 marca unos 40 A en el primer instante: un arranque directo tomaría unos 5.8 x 20.4 = 118 A, la estrella toma un tercio (cada devanado recibe 230 V en lugar de 400 V). La corriente baja a unos 7 A a medida que la bomba gana velocidad.
+
+#7249
+Après 12 s, KT1 passe en triangle. Pincez l'alimentation (sortie QM1, L1) : environ 20.4 A. Pincez le fil U1 (un enroulement) : environ 11.8 A = 20.4 / 1.73. C'est pourquoi FR1 est réglé sur 11.8 A et non sur 20.4 A.
+Após 12 s, o KT1 comuta para triângulo. Meça no alimentador (saída do QM1, L1): cerca de 20.4 A. Meça no fio U1 (um enrolamento): cerca de 11.8 A = 20.4 / 1.73. É por isso que o FR1 é ajustado em 11.8 A e não em 20.4 A.
+12 s 后 KT1 切换到三角形。钳住进线(QM1 输出,L1):约 20.4 A。钳住导线 U1(一个绕组):约 11.8 A = 20.4 / 1.73。这就是 FR1 整定为 11.8 A 而不是 20.4 A 的原因。
+Через 12 s KT1 переключает на треугольник. Охватите клещами питающую линию (выход QM1, L1): около 20.4 A. Охватите провод U1 (одна обмотка): около 11.8 A = 20.4 / 1.73. Поэтому FR1 выставлено на 11.8 A, а не на 20.4 A.
+Po 12 s KT1 przełącza na trójkąt. Zmierz cęgami zasilanie (wyjście QM1, L1): około 20.4 A. Zmierz przewód U1 (jedno uzwojenie): około 11.8 A = 20.4 / 1.73. Dlatego FR1 ma nastawę 11.8 A, a nie 20.4 A.
+12 s után a KT1 deltára kapcsol. Fogja meg lakatfogóval a betápot (QM1 kimenet, L1): kb. 20.4 A. Fogja meg az U1 vezetéket (egy tekercs): kb. 11.8 A = 20.4 / 1.73. Ezért van az FR1 11.8 A-re állítva, és nem 20.4 A-re.
+Tras 12 s, KT1 cambia a triángulo. Mida la línea (salida de QM1, L1): unos 20.4 A. Mida el cable U1 (un devanado): unos 11.8 A = 20.4 / 1.73. Por eso FR1 se ajusta a 11.8 A y no a 20.4 A.
+
+#7250
+Erreur courante : régler FR1 sur 20.4 A (le courant de ligne) et lancer le diagnostic. Attendez-vous à l'avertissement que FR1 dépasse 1.15 x 11.8 = 13.6 A : les enroulements peuvent surchauffer sans déclenchement. Remettez 11.8 A.
+Erro comum: ajustar o FR1 em 20.4 A (a corrente de linha) e executar o Diagnóstico. Espere o aviso de que o FR1 está acima de 1.15 x 11.8 = 13.6 A: os enrolamentos podem superaquecer sem desarme. Volte para 11.8 A.
+常见错误:把 FR1 整定为 20.4 A(线电流)并运行诊断。会出现警告:FR1 高于 1.15 x 11.8 = 13.6 A,绕组可能过热却不跳闸。改回 11.8 A。
+Типичная ошибка: выставить FR1 на 20.4 A (линейный ток) и запустить диагностику. Ожидайте предупреждение, что FR1 выше 1.15 x 11.8 = 13.6 A: обмотки могут перегреться без срабатывания. Верните 11.8 A.
+Typowy błąd: ustawić FR1 na 20.4 A (prąd liniowy) i uruchomić diagnostykę. Spodziewaj się ostrzeżenia, że FR1 przekracza 1.15 x 11.8 = 13.6 A: uzwojenia mogą się przegrzać bez zadziałania. Przywróć 11.8 A.
+Gyakori hiba: az FR1-et 20.4 A-re (a vonali áramra) állítani, és futtatni a Diagnosztikát. Figyelmeztetést kap, hogy az FR1 az 1.15 x 11.8 = 13.6 A érték fölött van: a tekercsek kioldás nélkül túlmelegedhetnek. Állítsa vissza 11.8 A-re.
+Error común: ajustar FR1 a 20.4 A (la corriente de línea) y ejecutar el Diagnóstico. Espere la advertencia de que FR1 supera 1.15 x 11.8 = 13.6 A: los devanados pueden sobrecalentarse sin disparo. Vuelva a poner 11.8 A.
+
+#7251
+Temps d'étoile trop court : arrêtez, réglez KT1 sur 2 s et redémarrez. La pompe n'est qu'à environ 30 % de sa vitesse au passage en triangle, donc la pince sur L1 saute à environ 90 A (4.4 x In) au lieu d'environ 24 A avec 12 s. Remettez KT1 sur 12 s.
+Tempo de estrela curto demais: pare, ajuste o KT1 para 2 s e dê partida de novo. A bomba está a apenas cerca de 30 % da velocidade quando passa para triângulo, então o alicate em L1 salta para cerca de 90 A (4.4 x In) em vez de cerca de 24 A com 12 s. Volte o KT1 para 12 s.
+星形时间太短:停机,把 KT1 设为 2 s 再启动。切换到三角形时水泵只有约 30 % 的转速,所以 L1 上的钳形表跳到约 90 A(4.4 x In),而设为 12 s 时只有约 24 A。把 KT1 改回 12 s。
+Слишком короткое время звезды: остановите, выставьте KT1 на 2 s и запустите снова. К моменту переключения на треугольник насос набрал только около 30 % скорости, поэтому клещи на L1 показывают скачок примерно до 90 A (4.4 x In) вместо около 24 A при 12 s. Верните KT1 на 12 s.
+Zbyt krótki czas gwiazdy: zatrzymaj, ustaw KT1 na 2 s i uruchom ponownie. Pompa ma tylko około 30 % prędkości, gdy przechodzi na trójkąt, więc cęgi na L1 skaczą do około 90 A (4.4 x In) zamiast około 24 A przy 12 s. Przywróć KT1 na 12 s.
+Túl rövid csillagidő: állítsa le, állítsa a KT1-et 2 s-ra, és indítsa újra. A szivattyú csak kb. 30 % fordulaton van, amikor deltára vált, ezért az L1-en a lakatfogó kb. 90 A-re ugrik (4.4 x In) a 12 s melletti kb. 24 A helyett. Állítsa vissza a KT1-et 12 s-ra.
+Tiempo de estrella demasiado corto: pare, ajuste KT1 a 2 s y arranque de nuevo. La bomba está solo a un 30 % de la velocidad cuando pasa a triángulo, así que la pinza en L1 salta a unos 90 A (4.4 x In) en vez de unos 24 A con 12 s. Vuelva a poner KT1 en 12 s.
+
+#7252
+Pompe grippée : donnez à M1 le défaut « Rotor bloqué » et appuyez sur SB2. En étoile chaque enroulement prend environ 40 A (3.4 x 11.8 A), en triangle environ 68 A (5.8 x 11.8 A). FR1 (classe 10) déclenche environ 23 s après le démarrage (12 s d'étoile, puis environ 11 s en triangle), KM1 retombe et HL2 s'éteint. L'alimentation chauffe (environ 120 A sur 4 mm² : avertissement « Fil surchargé ») mais aucun fil ne brûle : la protection coupe avant, car son réglage est inférieur à l'Iz du fil.
+Bomba travada: dê ao M1 a falha "Rotor travado" e pressione SB2. Em estrela cada enrolamento consome cerca de 40 A (3.4 x 11.8 A), em triângulo cerca de 68 A (5.8 x 11.8 A). O FR1 (classe 10) desarma cerca de 23 s após a partida (12 s de estrela e depois cerca de 11 s em triângulo), o KM1 desliga e o HL2 apaga. O alimentador esquenta (cerca de 120 A em 4 mm²: aviso "Fio sobrecarregado"), mas nenhum fio queima: a proteção atua antes porque o seu ajuste é menor que o Iz do fio.
+泵卡死:给 M1 设置故障“转子卡死”,然后按 SB2。星形时每个绕组约 40 A(3.4 x 11.8 A),三角形时约 68 A(5.8 x 11.8 A)。FR1(10 级)在启动后约 23 s 跳闸(星形 12 s,再加三角形约 11 s),KM1 释放,HL2 熄灭。馈电线会发热(4 mm² 上约 120 A:出现“导线过载”警告),但没有导线烧毁:保护先动作,因为它的整定值低于导线的 Iz。
+Заклинивший насос: задайте для M1 неисправность «Ротор заклинил» и нажмите SB2. В звезде каждая обмотка берёт около 40 A (3.4 x 11.8 A), в треугольнике около 68 A (5.8 x 11.8 A). FR1 (класс 10) срабатывает примерно через 23 s после пуска (12 s звезды, затем около 11 s в треугольнике), KM1 отпускает, HL2 гаснет. Питающий кабель нагревается (около 120 A на 4 mm²: предупреждение «Провод перегружен»), но ни один провод не горит: защита отключает раньше, так как её уставка ниже Iz провода.
+Zablokowana pompa: nadaj M1 usterkę „Wirnik zablokowany” i naciśnij SB2. W gwieździe każde uzwojenie pobiera około 40 A (3.4 x 11.8 A), w trójkącie około 68 A (5.8 x 11.8 A). FR1 (klasa 10) wyzwala około 23 s po starcie (12 s gwiazdy, potem około 11 s w trójkącie), KM1 odpada i HL2 gaśnie. Przewód zasilający się nagrzewa (około 120 A na 4 mm²: ostrzeżenie „Przewód przeciążony”), ale żaden przewód się nie pali: zabezpieczenie wyłącza wcześniej, bo jego nastawa jest niższa niż Iz przewodu.
+Beszorult szivattyú: adja az M1-nek a „Rotor beszorult” hibát, és nyomja meg az SB2-t. Csillagban minden tekercs kb. 40 A-t vesz fel (3.4 x 11.8 A), deltában kb. 68 A-t (5.8 x 11.8 A). Az FR1 (10-es osztály) kb. 23 s-sal az indítás után old ki (12 s csillag, majd kb. 11 s delta), a KM1 elenged, és a HL2 kialszik. A betáp felmelegszik (kb. 120 A a 4 mm²-en: „Vezeték túlterhelve” figyelmeztetés), de egyetlen vezeték sem ég el: a védelem előbb lekapcsol, mert a beállítása kisebb a vezeték Iz értékénél.
+Bomba atascada: dé a M1 la avería «Rotor bloqueado» y pulse SB2. En estrella cada devanado toma unos 40 A (3.4 x 11.8 A), en triángulo unos 68 A (5.8 x 11.8 A). FR1 (clase 10) dispara unos 23 s después del arranque (12 s de estrella y luego unos 11 s en triángulo), KM1 cae y HL2 se apaga. La línea se calienta (unos 120 A en 4 mm²: aviso «Cable sobrecargado») pero no arde ningún cable: la protección actúa antes porque su ajuste es inferior al Iz del cable.
+
+#7253
+Transformateur de commande : moteur en marche, pincez le secondaire de TC1 (environ 0.7 A sous 24 V = 16 VA pour KM1, KM3, KT1 et HL2) et le primaire (environ 0.065 A sous 400 V = (8 VA à vide + 16 VA / 0.9) / 400 V). Puis réfléchissez : pourquoi TC1 S2 (0 V) est-il relié à PE ? (Un défaut à la terre côté 24 V fait alors fondre FU3 au lieu de démarrer le moteur tout seul, IEC 60204-1 §9.4.3.)
+Transformador de comando: com o motor em funcionamento, meça o secundário do TC1 (cerca de 0.7 A em 24 V = 16 VA para KM1, KM3, KT1 e HL2) e o primário (cerca de 0.065 A em 400 V = (8 VA em vazio + 16 VA / 0.9) / 400 V). Depois pense: por que o TC1 S2 (0 V) está ligado ao PE? (Uma falta à terra no lado de 24 V então queima o FU3 em vez de ligar o motor sozinha, IEC 60204-1 §9.4.3.)
+控制变压器:电机运行时,钳住 TC1 的二次侧(24 V 时约 0.7 A = 16 VA,供 KM1、KM3、KT1 和 HL2 使用)和一次侧(400 V 时约 0.065 A = (8 VA 空载 + 16 VA / 0.9) / 400 V)。然后想一想:为什么 TC1 S2(0 V)要接到 PE?(这样 24 V 侧发生接地故障时会熔断 FU3,而不是让电机自行启动,IEC 60204-1 §9.4.3。)
+Трансформатор управления: при работающем двигателе измерьте клещами вторичную обмотку TC1 (около 0.7 A при 24 V = 16 VA для KM1, KM3, KT1 и HL2) и первичную (около 0.065 A при 400 V = (8 VA холостого хода + 16 VA / 0.9) / 400 V). Затем подумайте: почему TC1 S2 (0 V) соединён с PE? (Тогда замыкание на землю на стороне 24 V перегорит FU3, а не запустит двигатель самопроизвольно, IEC 60204-1 §9.4.3.)
+Transformator sterowniczy: przy pracującym silniku zmierz cęgami stronę wtórną TC1 (około 0.7 A przy 24 V = 16 VA dla KM1, KM3, KT1 i HL2) i pierwotną (około 0.065 A przy 400 V = (8 VA jałowo + 16 VA / 0.9) / 400 V). Potem zastanów się: dlaczego TC1 S2 (0 V) jest połączone z PE? (Zwarcie doziemne po stronie 24 V przepala wtedy FU3, zamiast samoczynnie uruchomić silnik, IEC 60204-1 §9.4.3.)
+Vezérlőtranszformátor: járó motornál mérje meg lakatfogóval a TC1 szekunderét (kb. 0.7 A 24 V-on = 16 VA a KM1, KM3, KT1 és HL2 számára) és a primerét (kb. 0.065 A 400 V-on = (8 VA üresjárás + 16 VA / 0.9) / 400 V). Aztán gondolkodjon: miért van a TC1 S2 (0 V) a PE-re kötve? (A 24 V-os oldali földzárlat így az FU3-at égeti ki, ahelyett hogy magától elindítaná a motort, IEC 60204-1 §9.4.3.)
+Transformador de mando: con el motor en marcha, mida el secundario de TC1 (unos 0.7 A a 24 V = 16 VA para KM1, KM3, KT1 y HL2) y el primario (unos 0.065 A a 400 V = (8 VA en vacío + 16 VA / 0.9) / 400 V). Luego piense: ¿por qué TC1 S2 (0 V) está conectado a PE? (Un defecto a tierra en el lado de 24 V funde entonces FU3 en lugar de arrancar el motor por sí solo, IEC 60204-1 §9.4.3.)
+
+#7254
+Ingénieur conditionnement
+Engenheiro de embalagem
+包装工程师
+Инженер по упаковке
+Inżynier ds. pakowania
+Csomagolástechnológiai mérnök
+Ingeniero de envasado
+
+#7255
+Dimensionner une ligne de boîtes pour 150 par minute
+Dimensionar uma linha de caixas para 150 por minuto
+为每分钟 150 盒设计一条装盒线
+Расчёт линии для картонных пачек на 150 в минуту
+Dobór linii kartoników na 150 na minutę
+Kartondoboz-sor méretezése 150 darab/perc teljesítményre
+Dimensionar una línea de cajas para 150 por minuto
+
+#7256
+Un cartonneur de blisters produit 150 boîtes par minute (140 × 75 × 35 mm, 55 g, à plat, grand côté en travers). Elles passent sur un contrôleur-peseur avec un plateau de 300 mm, la sérialisation, une étiqueteuse d'inviolabilité et un poste de rejet avec bac verrouillé, tournent dans une courbe, attendent dans un tampon de 4 m, sont tournées grand côté dans le sens de la marche et emballées par 60 par caisse. Chaque vitesse a été choisie avec les formules des tâches : vérifiez-les vous-même.
+Uma encartuchadeira de blísteres faz 150 cartuchos por minuto (140 × 75 × 35 mm, 55 g, deitados com o lado maior na transversal). Eles passam por uma checadora de peso com prato de 300 mm, serialização, uma rotuladora de lacre de inviolabilidade e uma estação de rejeição com lixeira trancada, fazem uma curva, esperam em um buffer de 4 m, são girados com o lado maior no sentido do fluxo e encaixotados 60 por caixa. Cada velocidade foi escolhida com as fórmulas das tarefas: confira você mesmo.
+一台泡罩装盒机每分钟生产 150 个纸盒(140 × 75 × 35 mm,55 g,平放,长边与前进方向垂直)。纸盒经过托盘 300 mm 的检重秤、序列化、防拆标签机和带上锁料箱的剔除工位,在弯道转向,在 4 m 缓冲段等待,转成长边顺向后每箱装 60 个。每个速度都是用各任务中的公式选定的:请自己验算。
+Блистерная картонажная машина выпускает 150 пачек в минуту (140 × 75 × 35 mm, 55 g, лежат плашмя, длинной стороной поперёк). Они проходят чек-веер с лотком 300 mm, сериализацию, этикетировщик контроля первого вскрытия и станцию отбраковки с запираемым контейнером, поворачивают на дуге, ждут в буфере 4 m, разворачиваются длинной стороной вдоль и упаковываются по 60 в короб. Каждая скорость выбрана по формулам из заданий: проверьте их сами.
+Kartoniarka blistrów produkuje 150 kartoników na minutę (140 × 75 × 35 mm, 55 g, leżą płasko dłuższym bokiem w poprzek). Przechodzą przez wagę kontrolną z tacą 300 mm, serializację, etykieciarkę z zabezpieczeniem gwarancyjnym i stację odrzutu z zamykanym pojemnikiem, skręcają na łuku, czekają w buforze 4 m, są obracane dłuższym bokiem wzdłuż i pakowane po 60 w karton zbiorczy. Każdą prędkość dobrano wzorami z zadań: sprawdź je sam.
+Egy buborékcsomagoló dobozoló gép percenként 150 dobozt készít (140 × 75 × 35 mm, 55 g, fekve, a hosszabbik oldalával keresztben). Átmennek egy 300 mm-es tálcás ellenőrző mérlegen, a szerializáláson, egy sértetlenségi címkézőn és egy zárható gyűjtőedényes kiselejtező állomáson, kanyarban fordulnak, egy 4 m-es pufferben várakoznak, hosszabbik oldalukkal előre fordulnak, és dobozonként 60 darabot csomagolnak be. Minden sebességet a feladatok képleteivel választottak: ellenőrizze le maga.
+Una encartonadora de blísteres hace 150 cajitas por minuto (140 × 75 × 35 mm, 55 g, tumbadas con el lado largo a lo ancho). Pasan por una checadora de peso con plato de 300 mm, serialización, una etiquetadora de inviolabilidad y una estación de rechazo con contenedor cerrado con llave, giran en una curva, esperan en un buffer de 4 m, se giran con el lado largo en el sentido de avance y se empacan 60 por caja. Cada velocidad se eligió con las fórmulas de las tareas: compruébelas usted mismo.
+
+#7257
+Lisez le contrôle de la ligne : rien en rouge. Pas au CW1 = 48 m/min × 1000 / 150 = 320 mm, plus que le plateau de 300 mm, donc une seule boîte est pesée à la fois. Temps complètement sur le plateau = (300 − 75) mm / 800 mm/s = 0.28 s (il faut ≥ 0.15 s).
+Leia a verificação da linha: nada em vermelho. Passo no CW1 = 48 m/min × 1000 / 150 = 320 mm, maior que o prato de 300 mm, então só um cartucho é pesado por vez. Tempo totalmente sobre o prato = (300 − 75) mm / 800 mm/s = 0.28 s (precisa de ≥ 0.15 s).
+查看产线检查:没有红色项。CW1 处的间距 = 48 m/min × 1000 / 150 = 320 mm,大于 300 mm 的托盘,所以一次只称一个纸盒。完全位于托盘上的时间 = (300 − 75) mm / 800 mm/s = 0.28 s(需要 ≥ 0.15 s)。
+Прочитайте проверку линии: ничего красного. Шаг на CW1 = 48 m/min × 1000 / 150 = 320 mm, больше лотка 300 mm, поэтому взвешивается только одна пачка за раз. Время полностью на лотке = (300 − 75) mm / 800 mm/s = 0.28 s (нужно ≥ 0.15 s).
+Odczytaj kontrolę linii: nic na czerwono. Rozstaw na CW1 = 48 m/min × 1000 / 150 = 320 mm, więcej niż taca 300 mm, więc ważony jest tylko jeden kartonik naraz. Czas w pełni na tacy = (300 − 75) mm / 800 mm/s = 0.28 s (potrzeba ≥ 0.15 s).
+Olvassa el a sorellenőrzést: semmi sem piros. A távolság a CW1-nél = 48 m/min × 1000 / 150 = 320 mm, ami nagyobb a 300 mm-es tálcánál, így egyszerre csak egy doboz mérődik. A teljesen a tálcán töltött idő = (300 − 75) mm / 800 mm/s = 0.28 s (legalább 0.15 s kell).
+Lea la comprobación de la línea: nada en rojo. Paso en CW1 = 48 m/min × 1000 / 150 = 320 mm, mayor que el plato de 300 mm, así que solo se pesa una cajita a la vez. Tiempo totalmente sobre el plato = (300 − 75) mm / 800 mm/s = 0.28 s (se necesita ≥ 0.15 s).
+
+#7258
+Appuyez sur « Vider la ligne » et laissez tourner 4 minutes : environ 550 bonnes boîtes et 9 caisses pleines (la première boîte met environ 18 s à arriver). Ensuite chaque minute donne 150, mais la lecture Sortie (60 dernières s) oscille entre environ 142 et 156 avec les changements de caisse. Temps de transit environ 17-19 s : le trajet pur fait 17.3 s (chaque longueur ÷ sa vitesse), les changements de caisse ajoutent un peu.
+Pressione "Esvaziar a linha" e deixe rodar 4 minutos: cerca de 550 cartuchos bons e 9 caixas cheias (o primeiro cartucho leva cerca de 18 s para chegar). Depois disso cada minuto dá 150, mas a leitura de Saída (últimos 60 s) oscila entre cerca de 142 e 156 com as trocas de caixa. Tempo de trânsito cerca de 17-19 s: o percurso puro é 17.3 s (cada comprimento ÷ sua velocidade), as trocas de caixa acrescentam um pouco.
+点“清空产线”并运行 4 分钟:约 550 个合格纸盒和 9 个满箱(第一个纸盒大约需要 18 s 才到达)。之后每分钟 150 个,但“产出”读数(最近 60 s)会随换箱在约 142 到 156 之间波动。通过时间约 17-19 s:纯行程是 17.3 s(每段长度 ÷ 其速度),换箱会略微增加时间。
+Нажмите «Очистить линию» и дайте работать 4 минуты: около 550 годных пачек и 9 полных коробов (первая пачка идёт около 18 s). После этого каждую минуту выходит 150, но показание «Выход» (последние 60 s) колеблется примерно между 142 и 156 из-за смены коробов. Время прохождения около 17-19 s: чистый путь 17.3 s (каждая длина ÷ её скорость), смены короба добавляют немного.
+Naciśnij „Opróżnij linię” i uruchom na 4 minuty: około 550 dobrych kartoników i 9 pełnych kartonów (pierwszy kartonik potrzebuje około 18 s, by dotrzeć). Potem każda minuta daje 150, ale odczyt Wyjście (ostatnie 60 s) waha się od około 142 do 156 przez zmiany kartonów. Czas przejścia około 17-19 s: sama droga to 17.3 s (każda długość ÷ jej prędkość), zmiany kartonów dodają trochę.
+Nyomja meg a „Sor kiürítése” gombot, és futtassa 4 percig: kb. 550 jó doboz és 9 teli gyűjtődoboz (az első doboz kb. 18 s alatt ér oda). Ezután percenként 150 jön ki, de a Kimenet érték (az utolsó 60 s) a dobozcserék miatt kb. 142 és 156 között ingadozik. Átfutási idő kb. 17-19 s: a puszta út 17.3 s (minden hossz ÷ a sebessége), a dobozcserék kicsit hozzáadnak.
+Pulse «Vaciar la línea» y deje funcionar 4 minutos: unas 550 cajitas buenas y 9 cajas llenas (la primera cajita tarda unos 18 s en llegar). Después cada minuto da 150, pero la lectura Salida (últimos 60 s) oscila entre unas 142 y 156 con los cambios de caja. Tiempo de tránsito unos 17-19 s: el recorrido puro es 17.3 s (cada longitud ÷ su velocidad), los cambios de caja añaden un poco.
+
+#7259
+Ralentissez CW1 à 44 m/min : pas 44000 / 150 = 293 mm < 300 mm. Le contrôle passe au rouge, deux boîtes sont sur le plateau, de bonnes boîtes sont rejetées et la ligne s'arrête après 5 rejets de suite.
+Reduza o CW1 para 44 m/min: passo 44000 / 150 = 293 mm < 300 mm. A verificação fica vermelha, dois cartuchos ficam sobre o prato, cartuchos bons são rejeitados e a linha para após 5 rejeições seguidas.
+把 CW1 降到 44 m/min:间距 44000 / 150 = 293 mm < 300 mm。检查变红,托盘上同时有两个纸盒,合格纸盒被剔除,连续 5 次剔除后产线停机。
+Снизьте CW1 до 44 m/min: шаг 44000 / 150 = 293 mm < 300 mm. Проверка краснеет, на лотке два изделия, годные пачки отбраковываются, а линия останавливается после 5 отбраковок подряд.
+Zwolnij CW1 do 44 m/min: rozstaw 44000 / 150 = 293 mm < 300 mm. Kontrola robi się czerwona, na tacy są dwa kartoniki, dobre kartoniki są odrzucane, a linia zatrzymuje się po 5 odrzutach z rzędu.
+Lassítsa a CW1-et 44 m/min-re: távolság 44000 / 150 = 293 mm < 300 mm. Az ellenőrzés piros lesz, két doboz van a tálcán, jó dobozokat selejtez ki, és a sor 5 egymás utáni selejtezés után leáll.
+Reduzca CW1 a 44 m/min: paso 44000 / 150 = 293 mm < 300 mm. La comprobación se pone en rojo, hay dos cajitas en el plato, se rechazan cajitas buenas y la línea se detiene tras 5 rechazos seguidos.
+
+#7260
+Remettez CW1 à 48. En mode Test, touchez l'encaisseuse pour l'arrêter : le cartonneur est retenu après environ 18 s. Au niveau haut le tampon contient 4000 mm × 80 % ÷ 75 mm = 43 boîtes et les convoyeurs après lui environ 25 : 68. Environ 22 y sont déjà (12 dans le tampon, 10 après), donc 46 de plus à 150 ÷ 60 = 2.5 boîtes/s = 18.4 s.
+Volte o CW1 para 48. No modo Teste, toque na encaixotadora para pará-la: a encartuchadeira é retida após cerca de 18 s. No nível alto o buffer comporta 4000 mm × 80 % ÷ 75 mm = 43 cartuchos e os transportadores depois dele cerca de 25: 68. Cerca de 22 já estão lá (12 no buffer, 10 depois), então mais 46 a 150 ÷ 60 = 2.5 cartuchos/s = 18.4 s.
+把 CW1 改回 48。在测试模式下点按装箱机使其停机:约 18 s 后装盒机被挡住。到高液位时,缓冲段能容纳 4000 mm × 80 % ÷ 75 mm = 43 个纸盒,其后的输送机约 25 个:共 68 个。其中约 22 个已经在里面(缓冲段 12 个,其后 10 个),所以还要再进 46 个,速度 150 ÷ 60 = 2.5 盒/s,需 18.4 s。
+Верните CW1 на 48. В режиме «Тест» коснитесь укладчика в короба, чтобы остановить его: картонажная машина будет удержана примерно через 18 s. При высоком уровне буфер вмещает 4000 mm × 80 % ÷ 75 mm = 43 пачки, а конвейеры после него около 25: итого 68. Около 22 уже там (12 в буфере, 10 после него), значит ещё 46 при 150 ÷ 60 = 2.5 пачки/s = 18.4 s.
+Ustaw CW1 z powrotem na 48. W trybie Test dotknij pakowarki do kartonów, aby ją zatrzymać: kartoniarka zostaje wstrzymana po około 18 s. Przy wysokim poziomie bufor mieści 4000 mm × 80 % ÷ 75 mm = 43 kartoniki, a przenośniki za nim około 25: razem 68. Około 22 jest już na miejscu (12 w buforze, 10 za nim), więc jeszcze 46 przy 150 ÷ 60 = 2.5 kartonika/s = 18.4 s.
+Állítsa vissza a CW1-et 48-ra. Teszt módban érintse meg a dobozolót a leállításhoz: a dobozoló gép kb. 18 s után megáll. Magas szintnél a puffer 4000 mm × 80 % ÷ 75 mm = 43 dobozt tart, a mögötte lévő szállítók kb. 25-öt: 68. Kb. 22 már ott van (12 a pufferben, 10 mögötte), így még 46 kell 150 ÷ 60 = 2.5 doboz/s mellett = 18.4 s.
+Vuelva a poner CW1 en 48. En modo Prueba, toque la encajonadora para detenerla: la encartonadora se retiene tras unos 18 s. En el nivel alto el buffer contiene 4000 mm × 80 % ÷ 75 mm = 43 cajitas y los transportadores posteriores unas 25: 68. Unas 22 ya están allí (12 en el buffer, 10 después), así que 46 más a 150 ÷ 60 = 2.5 cajitas/s = 18.4 s.
+
+#7261
+Cadence de l'encaisseuse = 60 × 60 / (60 × 60 / 180 + changement) boîtes/min. Avec 3 s de changement de caisse : 3600 / 23 = 156.5 > 150, bon. Réglez CP1 « Temps de changement de caisse (s) » sur 6 : 3600 / 26 = 138.5 < 150. Le tampon se remplit, le cartonneur est retenu toutes les deux minutes environ et la sortie tombe à environ 136-138 par minute.
+Taxa da encaixotadora = 60 × 60 / (60 × 60 / 180 + troca) cartuchos/min. Com troca de caixa de 3 s: 3600 / 23 = 156.5 > 150, ok. Ajuste o CP1 "Tempo de troca de caixa (s)" para 6: 3600 / 26 = 138.5 < 150. O buffer enche, a encartuchadeira é retida a cada par de minutos e a saída cai para cerca de 136-138 por minuto.
+装箱机速率 = 60 × 60 / (60 × 60 / 180 + 换箱时间) 盒/分钟。换箱 3 s 时:3600 / 23 = 156.5 > 150,没问题。把 CP1 的“换箱时间 (s)”设为 6:3600 / 26 = 138.5 < 150。缓冲段被填满,装盒机每隔几分钟被挡住一次,产出降到每分钟约 136-138 个。
+Производительность укладчика в короба = 60 × 60 / (60 × 60 / 180 + смена) пачек/мин. При смене короба 3 s: 3600 / 23 = 156.5 > 150, хорошо. Выставьте для CP1 «Время смены короба (s)» 6: 3600 / 26 = 138.5 < 150. Буфер заполняется, картонажная машина удерживается каждые пару минут, а выход падает примерно до 136-138 в минуту.
+Wydajność pakowarki do kartonów = 60 × 60 / (60 × 60 / 180 + zmiana) kartoników/min. Przy zmianie kartonu 3 s: 3600 / 23 = 156.5 > 150, dobrze. Ustaw w CP1 „Czas zmiany kartonu (s)” na 6: 3600 / 26 = 138.5 < 150. Bufor się zapełnia, kartoniarka jest wstrzymywana co kilka minut, a wyjście spada do około 136-138 na minutę.
+A dobozoló teljesítménye = 60 × 60 / (60 × 60 / 180 + csere) doboz/perc. 3 s dobozcserénél: 3600 / 23 = 156.5 > 150, jó. Állítsa a CP1 „Dobozcsere ideje (s)” értékét 6-ra: 3600 / 26 = 138.5 < 150. A puffer megtelik, a dobozoló gép pár percenként megáll, és a kimenet kb. 136-138-ra esik percenként.
+Cadencia de la encajonadora = 60 × 60 / (60 × 60 / 180 + cambio) cajitas/min. Con 3 s de cambio de caja: 3600 / 23 = 156.5 > 150, bien. Ajuste CP1 «Tiempo de cambio de caja (s)» a 6: 3600 / 26 = 138.5 < 150. El buffer se llena, la encartonadora se retiene cada un par de minutos y la salida cae a unas 136-138 por minuto.
+
+#7262
+Montez le cartonneur à 180 par minute : le pas au CW1 devient 267 mm (rouge) et TU1 et CP1 tournent à 100 % du cartonneur (il faut 110-130 %). CW1 doit avoir au moins 300 × 180 / 1000 = 54 m/min.
+Aumente a encartuchadeira para 180 por minuto: o passo no CW1 vira 267 mm (vermelho) e TU1 e CP1 funcionam a 100 % da encartuchadeira (precisam de 110-130 %). O CW1 precisa de pelo menos 300 × 180 / 1000 = 54 m/min.
+把装盒机提高到每分钟 180 个:CW1 处的间距变成 267 mm(红色),TU1 和 CP1 以装盒机的 100 % 运行(需要 110-130 %)。CW1 至少需要 300 × 180 / 1000 = 54 m/min。
+Увеличьте производительность картонажной машины до 180 в минуту: шаг на CW1 становится 267 mm (красный), а TU1 и CP1 работают на 100 % от скорости картонажной машины (нужно 110-130 %). CW1 должен быть не менее 300 × 180 / 1000 = 54 m/min.
+Zwiększ wydajność kartoniarki do 180 na minutę: rozstaw na CW1 wynosi 267 mm (czerwony), a TU1 i CP1 pracują na 100 % kartoniarki (potrzeba 110-130 %). CW1 potrzebuje co najmniej 300 × 180 / 1000 = 54 m/min.
+Emelje a dobozoló gépet percenként 180-ra: a távolság a CW1-nél 267 mm (piros), a TU1 és a CP1 a dobozoló gép 100 %-án fut (110-130 % kell). A CW1-nek legalább 300 × 180 / 1000 = 54 m/min kell.
+Suba la encartonadora a 180 por minuto: el paso en CW1 pasa a 267 mm (rojo) y TU1 y CP1 funcionan al 100 % de la encartonadora (necesitan 110-130 %). CW1 necesita al menos 300 × 180 / 1000 = 54 m/min.
+
+#7263
+Retour à 150. Mettez une boîte à 58 g (recette 55 ± 2 g) et coupez l'air de R1 : la première boîte trop lourde n'est pas éjectée, le rejet n'est pas confirmé et la ligne s'arrête. Rien de mauvais n'arrive dans la caisse.
+Volte para 150. Deixe o cartucho com 58 g (receita 55 ± 2 g) e desligue o ar do R1: o primeiro cartucho pesado não é soprado para fora, a rejeição não é confirmada e a linha para. Nada ruim chega à caixa.
+改回 150。把纸盒重量设为 58 g(配方 55 ± 2 g)并关闭 R1 的气源:第一个超重纸盒没有被吹出,剔除未被确认,产线停机。没有任何不良品进入箱中。
+Вернитесь к 150. Сделайте пачку 58 g (рецептура 55 ± 2 g) и отключите воздух R1: первая тяжёлая пачка не выдувается, отбраковка не подтверждена, линия останавливается. Ничего бракованного в короб не попадает.
+Wróć do 150. Ustaw kartonik na 58 g (receptura 55 ± 2 g) i wyłącz powietrze R1: pierwszy ciężki kartonik nie zostaje wydmuchnięty, odrzut nie jest potwierdzony i linia się zatrzymuje. Nic wadliwego nie trafia do kartonu.
+Vissza 150-re. Tegye a dobozt 58 g-ra (recept 55 ± 2 g), és kapcsolja ki az R1 levegőjét: az első nehéz dobozt nem fújja ki, a selejtezés nincs visszaigazolva, és a sor leáll. Semmi rossz nem kerül a gyűjtődobozba.
+Vuelva a 150. Ponga la cajita a 58 g (receta 55 ± 2 g) y corte el aire de R1: la primera cajita pesada no es expulsada, el rechazo no se confirma y la línea se detiene. Nada malo llega a la caja.
+
+#7264
+Remplir et boucher des bouteilles avec des relais et une temporisation
+Encher e tampar garrafas com relés e um temporizador
+用继电器和定时器灌装并加盖
+Розлив и укупорка бутылок на реле и таймере
+Napełnianie i zakręcanie butelek na przekaźnikach i czasowniku
+Palackok töltése és lezárása relékkel és időrelével
+Llenar y tapar botellas con relés y un temporizador
+
+#7265
+Une bande (motoréducteur à frein 0.37 kW, In 0.99 A, disjoncteur moteur QM1 réglé sur 1.0 A, 5 m/min) transporte des bouteilles de 0.5 L sous un doseur à temps-pression et un vérin de bouchage. Une vis de pas d'entrée entraînée par la bande fixe une bouteille tous les 5 ÷ 6 = 0.833 m, soit la même distance que du doseur au boucheur (0.835 m), donc une bouteille se trouve sous chaque poste en même temps. Pas d'automate : logique câblée. S1 fait tourner la bande par les contacts NF de KA1 et KA2, donc la bande s'arrête seule quand la cellule B1 voit une bouteille sous la buse (H1) ou B2 en voit une sous le boucheur (H2). S4 (Avance) shunte les deux arrêts. S2 lance une dose : la temporisation à l'enclenchement KT1 maintient l'électrovanne de remplissage YV1 ouverte pendant son temps réglé. S3 pousse le vérin de bouchage vers le bas (YV2). Le réservoir en charge T1 garde une pression constante, donc le débit sur FI1 est stable.
+Uma esteira (motor-redutor com freio de 0.37 kW, In 0.99 A, disjuntor-motor QM1 ajustado em 1.0 A, 5 m/min) transporta garrafas de 0.5 L sob um enchedor tempo-pressão e um cilindro de tampar. Um parafuso sem-fim de entrada acionado pela esteira define uma garrafa a cada 5 ÷ 6 = 0.833 m, igual à distância do enchedor até o tampador (0.835 m), então há uma garrafa sob cada estação ao mesmo tempo. Sem CLP: lógica cabeada. S1 aciona a esteira pelos contatos NF de KA1 e KA2, então a esteira para sozinha quando o sensor fotoelétrico B1 vê uma garrafa sob o bico (H1) ou B2 vê uma sob o tampador (H2). S4 (Avançar) contorna as duas paradas. S2 inicia uma dose: o temporizador com retardo na energização KT1 mantém a válvula de enchimento YV1 aberta pelo tempo ajustado. S3 empurra o cilindro de tampar para baixo (YV2). O tanque de carga T1 mantém uma pressão constante, então a vazão no FI1 é estável.
+一条传送带(0.37 kW 带制动齿轮电机,In 0.99 A,电机断路器 QM1 整定 1.0 A,5 m/min)载着 0.5 L 的瓶子经过时间-压力式灌装机和压盖气缸。由传送带驱动的进瓶定距螺杆使每 5 ÷ 6 = 0.833 m 出现一个瓶子,与灌装机到压盖机的距离(0.835 m)相同,因此每个工位下同时各有一个瓶子。没有 PLC:采用硬接线逻辑。S1 通过 KA1 和 KA2 的常闭触点运行传送带,所以当光电开关 B1 看到喷嘴下有瓶子(H1)或 B2 看到压盖机下有瓶子(H2)时,传送带会自行停止。S4(前进)旁路这两个停止。S2 启动一次灌装:通电延时定时器 KT1 使灌装阀 YV1 在其设定时间内保持打开。S3 把压盖气缸向下推(YV2)。高位槽 T1 保持恒定压力,所以 FI1 上的流量稳定。
+Конвейер (мотор-редуктор с тормозом 0.37 kW, In 0.99 A, автомат защиты двигателя QM1 на 1.0 A, 5 m/min) несёт бутылки 0.5 L под дозатор по времени и давлению и пневмоцилиндр укупорки. Входной шнек-разделитель с приводом от ленты задаёт одну бутылку на каждые 5 ÷ 6 = 0.833 m, как расстояние от дозатора до укупорщика (0.835 m), поэтому под каждой станцией одновременно стоит бутылка. Без ПЛК: релейная логика. S1 запускает ленту через размыкающие контакты KA1 и KA2, так что лента останавливается сама, когда фотодатчик B1 видит бутылку под соплом (H1) или B2 видит бутылку под укупорщиком (H2). S4 (Подача) шунтирует оба останова. S2 запускает дозу: реле времени с задержкой на включение KT1 удерживает клапан налива YV1 открытым заданное время. S3 опускает цилиндр укупорки (YV2). Напорный бак T1 поддерживает постоянное давление, поэтому расход по FI1 стабилен.
+Taśma (motoreduktor z hamulcem 0.37 kW, In 0.99 A, wyłącznik silnikowy QM1 nastawiony na 1.0 A, 5 m/min) przewozi butelki 0.5 L pod dozownik czasowo-ciśnieniowy i cylinder zakręcający. Ślimak rozdzielający na wejściu, napędzany taśmą, ustala jedną butelkę co 5 ÷ 6 = 0.833 m, tyle samo co odległość od dozownika do zakręcarki (0.835 m), więc pod każdą stacją jednocześnie stoi butelka. Bez sterownika PLC: logika przekaźnikowa. S1 uruchamia taśmę przez styki NC KA1 i KA2, więc taśma zatrzymuje się sama, gdy fotokomórka B1 widzi butelkę pod dyszą (H1) lub B2 widzi butelkę pod zakręcarką (H2). S4 (Przesuw) omija oba zatrzymania. S2 rozpoczyna dozę: przekaźnik czasowy z opóźnieniem załączenia KT1 utrzymuje zawór napełniania YV1 otwarty przez nastawiony czas. S3 dociska cylinder zakręcający w dół (YV2). Zbiornik wyrównawczy T1 utrzymuje stałe ciśnienie, więc przepływ na FI1 jest stały.
+Egy szalag (0.37 kW-os fékes hajtóműves motor, In 0.99 A, az QM1 motorvédő kapcsoló 1.0 A-re állítva, 5 m/min) 0.5 L-es palackokat visz egy idő-nyomás töltő és egy lezáró munkahenger alá. A szalag által hajtott bevezető osztócsiga 5 ÷ 6 = 0.833 m-enként állít egy palackot, ami megegyezik a töltő és a lezáró közötti távolsággal (0.835 m), így minden állomás alatt egyszerre áll egy palack. PLC nélkül: huzalozott logika. Az S1 a KA1 és KA2 nyugalmi zárt érintkezőin keresztül járatja a szalagot, így a szalag magától megáll, ha a B1 fotocella palackot lát a fúvóka alatt (H1), vagy a B2 palackot lát a lezáró alatt (H2). Az S4 (Léptetés) áthidalja mindkét megállítást. Az S2 egy adagot indít: a meghúzás-késleltetett KT1 időrelé a YV1 töltőszelepet a beállított ideig nyitva tartja. Az S3 lenyomja a lezáró munkahengert (YV2). A T1 magastartály állandó nyomást tart, így az FI1 áramlása egyenletes.
+Una cinta (motorreductor con freno de 0.37 kW, In 0.99 A, guardamotor QM1 ajustado a 1.0 A, 5 m/min) lleva botellas de 0.5 L bajo una llenadora de tiempo-presión y un cilindro de tapado. Un tornillo sinfín de entrada accionado por la cinta fija una botella cada 5 ÷ 6 = 0.833 m, igual que la distancia de la llenadora a la taponadora (0.835 m), así que hay una botella bajo cada estación al mismo tiempo. Sin PLC: lógica cableada. S1 hace funcionar la cinta por los contactos NC de KA1 y KA2, así que la cinta se detiene sola cuando la fotocélula B1 ve una botella bajo la boquilla (H1) o B2 ve una bajo la taponadora (H2). S4 (Avance) puentea ambas paradas. S2 inicia una dosis: el temporizador a la conexión KT1 mantiene abierta la válvula de llenado YV1 durante su tiempo ajustado. S3 empuja el cilindro de tapado hacia abajo (YV2). El tanque de carga T1 mantiene una presión constante, así que el caudal en FI1 es estable.
+
+#7266
+Enclenchez QM1 et QF2, mettez S1 (Bande) en marche. La première bouteille parcourt 0.774 m jusqu'à la cellule B1 : 0.774 ÷ (5 ÷ 60) m/s = 9.3 s, plus 1 à 1.5 s pour que le contacteur et le moteur démarrent (environ 10.5 s au total). H1 s'allume et KA1 arrête la bande toute seule : le frein maintient la bouteille sous la buse. Prenez votre temps maintenant : rien ne bouge tant que la bande est à l'arrêt.
+Ligue o QM1 e o QF2, ligue S1 (Esteira). A primeira garrafa percorre 0.774 m até o sensor B1: 0.774 ÷ (5 ÷ 60) m/s = 9.3 s, mais 1 a 1.5 s para o contator e o motor acelerarem (cerca de 10.5 s no total). O H1 acende e o KA1 para a esteira sozinho: o freio mantém a garrafa sob o bico. Agora vá com calma: nada se move enquanto a esteira está parada.
+合上 QM1 和 QF2,打开 S1(传送带)。第一个瓶子要走 0.774 m 才到光电开关 B1:0.774 ÷ (5 ÷ 60) m/s = 9.3 s,再加上接触器和电机起动的 1 到 1.5 s(总共约 10.5 s)。H1 亮起,KA1 使传送带自行停止:制动器把瓶子保持在喷嘴下。现在不用着急:传送带停住时什么都不会动。
+Включите QM1 и QF2, включите S1 (Лента). Первая бутылка проходит 0.774 m до датчика B1: 0.774 ÷ (5 ÷ 60) m/s = 9.3 s, плюс 1-1.5 s на включение контактора и разгон двигателя (всего около 10.5 s). H1 загорается, и KA1 сам останавливает ленту: тормоз удерживает бутылку под соплом. Теперь не спешите: пока лента стоит, ничего не движется.
+Włącz QM1 i QF2, włącz S1 (Taśma). Pierwsza butelka pokonuje 0.774 m do fotokomórki B1: 0.774 ÷ (5 ÷ 60) m/s = 9.3 s, plus 1 do 1.5 s na rozruch stycznika i silnika (łącznie około 10.5 s). H1 się zapala, a KA1 sam zatrzymuje taśmę: hamulec trzyma butelkę pod dyszą. Teraz się nie spiesz: nic się nie rusza, dopóki taśma stoi.
+Kapcsolja be a QM1-et és a QF2-t, kapcsolja be az S1-et (Szalag). Az első palack 0.774 m-t tesz meg a B1 fotocelláig: 0.774 ÷ (5 ÷ 60) m/s = 9.3 s, plusz 1-1.5 s, amíg a kontaktor és a motor felpörög (összesen kb. 10.5 s). A H1 kigyullad, és a KA1 magától leállítja a szalagot: a fék tartja a palackot a fúvóka alatt. Most ráérhet: semmi sem mozdul, amíg a szalag áll.
+Conecte QM1 y QF2, encienda S1 (Cinta). La primera botella recorre 0.774 m hasta la fotocélula B1: 0.774 ÷ (5 ÷ 60) m/s = 9.3 s, más 1 a 1.5 s para que el contactor y el motor arranquen (unos 10.5 s en total). H1 se enciende y KA1 detiene la cinta solo: el freno mantiene la botella bajo la boquilla. Tómese su tiempo ahora: nada se mueve mientras la cinta está parada.
+
+#7267
+Activez S2 : YV1 s'ouvre, lisez FI1 (environ 5.5 L/min). KT1 est réglé sur 3 s, donc la vanne se ferme après 3 s avec seulement 5.55 ÷ 60 × 3 = 0.28 L dans la bouteille (56 %). Coupez S2 (réinitialise la temporisation).
+Ligue S2: o YV1 abre, leia o FI1 (cerca de 5.5 L/min). O KT1 está em 3 s, então a válvula fecha após 3 s com apenas 5.55 ÷ 60 × 3 = 0.28 L na garrafa (56 %). Desligue S2 (reinicia o temporizador).
+打开 S2:YV1 打开,读取 FI1(约 5.5 L/min)。KT1 设为 3 s,所以阀门 3 s 后关闭,瓶中只有 5.55 ÷ 60 × 3 = 0.28 L(56 %)。关闭 S2(复位定时器)。
+Включите S2: YV1 открывается, считайте FI1 (около 5.5 L/min). KT1 выставлено на 3 s, поэтому клапан закрывается через 3 s, и в бутылке всего 5.55 ÷ 60 × 3 = 0.28 L (56 %). Выключите S2 (сбрасывает реле времени).
+Włącz S2: YV1 się otwiera, odczytaj FI1 (około 5.5 L/min). KT1 ma nastawę 3 s, więc zawór zamyka się po 3 s, a w butelce jest tylko 5.55 ÷ 60 × 3 = 0.28 L (56 %). Wyłącz S2 (resetuje przekaźnik czasowy).
+Kapcsolja be az S2-t: a YV1 kinyit, olvassa le az FI1-et (kb. 5.5 L/min). A KT1 3 s-ra van állítva, ezért a szelep 3 s után zár, és a palackban csak 5.55 ÷ 60 × 3 = 0.28 L van (56 %). Kapcsolja ki az S2-t (visszaállítja az időrelét).
+Active S2: YV1 se abre, lea FI1 (unos 5.5 L/min). KT1 está en 3 s, así que la válvula se cierra tras 3 s con solo 5.55 ÷ 60 × 3 = 0.28 L en la botella (56 %). Apague S2 (reinicia el temporizador).
+
+#7268
+Calculez le temps de dose : 0.5 L ÷ (5.55 ÷ 60) L/s = 5.4 s. Une bouteille est bonne à ≥ 95 % = 0.475 L, soit ≥ 5.14 s. La temporisation avance par pas de 0.5 s : 5.0 s donne 0.46 L (mauvais), donc arrondissez à 5.5 s (0.5 L plein, environ 8 mL de débordement). Ouvrez la vue Tableau, touchez KT1 et réglez son Délai sur 5.5 s (le mode Test convient), puis retournez à Usine complète.
+Calcule o tempo de dose: 0.5 L ÷ (5.55 ÷ 60) L/s = 5.4 s. Uma garrafa é boa com ≥ 95 % = 0.475 L, ou seja, ≥ 5.14 s. O temporizador avança em passos de 0.5 s: 5.0 s dá 0.46 L (ruim), então arredonde para 5.5 s (0.5 L cheio, cerca de 8 mL de derramamento). Abra a vista Painel, toque em KT1 e ajuste seu Atraso para 5.5 s (o modo Teste serve), depois volte para Planta completa.
+计算灌装时间:0.5 L ÷ (5.55 ÷ 60) L/s = 5.4 s。瓶子达到 ≥ 95 % = 0.475 L 算合格,即 ≥ 5.14 s。定时器以 0.5 s 步进:5.0 s 只有 0.46 L(不合格),所以向上取整到 5.5 s(0.5 L 满瓶,约溢出 8 mL)。打开“面板”视图,点按 KT1,把它的延时设为 5.5 s(测试模式即可),然后回到“整厂”视图。
+Рассчитайте время дозы: 0.5 L ÷ (5.55 ÷ 60) L/s = 5.4 s. Бутылка годна при ≥ 95 % = 0.475 L, то есть ≥ 5.14 s. Реле времени меняется шагом 0.5 s: 5.0 s даёт 0.46 L (брак), поэтому округлите вверх до 5.5 s (0.5 L полная, около 8 mL проливается). Откройте вид «Щит», коснитесь KT1 и задайте задержку 5.5 s (подойдёт режим «Тест»), затем вернитесь в «Весь завод».
+Oblicz czas dozy: 0.5 L ÷ (5.55 ÷ 60) L/s = 5.4 s. Butelka jest dobra przy ≥ 95 % = 0.475 L, czyli ≥ 5.14 s. Przekaźnik czasowy zmienia się co 0.5 s: 5.0 s daje 0.46 L (zła), więc zaokrąglij w górę do 5.5 s (0.5 L pełna, około 8 mL rozlane). Otwórz widok Panel, dotknij KT1 i ustaw jego Opóźnienie na 5.5 s (tryb Test wystarczy), potem wróć do Całej instalacji.
+Számolja ki az adagolási időt: 0.5 L ÷ (5.55 ÷ 60) L/s = 5.4 s. Egy palack jó, ha ≥ 95 % = 0.475 L, azaz ≥ 5.14 s. Az időrelé 0.5 s-os lépésekben állítható: 5.0 s 0.46 L-t ad (rossz), ezért kerekítsen fel 5.5 s-ra (0.5 L tele, kb. 8 mL kifolyik). Nyissa meg a Panel nézetet, érintse meg a KT1-et, és állítsa a Késleltetését 5.5 s-ra (Teszt mód is jó), majd menjen vissza a Teljes üzem nézethez.
+Calcule el tiempo de dosis: 0.5 L ÷ (5.55 ÷ 60) L/s = 5.4 s. Una botella es buena con ≥ 95 % = 0.475 L, es decir ≥ 5.14 s. El temporizador avanza en pasos de 0.5 s: 5.0 s da 0.46 L (mala), así que redondee hacia arriba a 5.5 s (0.5 L llena, unos 8 mL de derrame). Abra la vista Panel, toque KT1 y ajuste su Retardo a 5.5 s (el modo Prueba sirve), luego vuelva a Planta completa.
+
+#7269
+Activez S4 (Avance) jusqu'à l'extinction de H1, puis coupez. La bande avance de 0.82 m (9.8 s) et s'arrête avec la première bouteille sous le boucheur (H2) et la suivante sous le doseur (H1). À chaque arrêt : remplir à B1 (S2 marche, attendre la fermeture de la vanne, S2 arrêt) et boucher à B2 (S3 marche : le vérin descend en 0.6 s, puis S3 arrêt), puis Avance.
+Ligue S4 (Avançar) até o H1 apagar e depois desligue. A esteira avança 0.82 m (9.8 s) e para com a primeira garrafa sob o tampador (H2) e a seguinte sob o enchedor (H1). Em cada parada: encher em B1 (S2 ligado, esperar a válvula fechar, S2 desligado) e tampar em B2 (S3 ligado: o cilindro desce em 0.6 s, depois S3 desligado), depois Avançar.
+打开 S4(前进),直到 H1 熄灭,再关闭。传送带前进 0.82 m(9.8 s),停下时第一个瓶子在压盖机下(H2),下一个在灌装机下(H1)。每次停止:在 B1 灌装(开 S2,等阀门关闭,关 S2),在 B2 压盖(开 S3:气缸 0.6 s 内下降,然后关 S3),再前进。
+Включайте S4 (Подача), пока H1 не погаснет, затем выключите. Лента проходит 0.82 m (9.8 s) и останавливается: первая бутылка под укупорщиком (H2), следующая под дозатором (H1). На каждой остановке: налив на B1 (S2 вкл., дождаться закрытия клапана, S2 выкл.) и укупорка на B2 (S3 вкл.: цилиндр опускается за 0.6 s, затем S3 выкл.), затем снова «Подача».
+Włącz S4 (Przesuw), aż H1 zgaśnie, potem wyłącz. Taśma przesuwa się o 0.82 m (9.8 s) i zatrzymuje z pierwszą butelką pod zakręcarką (H2) i następną pod dozownikiem (H1). Przy każdym zatrzymaniu: napełnij na B1 (S2 wł., poczekaj na zamknięcie zaworu, S2 wył.) i zakręć na B2 (S3 wł.: cylinder opada w 0.6 s, potem S3 wył.), potem Przesuw.
+Kapcsolja be az S4-et (Léptetés), amíg a H1 ki nem alszik, majd kapcsolja ki. A szalag 0.82 m-t (9.8 s) halad, és megáll úgy, hogy az első palack a lezáró (H2), a következő a töltő (H1) alatt van. Minden megállásnál: töltés a B1-nél (S2 be, várja meg a szelep zárását, S2 ki) és lezárás a B2-nél (S3 be: a munkahenger 0.6 s alatt lemegy, majd S3 ki), aztán Léptetés.
+Active S4 (Avance) hasta que H1 se apague y luego apáguelo. La cinta avanza 0.82 m (9.8 s) y se detiene con la primera botella bajo la taponadora (H2) y la siguiente bajo la llenadora (H1). En cada parada: llenar en B1 (S2 encendido, esperar a que la válvula cierre, S2 apagado) y tapar en B2 (S3 encendido: el cilindro baja en 0.6 s, luego S3 apagado), después Avance.
+
+#7270
+Comptez à la sortie : la bouteille à 3 s sort comme MAUVAISE, les bouteilles bouchées à 5.5 s comme BONNES. Vérifiez le bilan : bouteilles entrées = BONNES + MAUVAISES + bouteilles sur la bande.
+Conte na saída: a garrafa de 3 s sai como RUIM, as garrafas tampadas com 5.5 s como OK. Confira o balanço: garrafas alimentadas = OK + RUINS + garrafas na esteira.
+在出口处计数:3 s 的瓶子作为不合格(BAD)出来,5.5 s 加盖的瓶子作为合格(OK)出来。核对平衡:送入瓶数 = 合格 + 不合格 + 传送带上的瓶数。
+Считайте на выходе: бутылка с дозой 3 s выходит как БРАК, укупоренные бутылки с дозой 5.5 s как ГОДНЫЕ. Проверьте баланс: подано бутылок = ГОДНЫЕ + БРАК + бутылки на ленте.
+Policz na wyjściu: butelka z dozą 3 s wychodzi jako ZŁA, zakręcone butelki z dozą 5.5 s jako DOBRE. Sprawdź bilans: butelki podane = DOBRE + ZŁE + butelki na taśmie.
+Számolja meg a kimeneten: a 3 s-os palack ROSSZKÉNT jön ki, az 5.5 s-os lezárt palackok JÓKÉNT. Ellenőrizze a mérleget: betáplált palackok = JÓ + ROSSZ + a szalagon lévő palackok.
+Cuente en la salida: la botella de 3 s sale como MALA, las botellas tapadas de 5.5 s como BUENAS. Compruebe el balance: botellas alimentadas = BUENAS + MALAS + botellas en la cinta.
+
+#7271
+Conception de la machine : touchez CV1 et réglez « Bouteilles amenées par minute » sur 7 (Vider la bande et les compteurs, puis redémarrez). Le pas devient 5 ÷ 7 = 0.71 m : la bouteille suivante arrive au doseur alors que la première est encore environ 11 cm avant le boucheur. Les postes ne sont plus alignés et chaque bouteille demande deux arrêts. L'espacement des postes doit être un nombre entier de pas.
+Projeto da máquina: toque em CV1 e ajuste "Garrafas alimentadas por minuto" para 7 (Limpar esteira e contadores, depois iniciar de novo). O passo vira 5 ÷ 7 = 0.71 m: a próxima garrafa chega ao enchedor enquanto a primeira ainda está cerca de 11 cm antes do tampador. As estações deixam de se alinhar e cada garrafa precisa de duas paradas. O espaçamento entre estações deve ser um número inteiro de passos.
+机器设计:点按 CV1,把“每分钟送入瓶数”设为 7(清空传送带和计数器,然后重新启动)。间距变成 5 ÷ 7 = 0.71 m:下一个瓶子到达灌装机时,第一个瓶子离压盖机还差约 11 cm。各工位不再对齐,每个瓶子需要停两次。工位间距必须是间距的整数倍。
+Конструкция машины: коснитесь CV1 и задайте «Бутылок подаётся в минуту» 7 (очистите ленту и счётчики, затем запустите снова). Шаг становится 5 ÷ 7 = 0.71 m: следующая бутылка подходит к дозатору, когда первая ещё примерно за 11 cm до укупорщика. Станции больше не совпадают, и каждой бутылке нужны две остановки. Расстояние между станциями должно быть целым числом шагов.
+Konstrukcja maszyny: dotknij CV1 i ustaw „Butelek podawanych na minutę” na 7 (Wyczyść taśmę i liczniki, potem uruchom ponownie). Rozstaw wynosi 5 ÷ 7 = 0.71 m: następna butelka dochodzi do dozownika, gdy pierwsza jest jeszcze około 11 cm przed zakręcarką. Stacje przestają się pokrywać i każda butelka wymaga dwóch zatrzymań. Odstęp między stacjami musi być całkowitą wielokrotnością rozstawu.
+Gépkonstrukció: érintse meg a CV1-et, és állítsa a „Percenként adagolt palackok” értékét 7-re (Szalag és számlálók törlése, majd újraindítás). A távolság 5 ÷ 7 = 0.71 m lesz: a következő palack akkor ér a töltőhöz, amikor az első még kb. 11 cm-re van a lezáró előtt. Az állomások már nem esnek egy vonalba, és minden palacknak két megállás kell. Az állomások távolsága a távolság egész számú többszöröse kell legyen.
+Diseño de la máquina: toque CV1 y ajuste «Botellas alimentadas por minuto» a 7 (Vaciar la cinta y los contadores, luego arrancar de nuevo). El paso pasa a 5 ÷ 7 = 0.71 m: la siguiente botella llega a la llenadora cuando la primera aún está a unos 11 cm antes de la taponadora. Las estaciones ya no coinciden y cada botella necesita dos paradas. La separación entre estaciones debe ser un número entero de pasos.
+
+#7272
+Maintenant faites-le mal : activez S4 alors que S3 maintient encore le vérin en bas. Le convoyeur se bloque (une vraie ligne casserait la bouteille ou la tête). Coupez S4 et S3, puis appuyez sur « Réarmer le blocage » sur CV1. L'interverrouillage manquant : un capteur vérin haut en série avec le contacteur de la bande.
+Agora faça errado: ligue S4 enquanto o S3 ainda mantém o cilindro para baixo. O transportador trava (numa linha real quebraria a garrafa ou o cabeçote). Desligue S4 e S3 e pressione "Reiniciar travamento" no CV1. O intertravamento que falta: um sensor de cilindro recuado em série com o contator da esteira.
+现在故意做错:在 S3 仍使气缸保持下降时打开 S4。传送带卡住(真实产线会损坏瓶子或压盖头)。关闭 S4 和 S3,然后在 CV1 上按“复位卡阻”。缺少的联锁:与传送带接触器串联的气缸上位传感器。
+Теперь сделайте неправильно: включите S4, пока S3 ещё удерживает цилиндр внизу. Конвейер заклинивает (на реальной линии разбилась бы бутылка или головка). Выключите S4 и S3, затем нажмите «Сброс замятия» на CV1. Недостающая блокировка: датчик верхнего положения цилиндра, включённый последовательно с контактором ленты.
+Teraz zrób to źle: włącz S4, gdy S3 nadal trzyma cylinder na dole. Przenośnik się zacina (na prawdziwej linii pękłaby butelka lub głowica). Wyłącz S4 i S3, potem naciśnij „Resetuj zacięcie” na CV1. Brakująca blokada: czujnik górnego położenia cylindra połączony szeregowo ze stycznikiem taśmy.
+Most csinálja rosszul: kapcsolja be az S4-et, miközben az S3 még lent tartja a munkahengert. A szállítószalag elakad (valódi soron eltörne a palack vagy a fej). Kapcsolja ki az S4-et és az S3-at, majd nyomja meg a „Elakadás törlése” gombot a CV1-en. A hiányzó reteszelés: a szalag kontaktorával sorba kötött felső véghelyzet-érzékelő a munkahengeren.
+Ahora hágalo mal: active S4 mientras S3 todavía mantiene el cilindro abajo. El transportador se atasca (una línea real rompería la botella o el cabezal). Apague S4 y S3 y pulse «Reiniciar atasco» en CV1. El enclavamiento que falta: un sensor de cilindro arriba en serie con el contactor de la cinta.
+
+#7273
+Unité prête à l'emploi à la taille de cet arbre : l'extérieur sphérique de l'insert absorbe le petit désalignement entre deux paliers séparés. Bloquez les vis de pression avec du frein filet.
+Unidade pronta no tamanho deste eixo: o exterior esférico do inserto absorve o pequeno desalinhamento entre dois mancais separados. Trave os parafusos de fixação com trava-rosca.
+与该轴尺寸匹配的成品组件:轴承内圈外表面为球面,可补偿两个独立轴承座之间的微小不对中。用螺纹锁固胶锁紧顶丝。
+Готовый узел нужного размера для этого вала: сферическая наружная поверхность вставки компенсирует небольшую несоосность двух отдельных опор. Законтрите стопорные винты фиксатором резьбы.
+Gotowy zespół w rozmiarze dla tego wału: kulista powierzchnia zewnętrzna wkładki kompensuje niewielkie niewspółosiowość dwóch oddzielnych korpusów. Zabezpiecz śruby ustalające środkiem do gwintów.
+Kész egység ehhez a tengelyméretbez: a betét gömbölyű külső felülete kiegyenlíti a két különálló csapágyház közötti kis tengelyeltérést. Rögzítse a szorítócsavarokat csavarrögzítővel.
+Unidad lista en el tamaño de este eje: el exterior esférico del inserto absorbe el pequeño desalineamiento entre dos soportes separados. Bloquee los tornillos de fijación con fijador de roscas.
+
+#7274
+Correct pour de gros ventilateurs (à la taille de l'arbre), mais seulement dans un palier à semelle bipartite sur manchon de serrage ; il est aussi auto-aligneur.
+Certo para ventiladores grandes (no tamanho do eixo), mas só dentro de um mancal bipartido sobre bucha de fixação; ele também é autocompensador.
+适用于大型风机(与轴尺寸匹配),但只能装在带锥套的剖分式轴承座内;它同样是调心的。
+Подходит для больших вентиляторов (нужного для вала размера), но только в разъёмном корпусе на закрепительной втулке; он тоже самоустанавливающийся.
+Dobre dla dużych wentylatorów (w rozmiarze dla wału), ale tylko w dzielonym korpusie na tulei zaciskowej; również jest samonastawny.
+Nagy ventilátorokhoz jó (a tengelyhez illő méretben), de csak osztott csapágyházban, kúpos hüvelyen; ez is önbeálló.
+Correcto para ventiladores grandes (en el tamaño del eje), pero solo dentro de un soporte partido sobre manguito de montaje; también es autoalineable.
+
+#7275
+Un roulement nu a besoin d'un palier et il n'est pas auto-aligneur : deux paliers séparés ne sont jamais parfaitement alignés, donc il chauffe.
+Um rolamento nu precisa de um mancal e não é autocompensador: dois mancais separados nunca ficam perfeitamente alinhados, então ele esquenta.
+裸轴承需要轴承座,而且不具备调心能力:两个独立轴承座永远不可能完全对中,所以它会发热。
+Голому подшипнику нужен корпус, и он не самоустанавливающийся: две отдельные опоры никогда не стоят идеально в линию, поэтому он греется.
+Gołe łożysko wymaga korpusu i nie jest samonastawne: dwa oddzielne korpusy nigdy nie są idealnie w jednej linii, więc łożysko się grzeje.
+A csupasz csapágynak ház kell, és nem önbeálló: két különálló csapágyház soha nincs tökéletesen egy vonalban, ezért túlmelegszik.
+Un rodamiento solo necesita un alojamiento y no es autoalineable: dos soportes separados nunca quedan perfectamente alineados, así que se calienta.
+
+#7276
+Un coussinet en bronze convient aux axes lents ou oscillants. À la vitesse d'un ventilateur toute la journée, il chauffe et s'ovalise par usure.
+Uma bucha de bronze serve para pinos lentos ou oscilantes. Na rotação de um ventilador o dia todo, ela esquenta e se desgasta ficando oval.
+青铜衬套适用于低速或摆动的销轴。在风机转速下整天运行,它会发热并磨成椭圆。
+Бронзовая втулка предназначена для медленных или качающихся осей. На оборотах вентилятора целый день она греется и изнашивается до овальности.
+Tuleja brązowa nadaje się do wolnych lub wahliwych sworzni. Przy prędkości wentylatora przez cały dzień grzeje się i zużywa na owalną.
+A bronz persely lassú vagy lengő csapokhoz való. Egész nap ventilátorfordulaton felmelegszik, és oválisra kopik.
+Un casquillo de bronce es para pasadores lentos u oscilantes. A la velocidad de un ventilador todo el día se calienta y se desgasta quedando oval.
+
+#7277
+Les aiguilles exigent un arbre trempé, ne supportent aucune charge axiale ni aucun désalignement : inadapté à un arbre de ventilateur.
+Agulhas exigem eixo temperado, não suportam carga axial nem desalinhamento: errado para um eixo de ventilador.
+滚针轴承需要淬硬的轴,不能承受轴向载荷,也不能容忍不对中:不适合风机轴。
+Игольчатые подшипники требуют закалённого вала, не воспринимают осевую нагрузку и несоосность: не подходят для вала вентилятора.
+Łożyska igiełkowe wymagają hartowanego wału, nie przenoszą obciążeń osiowych ani niewspółosiowości: złe dla wału wentylatora.
+A tűgörgős csapágyhoz edzett tengely kell, nem visel el axiális terhelést és tengelyeltérést: ventilátortengelyhez nem megfelelő.
+Las agujas exigen un eje templado, no admiten carga axial ni desalineamiento: incorrecto para un eje de ventilador.
+
+#7278
+Entraînement de ventilateur de CTA par courroies
+Acionamento por correias do ventilador de UTA
+空调机组风机皮带传动
+Ременной привод вентилятора приточной установки
+Napęd pasowy wentylatora centrali klimatyzacyjnej
+Légkezelő ventilátorának szíjhajtása
+Accionamiento por correas del ventilador de una UTA
+
+#7279
+Ingénieur mécanicien
+Engenheiro mecânico
+机械工程师
+Инженер-механик
+Inżynier mechanik
+Gépészmérnök
+Ingeniero mecánico
+
+#7280
+Un ventilateur de centrale de traitement d'air : le moteur sur glissières entraîne l'arbre du ventilateur par des courroies ; l'arbre du ventilateur tourne dans deux paliers sur le châssis. Montez le moteur, la transmission, les deux paliers et les boulons du moteur, puis contrôlez et démarrez.
+Um ventilador de unidade de tratamento de ar: o motor sobre trilhos deslizantes aciona o eixo do ventilador por correias; o eixo do ventilador gira em dois mancais no chassi. Monte o motor, o acionamento, os dois mancais e os parafusos do motor, depois verifique e ligue.
+空气处理机组风机:装在滑轨上的电机通过皮带驱动风机轴;风机轴支承在机架上的两个轴承上。装上电机、传动、两个轴承和电机螺栓,然后检查并运行。
+Вентилятор приточной установки: двигатель на салазках приводит вал вентилятора ремнями; вал вентилятора вращается в двух подшипниковых опорах на раме. Установите двигатель, привод, обе опоры и болты двигателя, затем проверьте и запустите.
+Wentylator centrali klimatyzacyjnej: silnik na szynach przesuwnych napędza wał wentylatora paskami; wał wentylatora obraca się w dwóch łożyskach na ramie. Zamontuj silnik, napęd, oba łożyska i śruby silnika, potem sprawdź i uruchom.
+Egy légkezelő ventilátora: a csúsztatósínen lévő motor szíjakkal hajtja a ventilátor tengelyét; a ventilátortengely két csapágyban forog a kereten. Szerelje fel a motort, a hajtást, mindkét csapágyat és a motor csavarjait, majd ellenőrizze és indítsa.
+Un ventilador de unidad de tratamiento de aire: el motor sobre carriles deslizantes acciona el eje del ventilador mediante correas; el eje del ventilador gira en dos rodamientos sobre el bastidor. Monte el motor, la transmisión, ambos soportes y los pernos del motor, luego compruebe y ponga en marcha.
+
+#7281
+En marche. Courroies tendues, poulies alignées, protecteur remis. Mesurez maintenant la vitesse, la tension et le courant : voir « Mesurer sur la vraie machine ».
+Em funcionamento. Correias tensionadas, polias alinhadas, proteção recolocada. Agora meça velocidade, tensão e corrente: veja "Medir na máquina real".
+运行中。皮带已张紧,皮带轮已对中,防护罩已装回。现在测量转速、张力和电流:见“在真实机器上测量”。
+Работает. Ремни натянуты, шкивы выровнены, ограждение установлено. Теперь измерьте скорость, натяжение и ток: см. «Измерения на реальной машине».
+Pracuje. Paski napięte, koła pasowe w jednej linii, osłona założona. Teraz zmierz prędkość, naprężenie i prąd: zobacz „Pomiary na prawdziwej maszynie”.
+Üzemel. A szíjak megfeszítve, a szíjtárcsák egy vonalban, a védőburkolat visszaszerelve. Most mérje meg a fordulatszámot, a feszességet és az áramot: lásd „Mérés a valódi gépen”.
+En marcha. Correas tensadas, poleas alineadas, protección colocada. Ahora mida velocidad, tensión y corriente: véase «Medir en la máquina real».
+
+#7282
+Vitesse du ventilateur : moteur 1450 rpm, poulies 100 mm et 200 mm, donc le ventilateur tourne à environ 1450 × 100 / 200 = 725 rpm (1-2 % de moins par glissement des courroies). Contrôlez avec un tachymètre.
+Rotação do ventilador: motor 1450 rpm, polias de 100 mm e 200 mm, então o ventilador gira a cerca de 1450 × 100 / 200 = 725 rpm (1-2 % menos pelo deslizamento das correias). Confira com um tacômetro.
+风机转速:电机 1450 rpm,皮带轮 100 mm 和 200 mm,所以风机转速约为 1450 × 100 / 200 = 725 rpm(因皮带打滑会低 1-2 %)。用转速表核对。
+Частота вращения вентилятора: двигатель 1450 rpm, шкивы 100 mm и 200 mm, значит вентилятор вращается примерно с 1450 × 100 / 200 = 725 rpm (на 1-2 % меньше из-за проскальзывания ремней). Проверьте тахометром.
+Prędkość wentylatora: silnik 1450 rpm, koła pasowe 100 mm i 200 mm, więc wentylator obraca się z prędkością około 1450 × 100 / 200 = 725 rpm (o 1-2 % mniej przez poślizg pasków). Sprawdź tachometrem.
+A ventilátor fordulatszáma: motor 1450 rpm, szíjtárcsák 100 mm és 200 mm, így a ventilátor kb. 1450 × 100 / 200 = 725 rpm-mel forog (a szíjcsúszás miatt 1-2 %-kal kevesebb). Ellenőrizze fordulatszámmérővel.
+Velocidad del ventilador: motor 1450 rpm, poleas de 100 mm y 200 mm, así que el ventilador gira a unas 1450 × 100 / 200 = 725 rpm (1-2 % menos por el deslizamiento de las correas). Compruebe con un tacómetro.
+
+#7283
+Vitesse de la courroie : v = π × 0.100 m × 1450 / 60 ≈ 7.6 m/s.
+Velocidade da correia: v = π × 0.100 m × 1450 / 60 ≈ 7.6 m/s.
+皮带速度:v = π × 0.100 m × 1450 / 60 ≈ 7.6 m/s。
+Скорость ремня: v = π × 0.100 m × 1450 / 60 ≈ 7.6 m/s.
+Prędkość paska: v = π × 0.100 m × 1450 / 60 ≈ 7.6 m/s.
+A szíj sebessége: v = π × 0.100 m × 1450 / 60 ≈ 7.6 m/s.
+Velocidad de la correa: v = π × 0.100 m × 1450 / 60 ≈ 7.6 m/s.
+
+#7284
+Longueur de courroie pour un entraxe de 300 mm : L = 2C + π(D + d)/2 + (D − d)²/4C ≈ 600 + 471 + 8 ≈ 1080 mm. Commandez la longueur primitive normalisée la plus proche, toutes les courroies d'un même jeu apparié.
+Comprimento da correia para entre-eixos de 300 mm: L = 2C + π(D + d)/2 + (D − d)²/4C ≈ 600 + 471 + 8 ≈ 1080 mm. Peça o comprimento primitivo padrão mais próximo, todas as correias de um mesmo jogo casado.
+中心距 300 mm 时的皮带长度:L = 2C + π(D + d)/2 + (D − d)²/4C ≈ 600 + 471 + 8 ≈ 1080 mm。订购最接近的标准节线长度,所有皮带来自同一配组。
+Длина ремня при межосевом расстоянии 300 mm: L = 2C + π(D + d)/2 + (D − d)²/4C ≈ 600 + 471 + 8 ≈ 1080 mm. Закажите ближайшую стандартную расчётную длину, все ремни из одного подобранного комплекта.
+Długość paska dla rozstawu osi 300 mm: L = 2C + π(D + d)/2 + (D − d)²/4C ≈ 600 + 471 + 8 ≈ 1080 mm. Zamów najbliższą znormalizowaną długość podziałową, wszystkie paski z jednego dobranego kompletu.
+A szíj hossza 300 mm tengelytávolságnál: L = 2C + π(D + d)/2 + (D − d)²/4C ≈ 600 + 471 + 8 ≈ 1080 mm. Rendelje a legközelebbi szabványos osztóhosszat, az összes szíjat egy összehangolt készletből.
+Longitud de correa para 300 mm entre centros: L = 2C + π(D + d)/2 + (D − d)²/4C ≈ 600 + 471 + 8 ≈ 1080 mm. Pida la longitud primitiva estándar más cercana, todas las correas de un mismo juego emparejado.
+
+#7285
+Tension : portée ≈ √(300² − 50²) ≈ 296 mm. Avec la force du tensiomètre à mi-portée, la courroie doit fléchir de 16 mm par mètre de portée ≈ 4.7 mm. Recontrôlez les courroies neuves après les premières heures.
+Tensão: vão ≈ √(300² − 50²) ≈ 296 mm. Com a força do medidor no meio do vão, a correia deve defletir 16 mm por metro de vão ≈ 4.7 mm. Reverifique as correias novas após as primeiras horas.
+张紧:跨距 ≈ √(300² − 50²) ≈ 296 mm。在跨距中点施加测力计的力,皮带每米跨距应下垂 16 mm,即约 4.7 mm。新皮带在最初几个小时后要重新检查。
+Натяжение: свободная ветвь ≈ √(300² − 50²) ≈ 296 mm. При усилии динамометра в середине ветви ремень должен прогибаться на 16 mm на метр длины ветви ≈ 4.7 mm. Повторно проверьте новые ремни после первых часов работы.
+Naciąg: odcinek swobodny ≈ √(300² − 50²) ≈ 296 mm. Przy sile miernika w połowie odcinka pasek powinien ugiąć się o 16 mm na metr odcinka ≈ 4.7 mm. Sprawdź nowe paski ponownie po pierwszych godzinach.
+Feszítés: szabad szakasz ≈ √(300² − 50²) ≈ 296 mm. A szakasz közepén a mérőerővel a szíjnak méterenként 16 mm-t kell behajolnia ≈ 4.7 mm. Az új szíjakat az első órák után ellenőrizze újra.
+Tensión: tramo libre ≈ √(300² − 50²) ≈ 296 mm. Con la fuerza del tensiómetro a mitad del tramo, la correa debe flechar 16 mm por metro de tramo ≈ 4.7 mm. Vuelva a comprobar las correas nuevas tras las primeras horas.
+
+#7286
+Alignement : règle sur les deux faces de poulies, angle inférieur à 0.5° : environ 2.6 mm sur l'entraxe de 300 mm. Faites glisser le moteur sur ses glissières, ne forcez pas les courroies pour les aligner.
+Alinhamento: régua sobre as faces das duas polias, ângulo abaixo de 0.5°: cerca de 2.6 mm nos 300 mm de entre-eixos. Deslize o motor nos trilhos, não force as correias para alinhá-las.
+对中:把直尺横放在两个皮带轮端面上,角度小于 0.5°:在 300 mm 中心距上约相当于 2.6 mm。让电机在滑轨上滑动来对中,不要靠弯折皮带来对齐。
+Выверка: линейка по торцам обоих шкивов, угол менее 0.5°: около 2.6 mm на межосевом расстоянии 300 mm. Сдвигайте двигатель на салазках, не выгибайте ремни, чтобы выровнять их.
+Osiowanie: liniał przyłożony do czół obu kół pasowych, kąt poniżej 0.5°: około 2.6 mm na rozstawie osi 300 mm. Przesuwaj silnik na szynach, nie wyginaj pasków do linii.
+Beállítás: egyenes élű vonalzó a két szíjtárcsa homlokfelületén át, a szög 0.5° alatt: kb. 2.6 mm a 300 mm-es tengelytávolságon. Csúsztassa a motort a sínjein, ne hajlítgassa a szíjakat egy vonalba.
+Alineación: regla sobre las caras de ambas poleas, ángulo inferior a 0.5°: unos 2.6 mm en los 300 mm entre centros. Deslice el motor sobre sus carriles, no doble las correas para alinearlas.
+
+#7287
+Avant de changer de poulies : poulie moteur 100 → 112 mm donne +12 % de vitesse et de débit d'air mais environ 1.12³ = 1.4 fois la puissance. Vérifiez d'abord le courant du moteur par rapport à la plaque signalétique.
+Antes de trocar as polias: polia do motor 100 → 112 mm dá +12 % de velocidade e vazão de ar, mas cerca de 1.12³ = 1.4 vez a potência. Verifique antes a corrente do motor em relação à placa de identificação.
+更换皮带轮之前:电机皮带轮由 100 mm 换成 112 mm,转速和风量增加 12 %,但功率约为 1.12³ = 1.4 倍。先对照铭牌检查电机电流。
+Перед заменой шкивов: шкив двигателя 100 → 112 mm даёт +12 % скорости и расхода воздуха, но мощность растёт примерно в 1.12³ = 1.4 раза. Сначала сверьте ток двигателя с паспортной табличкой.
+Przed wymianą kół pasowych: koło silnika 100 → 112 mm daje +12 % prędkości i przepływu powietrza, ale około 1.12³ = 1.4 raza większą moc. Najpierw porównaj prąd silnika z tabliczką znamionową.
+A szíjtárcsák cseréje előtt: a motor szíjtárcsája 100 → 112 mm +12 % fordulatot és légszállítást ad, de kb. 1.12³ = 1.4-szeres teljesítményt. Előbb vesse össze a motoráramot az adattáblával.
+Antes de cambiar las poleas: polea del motor 100 → 112 mm da +12 % de velocidad y caudal de aire, pero unas 1.12³ = 1.4 veces la potencia. Compruebe primero la corriente del motor con la placa de características.
+
+#7288
+Châssis et base du ventilateur
+Chassi e base do ventilador
+风机机架和底座
+Рама и основание вентилятора
+Rama i podstawa wentylatora
+A ventilátor váza és alapja
+Bastidor y base del ventilador
+
+#7289
+Profilés en U en acier pour la base, deux montants et une traverse sous chaque palier ; les glissières portent le moteur.
+Perfis U de aço na base, dois montantes e uma travessa sob cada mancal; os trilhos deslizantes sustentam o motor.
+底座为钢槽钢,每个轴承下有两根立柱和一根横梁;滑轨承载电机。
+Стальные швеллеры основания, две стойки и поперечная балка под каждой опорой; салазки несут двигатель.
+Stalowe ceowniki w podstawie, dwa słupki i belka poprzeczna pod każdym łożyskiem; szyny przesuwne niosą silnik.
+Acél U-gerendák az alapon, két oszlop és egy kereszttartó minden csapágy alatt; a csúsztatósínek tartják a motort.
+Perfiles de acero en U para la base, dos postes y una viga transversal bajo cada soporte; los carriles deslizantes sostienen el motor.
+
+#7290
+Glissières du moteur
+Trilhos deslizantes do motor
+电机滑轨
+Салазки двигателя
+Szyny przesuwne silnika
+A motor csúsztatósínjei
+Carriles deslizantes del motor
+
+#7291
+Glissières à fentes avec vis de poussée : le moteur coulisse pour régler la tension des courroies et l'alignement.
+Trilhos com rasgos e parafuso de empuxo: o motor desliza para ajustar a tensão das correias e o alinhamento.
+带长孔和顶紧螺钉的滑轨:电机滑动以调整皮带张力和对中。
+Салазки с пазами и натяжным винтом: двигатель сдвигается для регулировки натяжения ремней и выверки.
+Szyny z otworami podłużnymi i śrubą dociskową: silnik przesuwa się, aby ustawić naciąg pasków i osiowanie.
+Hornyolt sínek tolócsavarral: a motor csúszik a szíjfeszítés és a beállítás szabályozásához.
+Carriles ranurados con tornillo de empuje: el motor se desliza para ajustar la tensión de las correas y la alineación.
+
+#7292
+Volute du ventilateur
+Voluta do ventilador
+风机蜗壳
+Спиральный кожух вентилятора
+Spirala (ślimak) wentylatora
+Ventilátor csigaház
+Voluta del ventilador
+
+#7293
+Récupère l'air projeté par la roue et le transforme en pression à la sortie.
+Recolhe o ar lançado pelo rotor e o transforma em pressão na saída.
+收集叶轮甩出的空气,并在出口把它转换为压力。
+Собирает воздух, выбрасываемый колесом, и преобразует его в давление на выходе.
+Zbiera powietrze wyrzucane przez wirnik i zamienia je w ciśnienie na wylocie.
+Összegyűjti a járókerék által kidobott levegőt, és a kimeneten nyomássá alakítja.
+Recoge el aire lanzado por la rueda y lo convierte en presión en la salida.
+
+#7294
+Roue du ventilateur (turbine)
+Rotor do ventilador (impelidor)
+风机叶轮
+Рабочее колесо вентилятора
+Wirnik wentylatora
+Ventilátor járókerék
+Rodete del ventilador (impulsor)
+
+#7295
+Aubes inclinées vers l'arrière entre un flasque arrière et un flasque avant ; clavetée sur le bout d'arbre.
+Pás curvadas para trás entre um disco traseiro e uma coroa; fixada por chaveta na ponta do eixo.
+后弯叶片位于后盘与前盘之间;用键装在轴端。
+Лопатки загнуты назад, между задним диском и ободом; закреплено шпонкой на конце вала.
+Łopatki zagięte do tyłu między tarczą tylną a osłoną; osadzony na wpust na końcu wału.
+Hátrahajló lapátok a hátlap és a fedőtárcsa között; ékkel rögzítve a tengelyvégen.
+Álabes curvados hacia atrás entre un plato trasero y una corona; fijada con chaveta en el extremo del eje.
+
+#7296
+Arbre du ventilateur
+Eixo do ventilador
+风机轴
+Вал вентилятора
+Wał wentylatora
+Ventilátor tengelye
+Eje del ventilador
+
+#7297
+Arbre de 35 mm : la roue à une extrémité, la poulie à l'autre, deux paliers entre les deux.
+Eixo de 35 mm: o rotor numa ponta, a polia na outra, dois mancais entre elas.
+35 mm 的轴:一端装叶轮,另一端装皮带轮,中间有两个轴承。
+Вал 35 mm: колесо на одном конце, шкив на другом, две опоры между ними.
+Wał 35 mm: wirnik na jednym końcu, koło pasowe na drugim, dwa łożyska pomiędzy.
+35 mm-es tengely: az egyik végén a járókerék, a másikon a szíjtárcsa, köztük két csapágy.
+Eje de 35 mm: la rueda en un extremo, la polea en el otro, dos soportes entre ambos.
+
+#7298
+Moteur TEFC à pattes sur les glissières, arbre vers la poulie. Correct.
+Motor TEFC com pés sobre os trilhos deslizantes, eixo voltado para a polia. Certo.
+带底脚的 TEFC 电机装在滑轨上,轴伸朝向皮带轮。正确。
+Лапный двигатель TEFC на салазках, вал направлен к шкиву. Верно.
+Silnik TEFC na łapach na szynach przesuwnych, wał skierowany do koła pasowego. Dobrze.
+Lábas TEFC motor a csúsztatósíneken, a tengely a szíjtárcsa felé. Helyes.
+Motor TEFC con patas sobre los carriles deslizantes, eje hacia la polea. Correcto.
+
+#7299
+Du moteur à l'entraînement du ventilateur
+Do motor ao acionamento do ventilador
+电机到风机的传动
+От двигателя к приводу вентилятора
+Od silnika do napędu wentylatora
+A motortól a ventilátorhajtásig
+Del motor al accionamiento del ventilador
+
+#7300
+Le moteur est sous l'arbre du ventilateur, pas dans son axe. Qu'est-ce qui relie deux arbres parallèles distants de 30 cm ?
+O motor está abaixo do eixo do ventilador, não alinhado com ele. O que liga dois eixos paralelos a 30 cm de distância?
+电机在风机轴下方,不在同一轴线上。什么能连接相距 30 cm 的两根平行轴?
+Двигатель расположен ниже вала вентилятора, а не на одной оси с ним. Что соединяет два параллельных вала на расстоянии 30 cm?
+Silnik jest poniżej wału wentylatora, nie w jego osi. Co łączy dwa równoległe wały oddalone o 30 cm?
+A motor a ventilátortengely alatt van, nem vele egy vonalban. Mi köti össze a két, 30 cm-re lévő párhuzamos tengelyt?
+El motor está debajo del eje del ventilador, no alineado con él. ¿Qué une dos ejes paralelos separados 30 cm?
+
+#7301
+Sans transmission le ventilateur ne tourne pas.
+Sem acionamento o ventilador não gira.
+没有传动,风机就不会转。
+Без привода вентилятор не вращается.
+Bez napędu wentylator się nie obraca.
+Hajtás nélkül a ventilátor nem forog.
+Sin transmisión el ventilador no gira.
+
+#7302
+Courroies trapézoïdales : l'entraînement classique de ventilateur. La vitesse dépend des diamètres de poulies et les courroies glissent au lieu de casser quelque chose en cas de blocage.
+Correias em V: o acionamento clássico de ventilador. A velocidade é definida pelos tamanhos das polias e as correias deslizam em vez de quebrar algo num travamento.
+V 带:经典的风机传动方式。转速由皮带轮尺寸决定,发生卡死时皮带会打滑,而不是把别的东西弄坏。
+Клиновые ремни: классический привод вентилятора. Скорость задают размеры шкивов, а при заклинивании ремни проскальзывают, а не ломают что-то.
+Paski klinowe: klasyczny napęd wentylatora. Prędkość wynika z rozmiarów kół pasowych, a przy zablokowaniu paski się ślizgają, zamiast coś uszkodzić.
+Ékszíjak: a klasszikus ventilátorhajtás. A fordulatszámot a szíjtárcsák mérete adja, és elakadáskor a szíjak megcsúsznak ahelyett, hogy valamit eltörnének.
+Correas trapeciales: el accionamiento clásico de ventilador. La velocidad la fijan los tamaños de las poleas y las correas patinan en vez de romper algo si hay un atasco.
+
+#7303
+Fonctionne et économise quelques % d'énergie (pas de glissement), mais exige un alignement et une tension exacts et fait plus de bruit. Inutile pour un ventilateur.
+Funciona e economiza alguns % de energia (sem deslizamento), mas exige alinhamento e tensão exatos e é mais ruidosa. Desnecessária para um ventilador.
+可以工作,并节省几个百分点的能耗(没有打滑),但需要精确对中和张紧,噪声也更大。风机用不着。
+Работает и экономит несколько % энергии (нет проскальзывания), но требует точной выверки и натяжения и шумит сильнее. Для вентилятора не нужно.
+Działa i oszczędza kilka % energii (brak poślizgu), ale wymaga dokładnego osiowania i naciągu oraz jest głośniejszy. Do wentylatora niepotrzebny.
+Működik, és néhány % energiát megtakarít (nincs csúszás), de pontos beállítást és feszítést igényel, és zajosabb. Ventilátorhoz nem szükséges.
+Funciona y ahorra unos % de energía (sin deslizamiento), pero exige alineación y tensión exactas y es más ruidosa. No hace falta para un ventilador.
+
+#7304
+Une chaîne a besoin d'huile qui est projetée dans l'air soufflé, et elle est bruyante à la vitesse d'un ventilateur : jamais dans une CTA.
+Uma corrente precisa de óleo que é lançado no ar de insuflação e é barulhenta na rotação de um ventilador: nunca numa UTA.
+链条需要润滑油,而油会甩进送风中,在风机转速下噪声也大:空调机组里绝对不用。
+Цепи нужно масло, которое разбрызгивается в приточный воздух, и она шумит на оборотах вентилятора: в приточных установках никогда.
+Łańcuch wymaga oleju, który jest wyrzucany do powietrza nawiewanego, i jest głośny przy prędkości wentylatora: nigdy w centrali klimatyzacyjnej.
+A láncnak olaj kell, amely a befújt levegőbe fröccsen, és ventilátorfordulaton zajos: légkezelőben soha.
+Una cadena necesita aceite que se proyecta al aire de impulsión y es ruidosa a la velocidad de un ventilador: nunca en una UTA.
+
+#7305
+Un accouplement relie deux arbres de même axe. Ici le moteur est sous l'arbre du ventilateur.
+Um acoplamento une dois eixos no mesmo eixo geométrico. Aqui o motor fica abaixo do eixo do ventilador.
+联轴器连接位于同一轴线上的两根轴。这里电机在风机轴的下方。
+Муфта соединяет два вала, лежащих на одной оси. Здесь двигатель расположен ниже вала вентилятора.
+Sprzęgło łączy dwa wały leżące w jednej osi. Tutaj silnik jest poniżej wału wentylatora.
+A tengelykapcsoló két, azonos tengelyvonalú tengelyt köt össze. Itt a motor a ventilátortengely alatt van.
+Un acoplamiento une dos ejes sobre el mismo eje geométrico. Aquí el motor está debajo del eje del ventilador.
+
+#7306
+Comme tout accouplement : il exige des arbres alignés et il demande de la graisse.
+Como qualquer acoplamento: exige eixos alinhados e precisa de graxa.
+和任何联轴器一样:要求两轴同轴对中,并且需要润滑脂。
+Как и любая муфта: требует соосных валов и нуждается в смазке.
+Jak każde sprzęgło: wymaga współosiowych wałów i smaru.
+Mint minden tengelykapcsoló: egy vonalban lévő tengelyeket igényel, és zsír kell hozzá.
+Como cualquier acoplamiento: exige ejes alineados y necesita grasa.
+
+#7307
+Palier, côté entraînement
+Mancal, lado do acionamento
+轴承,驱动端
+Подшипниковая опора, сторона привода
+Łożysko, strona napędowa
+Csapágy, hajtott oldal
+Soporte, lado de accionamiento

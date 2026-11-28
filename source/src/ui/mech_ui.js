@@ -230,7 +230,7 @@
   };
   WS.ctl = function () {
     ctl.innerHTML = '';
-    ctl.append(h('button', { type: 'button', class: 'btn pri', html: '✔ <span>' + T(['Check my build', 'افحص التركيبة']) + '</span>', onclick: WS.check }),
+    ctl.append(h('button', { type: 'button', class: 'btn pri', html: '✔ <span>' + T(['Check my build', 'افحص التركيبة']) + '</span>', onclick: () => WS.check() }),
       h('button', { type: 'button', class: 'btn', html: '▶ <span>' + T(['Run', 'شغّل']) + '</span>', onclick: WS.run }),
       h('button', { type: 'button', class: 'btn', html: '↺ <span>' + T(['Start again', 'ابدأ من الأول']) + '</span>', onclick: () => WS.open(ws.b.id) }),
       h('button', { type: 'button', class: 'btn', title: T(['Reset view', 'رجّع المنظر']), text: '⌂', onclick: () => V.fitAll() }));
@@ -323,6 +323,7 @@
         h('span', { class: 'm-n', text: mark }), h('span', { class: 'm-pn', text: T(sl.name) + (p ? ' → ' + T(M.byId[p.id].name) : sl.need ? '' : ' ' + T(['(optional)', '(اختياري)'])) })));
     }
     side.append(h('h3', { text: T(['Build points', 'نقط التركيب']) }), ul);
+    if (b.checks && b.checks.length) side.append(h('h3', { text: T(['Measure on the real machine', 'قيس على الماكينة الحقيقية']) }), h('ol', { class: 'm-checks small' }, b.checks.map((c) => h('li', { text: T(c) }))));
     if (ws.checked) for (const sl of b.slots) { const p = ws.placed[sl.id]; if (!p && sl.need) side.append(h('p', { class: 'badc small', text: '✖ ' + T(sl.name) + ': ' + T(sl.miss || ['missing', 'ناقصة']) })); }
   };
 

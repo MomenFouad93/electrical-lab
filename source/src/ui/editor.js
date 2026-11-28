@@ -595,7 +595,8 @@
       if (t.k === 'pin' && ed.mode === 'test' && !pcb) {
         const pid = t.ref.split('.')[0], pp = ed.c.parts.find((x) => x.id === pid), dd = pp && EL.defs[pp.type];
         const noMeter = !(EL.inst && EL.instNeeds && EL.instNeeds[EL.inst.sel]);
-        if (dd && dd.press && (ed.view.k < 0.9 || noMeter)) { const pe = L.parts.querySelector('.part[data-id="' + pid + '"]'); t = { k: 'part', id: pid, el: pe || e.target }; }
+        const many = !noMeter && L.pins.querySelectorAll('[data-pin^="' + pid + '."]').length > 8; // a PLC or contactor terminal stays a meter point even zoomed out
+        if (dd && dd.press && ((ed.view.k < 0.9 && !many) || noMeter)) { const pe = L.parts.querySelector('.part[data-id="' + pid + '"]'); t = { k: 'part', id: pid, el: pe || e.target }; }
       }
       gest = { k: 'none', t, sx: e.clientX, sy: e.clientY, moved: false, w0: w, v0: { x: ed.view.x, y: ed.view.y } };
       if (t.k === 'pin') {
@@ -735,6 +736,10 @@
         return;
       }
       if (g1.k === 'pan' && !g1.moved && g1.t && g1.t.k === 'wire' && ed.mode === 'test' && !pcb) { ed.select(null, g1.t.id); return; }
+      if (g1.k === 'pan' && !g1.moved && g1.t && g1.t.k === 'bg' && ed.mode === 'test' && !pcb) { // wires take no pointer in Test (parts under them stay pressable): look for one under the tap
+        L.wires.style.pointerEvents = 'auto'; const we = document.elementFromPoint(g1.sx, g1.sy); L.wires.style.pointerEvents = 'none';
+        const wr = we && we.closest && we.closest('[data-wid]'); if (wr && L.wires.contains(wr)) { ed.select(null, wr.dataset.wid); return; }
+      }
       if (g1.k === 'pan' && !g1.moved) { if (ed.pending) { ed.pending = null; showHint(); } ed.select(null); refreshPins(); return; }
       if (g1.k === 'partdrag') { if (g1.moved && g1.p && snapRail(g1.p)) ed.moveGeom(g1.p); fastRoute = false; geomAll(); if (g1.moved) ed.changed(); }
       if (g1.k === 'bend' || g1.k === 'via') drawSelHandle();

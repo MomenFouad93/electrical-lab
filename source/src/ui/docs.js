@@ -84,15 +84,54 @@
     }
     return rows;
   };
+  /* process side: equipment list and line list (pipe schedule) from the plant drawing */
+  DOC.equip = function (c) {
+    const pl = c.plant; if (!pl) return [];
+    const f = (v, d) => (+v || 0).toFixed(d == null ? 1 : d).replace(/\.0+$/, '');
+    const data = (u) => {
+      const p = u.props, W = EL.water;
+      switch (u.type) {
+        case 'TANK': return f(p.vol, 0) + ' L, ' + f(p.hgt, 2) + ' m' + (p.ins ? ', ' + T(['insulated', 'معزول']) : '') + (+p.jkt > 0 ? ', ' + T(['jacket', 'جاكيت']) + ' ' + p.jkt + ' °C' : '');
+        case 'PUMP': return (+p.qbep > 0 ? f(p.qbep) + ' m³/h @ ' + f(p.hbep) + ' m, η ' + p.eta : f(p.qmax, 0) + ' L/min, ' + f(p.head) + ' m') + (p.local ? ', VFD ' + p.spd + ' %' : '');
+        case 'VALVE': return +p.dn > 0 ? 'DN' + p.dn + ' ' + p.vt + ', Kv ' + ((W && (W.KV[p.vt] || W.KV.dia)[+p.dn]) || '-') : 'Kv ' + p.kv;
+        case 'TEMP': return f(p.kwh, 0) + ' kW ' + T(['steam', 'بخار']) + ', ' + f(p.kwc, 0) + ' kW ' + T(['chilled water', 'مية متلجة']) + ', ' + p.set + ' / ' + p.san + ' °C';
+        case 'RO': return T(['reject', 'ريجكت']) + ' ' + p.rej + ' %, ' + p.mrej + ' % ' + T(['salt rejection', 'رفض أملاح']) + (p.hot ? ', ' + T(['hot-water sanitisable', 'بيستحمل التعقيم السخن']) : '');
+        case 'SUPPLY': return f(p.bar, 2) + ' bar, ' + p.temp + ' °C';
+        case 'POU': return 'DN' + p.dn + ', ' + p.grade;
+        case 'QA': return p.grade;
+        case 'DIV': return '≤ ' + p.lim + ' µS/cm' + (+p.tmax > 0 ? ', ≤ ' + p.tmax + ' °C' : '');
+        case 'UV': return p.nm + ' nm';
+        case 'DOSE': return p.chem;
+        case 'FILTER': return p.kind;
+        case 'PT': case 'PG': return '0-' + p.range + ' bar';
+        case 'TT': return '0-' + p.range + ' °C';
+        case 'PS': return p.set + ' bar';
+        case 'FS': return p.set + ' L/min';
+        default: return '';
+      }
+    };
+    const link = (u) => ['motor', 'sol', 'htr', 'lt', 'tt', 'tx', 'sw', 's1', 's2', 'cyl', 'rup', 'rdn'].flatMap((k) => (Array.isArray(u.props[k]) ? u.props[k].map((x) => x && x.t) : [u.props[k]])).filter((v) => typeof v === 'string' && v).join(', ');
+    return pl.units.filter((u) => u.type !== 'JUNC').slice().sort((a, b) => String(a.tag).localeCompare(String(b.tag), undefined, { numeric: true }))
+      .map((u) => [u.tag, nm((EL.plant.defs[u.type] || {}).name), data(u), link(u)]);
+  };
+  DOC.lines = function (c) {
+    const pl = c.plant, W = EL.water; if (!pl) return [];
+    return pl.pipes.map((p) => {
+      const q = EL.plant.pipeQ(pl, p.id), dn = +p.dn > 0, pi = dn && W ? W.pipeInfo(p, q / 60, EL.plant.tempAt(pl, p.a)) : null;
+      return [p.id, EL.plant.refLabel(pl, p.a), EL.plant.refLabel(pl, p.b), dn ? 'DN' + p.dn + ' (ID ' + pi.id + ' mm)' : T(['free size', 'مقاس حر']), dn ? (p.mat === 'pvc' ? 'PVC-U' : '316L') + (p.loop ? ', ' + T(['loop', 'لوب']) : '') : '', dn ? +p.len : '', Math.abs(q).toFixed(1), pi ? pi.v.toFixed(2) : ''];
+    });
+  };
   const SHEETS = [
     ['bom', ['Bill of materials', 'قايمة المكونات (BOM)'], [['Tag', 'التاج'], ['Device', 'الجهاز'], ['Type', 'النوع'], ['Data', 'البيانات']], DOC.bom],
     ['io', ['PLC I/O list', 'قايمة مداخل ومخارج الـPLC'], [['PLC', 'الـPLC'], ['Kind', 'النوع'], ['Address', 'العنوان'], ['Symbol', 'الاسم'], ['Field device', 'الجهاز في الموقع'], ['Via terminal', 'عن طريق ترمينال']], DOC.io],
     ['cables', ['Site cable list', 'قايمة كابلات الموقع'], [['Cable', 'الكابل'], ['Plant item', 'جهاز العملية'], ['Panel device', 'جهاز اللوحة'], ['Function', 'الوظيفة']], DOC.cables],
     ['wires', ['Wire list (from / to)', 'قايمة الأسلاك (من / إلى)'], [['Wire', 'السلك'], ['From', 'من'], ['To', 'إلى'], ['Size', 'المقطع'], ['Colour', 'اللون']], DOC.wires],
     ['terms', ['Terminal plan', 'خطة الترمينالات'], [['Terminal', 'الترمينال'], ['Connected to', 'متوصل بـ']], DOC.terminals],
+    ['equip', ['Process equipment list', 'قايمة معدات العملية'], [['Tag', 'التاج'], ['Unit', 'الوحدة'], ['Size / duty', 'المقاس / القدرة'], ['Linked panel devices', 'أجهزة اللوحة المربوطة']], DOC.equip],
+    ['lines', ['Line list (pipes)', 'قايمة الخطوط (المواسير)'], [['Line', 'الخط'], ['From', 'من'], ['To', 'إلى'], ['Size', 'المقاس'], ['Material', 'الخامة'], ['Length m', 'الطول م'], ['Flow L/min', 'التصرف لتر/د'], ['Velocity m/s', 'السرعة م/ث']], DOC.lines],
   ];
   DOC.open = function (which) {
-    const c = C(); let cur = which || 'bom';
+    const c = C(); let cur = which || (!c.parts.length && c.plant && c.plant.units.length ? 'equip' : 'bom'); // a plant-only project opens on its equipment list
     const tabs = h('div', { class: 'seg doc-tabs' }), body = h('div', { class: 'doc-body' });
     const title = (c.name ? nm(c.name) : T(['My drawing', 'الرسمة بتاعتي']));
     function show() {
