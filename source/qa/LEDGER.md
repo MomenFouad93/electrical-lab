@@ -9,11 +9,11 @@ Known old failures (not regressions, same on the 28b6954 source): t_core.js (sta
 ## Areas
 | Area | Last full test (commit / build) | Guarded by | Engineer notes | Status |
 |---|---|---|---|---|
-| Bench: power, motors, protection, cables, explain mode | c137e87 / 20261128.2045 | t_elec t_dol t_tpl t_wire t_diag* | qa/eng_electrical.md | engineer round 1 + QA 2026-11-28 |
-| PLC: ladder, S7-1200, SCL/TIA export | c137e87 / 20261128.2045 | t_auto t_s7 t_scl t_filling | qa/eng_plc.md | engineer round 1 + QA 2026-11-28 |
-| Plant, pharma water, cycles, whole plant | c137e87 / 20261128.2045 | t_plant t_water t_proj (t_stilmas t_cycles slow) | qa/eng_process.md | engineer round 1 + QA 2026-11-28 |
-| Packaging line, bottle conveyor | c137e87 / 20261128.2045 | t_line t_bottle | qa/eng_line.md | engineer round 1 + QA 2026-11-28 |
-| Mechanical 3D, LOTO, PCB, Inspect, Guide | c137e87 / 20261128.2045 | tools/mech_shot.js --check, t_loto_det t_pcb* | qa/eng_mech.md | engineer round 1 + QA 2026-11-28 |
+| Bench: power, motors, protection, cables, explain mode | 4f0392f / 20261128.2134 | t_elec t_dol t_tpl t_wire t_diag* | qa/eng_electrical.md | engineer round 1 + QA 2026-11-28 |
+| PLC: ladder, S7-1200, SCL/TIA export | 4f0392f / 20261128.2134 | t_auto t_s7 t_scl t_filling | qa/eng_plc.md | engineer round 1 + QA 2026-11-28 |
+| Plant, pharma water, cycles, whole plant | 4f0392f / 20261128.2134 | t_plant t_water t_proj (t_stilmas t_cycles slow) | qa/eng_process.md | engineer round 1 + QA 2026-11-28 |
+| Packaging line, bottle conveyor | 4f0392f / 20261128.2134 | t_line t_bottle | qa/eng_line.md | engineer round 1 + QA 2026-11-28 |
+| Mechanical 3D, LOTO, PCB, Inspect, Guide | 4f0392f / 20261128.2134 | tools/mech_shot.js --check, t_loto_det t_pcb* | qa/eng_mech.md | engineer round 1 + QA 2026-11-28 |
 | AI drawing import | 28b6954 / 20261128.1531 | t_ai_import ui_ai_import | - | mock-tested only (sandbox cannot reach the API) |
 | PWA, security, languages | 28b6954 / 20261128.1531 | e2e_pwa_security qa_lang qa_mobile | - | pass |
 
