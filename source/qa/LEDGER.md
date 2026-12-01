@@ -15,7 +15,7 @@ LOTO practice board layout option (Auto / Wide / Tall, key `ellab.loto.orient`) 
 | PLC: ladder, S7-1200, SCL/TIA export | 4f0392f / 20261128.2134 | t_auto t_s7 t_scl t_filling | qa/eng_plc.md | engineer round 1 + QA 2026-11-28 |
 | Plant, pharma water, cycles, whole plant | 4f0392f / 20261128.2134 | t_plant t_water t_proj (t_stilmas t_cycles slow) | qa/eng_process.md | engineer round 1 + QA 2026-11-28 |
 | Packaging line, bottle conveyor | 4f0392f / 20261128.2134 | t_line t_bottle | qa/eng_line.md | engineer round 1 + QA 2026-11-28 |
-| Mechanical 3D, LOTO, PCB, Inspect, Guide | LOTO board layout tested 2026-12-01 (see deploy commit); rest 4f0392f / 20261128.2134 | tools/mech_shot.js --check, t_loto_det t_pcb* | qa/eng_mech.md | engineer round 1 + QA 2026-11-28 |
+| Mechanical 3D, LOTO, PCB, Inspect, Guide | LOTO board layout tested 2026-12-01 at a36d8a4; rest 4f0392f / 20261128.2134 | tools/mech_shot.js --check, t_loto_det t_pcb* | qa/eng_mech.md | engineer round 1 + QA 2026-11-28 |
 | AI drawing import | 28b6954 / 20261128.1531 | t_ai_import ui_ai_import | - | mock-tested only (sandbox cannot reach the API) |
 | PWA, security, languages | 28b6954 / 20261128.1531 | e2e_pwa_security qa_lang qa_mobile | - | pass |
 
