@@ -6,6 +6,8 @@ One regression command for everything: `node test/run_all.js` (about 5 min; `--s
 
 Known old failures (not regressions, same on the 28b6954 source): t_core.js (stale test), t_inst.js (1 megger line).
 
+LOTO practice board layout option (Auto / Wide / Tall, key `ellab.loto.orient`) guarded by test/ui_loto_rot.js (in run_all --ui). App label is now "Electrical & Mechanical Lab" (manifest name, short name E&M Lab; URL and repo unchanged).
+
 ## Areas
 | Area | Last full test (commit / build) | Guarded by | Engineer notes | Status |
 |---|---|---|---|---|
@@ -13,7 +15,7 @@ Known old failures (not regressions, same on the 28b6954 source): t_core.js (sta
 | PLC: ladder, S7-1200, SCL/TIA export | 4f0392f / 20261128.2134 | t_auto t_s7 t_scl t_filling | qa/eng_plc.md | engineer round 1 + QA 2026-11-28 |
 | Plant, pharma water, cycles, whole plant | 4f0392f / 20261128.2134 | t_plant t_water t_proj (t_stilmas t_cycles slow) | qa/eng_process.md | engineer round 1 + QA 2026-11-28 |
 | Packaging line, bottle conveyor | 4f0392f / 20261128.2134 | t_line t_bottle | qa/eng_line.md | engineer round 1 + QA 2026-11-28 |
-| Mechanical 3D, LOTO, PCB, Inspect, Guide | 4f0392f / 20261128.2134 | tools/mech_shot.js --check, t_loto_det t_pcb* | qa/eng_mech.md | engineer round 1 + QA 2026-11-28 |
+| Mechanical 3D, LOTO, PCB, Inspect, Guide | LOTO board layout tested 2026-12-01 (see deploy commit); rest 4f0392f / 20261128.2134 | tools/mech_shot.js --check, t_loto_det t_pcb* | qa/eng_mech.md | engineer round 1 + QA 2026-11-28 |
 | AI drawing import | 28b6954 / 20261128.1531 | t_ai_import ui_ai_import | - | mock-tested only (sandbox cannot reach the API) |
 | PWA, security, languages | 28b6954 / 20261128.1531 | e2e_pwa_security qa_lang qa_mobile | - | pass |
 

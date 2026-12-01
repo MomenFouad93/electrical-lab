@@ -1,9 +1,9 @@
-ELECTRICAL TRAINING LAB - installable web app (PWA)
+ELECTRICAL & MECHANICAL LAB - installable web app (PWA)
 ====================================================
 Owner: Mo'men Fouad, Maintenance / Automation
 
 WHAT THIS IS
-A training tool for maintenance teams: electrical bench simulator, LOTO practice board,
+A training tool for maintenance teams: electrical bench simulator, 3D mechanical library, LOTO practice board,
 PCB repair and inspection guides. 9 languages.
 
 It is a static website. 4 items, about 3.4 MB in total:

@@ -1,6 +1,6 @@
-# Electrical training lab
+# Electrical & Mechanical Lab
 
-Offline training app for maintenance teams: electrical bench with meters, projects (panel + process plant + PLC ladder), LOTO practice board, PCB repair and inspection.
+Offline training app for maintenance teams: electrical bench with meters, 3D mechanical library, projects (panel + process plant + PLC ladder), LOTO practice board, PCB repair and inspection.
 
 Open it: https://momenfouad93.github.io/electrical-lab/
 

@@ -20,13 +20,13 @@ const head = `<meta http-equiv="Content-Security-Policy" content="${csp}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Electrical Lab">
+<meta name="apple-mobile-web-app-title" content="E&M Lab">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">`;
 html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + head);
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
-  name: 'Electrical training lab', short_name: 'Electrical Lab', id: './', start_url: './', scope: './', display: 'standalone', orientation: 'any',
+  name: 'Electrical & Mechanical Lab', short_name: 'E&M Lab', id: './', start_url: './', scope: './', display: 'standalone', orientation: 'any',
   description: 'Electrical bench, process plant and PLC ladder projects, LOTO practice board, PCB repair and inspection trainer.',
   background_color: '#0c1423', theme_color: '#0c1423',
   icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],

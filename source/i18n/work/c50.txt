@@ -1,0 +1,53 @@
+#7399
+Laboratoire électrique et mécanique
+Laboratório elétrico e mecânico
+电气与机械实验室
+Электро-механическая лаборатория
+Laboratorium elektryczno-mechaniczne
+Elektromos és gépészeti labor
+Laboratorio eléctrico y mecánico
+
+#7400
+Changer la disposition du tableau : Auto, Large (ordinateur) ou Haut (téléphone)
+Alterar o layout do quadro: Auto, Largo (computador) ou Alto (telemóvel)
+旋转面板布局：自动、横向（电脑）或纵向（手机）
+Повернуть раскладку стенда: авто, широкая (ноутбук) или высокая (телефон)
+Zmień układ tablicy: Auto, Szeroki (laptop) lub Wysoki (telefon)
+A tábla elrendezésének váltása: Auto, Széles (laptop) vagy Magas (telefon)
+Cambiar la disposición del tablero: Auto, Ancha (portátil) o Alta (móvil)
+
+#7401
+Changer la disposition
+Alterar o layout
+旋转布局
+Повернуть раскладку
+Zmień układ
+Elrendezés váltása
+Cambiar disposición
+
+#7402
+Disposition
+Layout
+布局
+Раскладка
+Układ
+Elrendezés
+Disposición
+
+#7403
+Large
+Largo
+横向
+Широкая
+Szeroki
+Széles
+Ancha
+
+#7404
+Haut
+Alto
+纵向
+Высокая
+Wysoki
+Magas
+Alta

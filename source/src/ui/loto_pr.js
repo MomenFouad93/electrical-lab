@@ -4,7 +4,11 @@
   if (!L || !A || !LB) return;
   const PR = (EL.lotoPractice = { job: 'free', show: true, tool: null, sel: null, iv: null, demo: 0 });
   const $ = (el, id) => el.querySelector('#' + id);
-  PR.isPortrait = () => typeof window !== 'undefined' && (window.innerWidth <= 820 || window.innerHeight <= 500 || (window.innerHeight > window.innerWidth && window.innerWidth < 1000)); // phones in either orientation
+  /* layout choice: auto (by screen) | wide (laptop layout) | tall (phone layout); new key, no migration */
+  const OK = 'ellab.loto.orient';
+  PR.orient = 'auto'; try { const o = localStorage.getItem(OK); if (o === 'wide' || o === 'tall') PR.orient = o; } catch (e) {}
+  PR.setOrient = (o) => { PR.orient = o; try { localStorage.setItem(OK, o); } catch (e) {} };
+  PR.isPortrait = () => PR.orient === 'tall' ? true : PR.orient === 'wide' ? false : typeof window !== 'undefined' && (window.innerWidth <= 820 || window.innerHeight <= 500 || (window.innerHeight > window.innerWidth && window.innerWidth < 1000)); // phones in either orientation
   if (typeof window !== 'undefined') window.addEventListener('resize', () => { const b = document.querySelector('.pr-board'); if (b && b.isConnected && PR.isPortrait() !== PR.portrait && EL.loto && EL.loto.render) EL.loto.render(); });
   const pair = (a, b) => [a, b];
 
@@ -373,7 +377,7 @@
   PR.render = function (root, rerender) {
     if (PR.iv) { clearInterval(PR.iv); PR.iv = null; }
     root.classList.add('wide');
-    const wrap = h('div', { class: 'pr-wrap' + (PR.isPortrait() ? ' compact' : '') });
+    const wrap = h('div', { class: 'pr-wrap' + (PR.isPortrait() ? ' compact' : '') + (PR.orient === 'tall' ? ' forcetall' : '') });
     const boardCol = h('div', { class: 'pr-boardcol' });
     const cap = h('div', { class: 'pr-cap' });
     const box = h('div', { class: 'pr-board' });
@@ -384,7 +388,9 @@
     box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" class="prsvg" style="aspect-ratio:${VB.w}/${VB.h}">${A.svg()}</svg>`;
     const svg = box.firstChild;
     const dock = h('div', { class: 'pr-dock' });
-    boardCol.appendChild(cap); boardCol.appendChild(box); boardCol.appendChild(dock);
+    const rot = () => { PR.setOrient({ auto: 'wide', wide: 'tall', tall: 'auto' }[PR.orient]); if (rerender) rerender(); };
+    const fab = h('button', { class: 'pr-rotfab', title: T(['Rotate the board layout: Auto, Wide (laptop) or Tall (phone)', 'تدوير شكل البورد: تلقائي أو بالعرض (لاب) أو بالطول (موبايل)']), 'aria-label': T(['Rotate layout', 'دوّر الشكل']), onclick: rot, text: '\u21BB' });
+    boardCol.appendChild(fab); boardCol.appendChild(cap); boardCol.appendChild(box); boardCol.appendChild(dock);
     const task = h('div', { class: 'pr-task' }), side = h('div', { class: 'pr-side' });
     const draw = () => {
       paintBoard(svg);
@@ -411,7 +417,8 @@
         h('button', { class: 'btn', onclick: () => { powerUp(); say('info', pair('Both plugs are in.', 'الفيشتين متركّبين.')); rr(); }, text: T(['Power up', 'شغّل البورد']) }),
         h('button', { class: 'btn', onclick: () => PR.runDemo(rr), text: T(['Show me', 'وريني']) }),
         h('button', { class: 'btn pri', onclick: () => { check(); rr(); }, text: T(['Check my isolation', 'راجع العزل بتاعي']) }),
-        h('button', { class: 'btn', onclick: () => { PR.reset(); PR.job = PR.job; rr(); }, text: T(['Reset board', 'ابدأ من الأول']) })));
+        h('button', { class: 'btn', onclick: () => { PR.reset(); PR.job = PR.job; rr(); }, text: T(['Reset board', 'ابدأ من الأول']) }),
+        h('button', { class: 'btn', id: 'prRot', title: T(['Rotate the board layout: Auto, Wide (laptop) or Tall (phone)', 'تدوير شكل البورد: تلقائي أو بالعرض (لاب) أو بالطول (موبايل)']), onclick: () => { PR.setOrient({ auto: 'wide', wide: 'tall', tall: 'auto' }[PR.orient]); if (rerender) rerender(); else rr(); }, text: '\u21BB ' + T(['Layout', 'الشكل']) + ': ' + T({ auto: ['Auto', 'تلقائي'], wide: ['Wide', 'بالعرض'], tall: ['Tall', 'بالطول'] }[PR.orient]) })));
       task.appendChild(h('label', { class: 'pr-chk' }, h('input', { type: 'checkbox', checked: PR.show, onchange: (e) => { PR.show = e.target.checked; rr(); } }), h('span', { text: T(['Show live energy on the board', 'اعرض الطاقة الشغالة على البورد']) })));
       if (S.res) {
         const r = S.res;
