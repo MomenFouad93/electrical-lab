@@ -8,6 +8,8 @@ Known old failures (not regressions, same on the 28b6954 source): t_core.js (sta
 
 LOTO practice board layout option (Auto / Wide / Tall, key `ellab.loto.orient`) guarded by test/ui_loto_rot.js (in run_all --ui). App label is now "Electrical & Mechanical Lab" (manifest name, short name E&M Lab; URL and repo unchanged).
 
+Assistant mic (src/ui/assistant.js, 2026-12-08): keeps listening through pauses (new session at once, no limit; stops after 20 s with no speech), words shown live in the box, command runs 2.5 s after the last word or on a second tap; press and hold = talk while held, runs on release; friendly messages instead of raw error codes; key `ellab.micOk` (mic allowed once, so later presses start on touch-down). Guarded by test/ui_voice.js (fake SpeechRecognition; in run_all --ui). Real iPhone/Android not tested from the sandbox. Full run_all 2026-12-08: 38 pass, 1 known, 0 fail.
+
 ## Areas
 | Area | Last full test (commit / build) | Guarded by | Engineer notes | Status |
 |---|---|---|---|---|
@@ -44,5 +46,6 @@ Each one stays only while its test/ex_*.js passes.
 - Mechanical (qa/eng_mech.md): only 8 of 65 3D items reviewed as renders; tools/mech_shot.js does not load ex_*.js; MECH_FORMAT.md lacks the new `checks` field and per-option `place`.
 
 ## History
+- 2026-12-08: Assistant mic rework (continuous listening, live words, auto-run after a pause, hold to talk), i18n keys 7405-7410 (c51.txt), test/ui_voice.js.
 - 2026-11-28: ledger started; run_all.js added.
 - 2026-11-28 (engineer round 1): 5 discipline engineers tested their areas against hand calculations; 31 bugs fixed (wire vs breaker coordination, MCB curve, transformer primary, VFD input current; PLC warm restart, timer accuracy, overflow ENO, double-NC check; valve low-flow resistance, HX duty, insulated tank losses, cycle heat-up estimates, cycles shown only when they apply; line speed-up jam, restart burst, jam counts, serialization gap check, max rates simulated; LOTO press block-before-vent, alignment/seal/bearing-fit texts, Guide Mechanical section). 8 examples kept (table above). UI QA: whole-plant side panel card, meter probes on PLC/contactor terminals at any zoom, wire select in Test mode, workshop 'Check my build' result, 'Open the program' keeps the project view; LOTO vent-before-block now costs 35 points. run_all: 37 pass, 1 known, 0 fail. Then: stale UI tests fixed and added under `run_all --ui` (51 pass); PLC warm restart checked in the browser (tabs, hidden page, speed, Build/Test, save/reload: no false restarts); fixed a missed restart after loading a file saved with the PLC off (parts_e.js, ladder.js, test t_restart.js); MPCB text brand removed.

@@ -1,0 +1,53 @@
+#7405
+Touchez et parlez, ou maintenez appuyé pendant que vous parlez
+Toque e fale, ou mantenha premido enquanto fala
+点按后说话，或按住说话
+Нажмите и говорите или удерживайте, пока говорите
+Dotknij i mów albo przytrzymaj podczas mówienia
+Koppintson és beszéljen, vagy tartsa nyomva beszéd közben
+Toca y habla, o mantén pulsado mientras hablas
+
+#7406
+Autorisez le micro pour ce site dans les réglages du navigateur, puis réessayez.
+Permita o microfone para este site nas definições do navegador e tente de novo.
+请在浏览器设置中允许本网站使用麦克风，然后重试。
+Разрешите микрофон для этого сайта в настройках браузера и попробуйте снова.
+Zezwól na mikrofon dla tej strony w ustawieniach przeglądarki i spróbuj ponownie.
+Engedélyezze a mikrofont ennek az oldalnak a böngésző beállításaiban, majd próbálja újra.
+Permite el micrófono para este sitio en los ajustes del navegador e inténtalo de nuevo.
+
+#7407
+Le micro ne fonctionne pas pour le moment. Tapez la commande.
+O microfone não está a funcionar agora. Escreva o comando.
+麦克风目前无法使用。请改为输入命令。
+Микрофон сейчас не работает. Введите команду вручную.
+Mikrofon teraz nie działa. Wpisz polecenie.
+A mikrofon most nem működik. Írja be a parancsot.
+El micrófono no funciona ahora. Escribe el comando.
+
+#7408
+Aucune parole entendue. Rapprochez le téléphone et réessayez.
+Não se ouviu fala. Aproxime o telemóvel e tente de novo.
+没有听到语音。请把手机靠近一些再试。
+Речь не слышна. Поднесите телефон ближе и попробуйте снова.
+Nie usłyszano mowy. Przybliż telefon i spróbuj ponownie.
+Nem hallatszott beszéd. Tartsa közelebb a telefont, és próbálja újra.
+No se oyó voz. Acerca el teléfono e inténtalo de nuevo.
+
+#7409
+J'écoute... la commande part quand vous arrêtez de parler
+A ouvir... executa quando parar de falar
+正在听……停止说话后执行
+Слушаю... команда выполнится, когда вы замолчите
+Słucham... polecenie wykona się, gdy przestaniesz mówić
+Figyelek... amikor abbahagyja a beszédet, végrehajtja
+Escuchando... se ejecuta cuando dejes de hablar
+
+#7410
+J'écoute... relâchez pour lancer
+A ouvir... solte para executar
+正在听……松开即执行
+Слушаю... отпустите, чтобы выполнить
+Słucham... puść, aby wykonać
+Figyelek... engedje el a végrehajtáshoz
+Escuchando... suelta para ejecutar

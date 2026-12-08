@@ -236,7 +236,7 @@
   };
 
   /* ---------- chat UI ---------- */
-  let log, input, mic, recog = null;
+  let log, input, mic;
   function say(items, who) {
     const wrap = h('div', { class: 'msgs', style: { marginBottom: '6px' } });
     if (who === 'me') wrap.appendChild(h('div', { class: 'msg me', text: items }));
@@ -413,19 +413,72 @@
       h('button', { class: 'btn', onclick: () => { const p = EL.partById(c, chal.id); if (p) { p.fault = 'none'; p.hid = false; } chal = null; ed().showHidden = false; ed().touch(); renderChal(); EL.bench.inspector(ed()); }, text: T(['Remove the fault', 'شيل العطل']) })));
     chEl.appendChild(res);
   }
+  /* Voice: keeps listening through short pauses (the browser ends a session after silence; a new one starts at once),
+     shows the words in the box, and runs the command 2.5 s after you stop talking, or when you tap again.
+     Press and hold: listens while held, runs the command when you let go. */
+  const VSR = g.SpeechRecognition || g.webkitSpeechRecognition;
+  const AND = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
+  let V = null;
+  const vClean = (x) => String(x || '').replace(/\s+/g, ' ').trim();
+  function vJoin(list) { let acc = ''; for (const raw of list) { const x = vClean(raw); if (!x) continue; const a = acc.toLowerCase(), b = x.toLowerCase(); if (!acc || b.startsWith(a)) acc = x; else if (!a.endsWith(b)) acc += ' ' + x; } return acc; }
+  const vText = () => V ? vClean(V.done + ' ' + V.cur) : '';
+  function vEnd(send, msg) {
+    if (!V) return; const s = V; V = null; clearTimeout(s.quiet); clearTimeout(s.safety); clearInterval(s.tick);
+    const r = s.r; s.r = null; try { r && r.abort(); } catch (e) {}
+    mic.classList.remove('on'); input.placeholder = T(['Type or speak a command...', 'اكتب أو قول أمر...']);
+    const tx = vClean(s.done + ' ' + s.cur);
+    if (msg) ui.toast(msg, 'warn', 6000);
+    if (send && tx) { input.value = ''; A.run(tx); } else if (tx) input.value = tx;
+  }
+  function vRun() {
+    if (!V || V.r) return; const s = V, r = new VSR(); s.r = r;
+    r.lang = EL.langInfo().sp; r.interimResults = true; r.maxAlternatives = 1; r.continuous = !AND;
+    s.cur = '';
+    r.onstart = () => { try { localStorage.setItem('ellab.micOk', '1'); } catch (e) {} };
+    r.onresult = (ev) => { if (V !== s || s.r !== r) return; const a = []; for (let i = 0; i < ev.results.length; i++) a.push(ev.results[i][0].transcript);
+      s.cur = vJoin(a); if (s.cur) { s.heard = Date.now(); input.value = vText(); clearTimeout(s.quiet); if (!s.hold) s.quiet = setTimeout(() => vStop(), 2500); } };
+    r.onerror = (ev) => { if (V !== s || s.r !== r) return; const er = ev.error || '';
+      if (/not-allowed|service-not-allowed/.test(er)) vEnd(false, ['Allow the microphone for this site in the browser settings, then try again.', 'اسمح للمايك للموقع ده من إعدادات المتصفح وجرب تاني.']);
+      else if (er === 'audio-capture' || er === 'network') vEnd(false, ['The microphone is not working right now. Type the command instead.', 'المايك مش شغال دلوقتي. اكتب الأمر بدل كده.']); };
+    r.onend = () => { if (V !== s || s.r !== r) return; s.r = null; if (s.cur) { s.done = vClean(s.done + ' ' + s.cur); s.cur = ''; }
+      if (!s.want) { vEnd(true); return; }
+      if (Date.now() - s.heard > 20000) { vEnd(true, s.done ? null : ['No speech heard. Hold the phone closer and try again.', 'ما سمعتش كلام. قرّب الموبايل وجرب تاني.']); return; }
+      setTimeout(() => { if (V === s && s.want && !s.r) vGo(0); }, AND ? 250 : 80); };
+    r.start();
+  }
+  function vGo(n) { if (!V) return; try { vRun(); } catch (e) { if (V) V.r = null; if (n < 3) setTimeout(() => vGo(n + 1), 300); else vEnd(false, ['The microphone is not working right now. Type the command instead.', 'المايك مش شغال دلوقتي. اكتب الأمر بدل كده.']); } }
+  function vStart(hold) {
+    if (!VSR) { ui.toast(['Voice input is not supported in this browser. Use the keyboard microphone key on your phone, or type.', 'الإدخال الصوتي مش مدعوم في المتصفح ده. استخدم زرار المايك في كيبورد التليفون أو اكتب.'], 'warn', 6000); return; }
+    if (V) return;
+    V = { r: null, want: true, hold: !!hold, done: '', cur: '', heard: Date.now() };
+    input.value = ''; input.placeholder = T(['Listening... it runs when you stop talking', 'بسمعك... هيتنفذ لما تسكت']); mic.classList.add('on');
+    vGo(0);
+  }
+  function vStop() { if (!V) return; const s = V; s.want = false; clearTimeout(s.quiet);
+    if (s.r) { try { s.r.stop(); } catch (e) { vEnd(true); return; } s.safety = setTimeout(() => { if (V === s) vEnd(true); }, 2000); } else vEnd(true); }
+  function voiceBind(btn) {
+    let down = 0, x0 = 0, y0 = 0, wasOn = false, mine = false, moved = false, ht = null;
+    const ok = () => { try { return localStorage.getItem('ellab.micOk') === '1'; } catch (e) { return false; } };
+    btn.style.touchAction = 'none'; btn.style.webkitTouchCallout = 'none'; btn.style.userSelect = 'none';
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (V) vStop(); else vStart(false); } });
+    btn.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button !== 0) return; down = Date.now(); x0 = e.clientX; y0 = e.clientY; moved = false; wasOn = !!V; mine = false;
+      try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+      if (!wasOn && ok()) { mine = true; vStart(false); }
+      ht = setTimeout(() => { if (down && !moved && mine && V) { V.hold = true; clearTimeout(V.quiet); input.placeholder = T(['Listening... let go to run it', 'بسمعك... سيب الزرار علشان يتنفذ']); } }, 450); });
+    btn.addEventListener('pointermove', (e) => { if (down && !moved && Math.hypot(e.clientX - x0, e.clientY - y0) > 14) moved = true; });
+    btn.addEventListener('pointerup', () => { if (!down) return; const held = Date.now() - down, mv = moved; down = 0; clearTimeout(ht);
+      if (wasOn) { vStop(); return; }
+      if (mine) { if (mv && held < 450) vEnd(false); else if (held >= 450) setTimeout(() => vStop(), 600); return; }
+      if (!mv) vStart(false); });
+    btn.addEventListener('pointercancel', () => { if (!down) return; const held = Date.now() - down; down = 0; clearTimeout(ht); if (mine && held < 450) vEnd(false); });
+  }
   A.init = function () {
     const root = $('#pane-assist'); root.innerHTML = '';
     log = h('div', { style: { maxHeight: '38vh', overflow: 'auto', marginBottom: '8px' } });
     input = h('input', { type: 'text', placeholder: T(['Type or speak a command...', 'اكتب أو قول أمر...']), onkeydown: (e) => { if (e.key === 'Enter') { const v = input.value; input.value = ''; A.run(v); } } });
-    const SR = g.SpeechRecognition || g.webkitSpeechRecognition;
-    mic = h('button', { class: 'btn', title: T(['Voice', 'صوت']), text: '🎤', onclick: () => {
-      if (!SR) { ui.toast(['Voice input is not supported in this browser. Use the keyboard microphone key on your phone, or type.', 'الإدخال الصوتي مش مدعوم في المتصفح ده. استخدم زرار المايك في كيبورد التليفون أو اكتب.'], 'warn', 6000); return; }
-      if (recog) { recog.stop(); return; }
-      recog = new SR(); recog.lang = EL.langInfo().sp; recog.interimResults = false; recog.maxAlternatives = 1;
-      recog.onresult = (ev) => { const tx = ev.results[0][0].transcript; input.value = ''; A.run(tx); };
-      recog.onend = () => { recog = null; mic.classList.remove('on'); }; recog.onerror = (ev) => { recog = null; mic.classList.remove('on'); ui.toast(['Voice error: ' + ev.error, 'خطأ في الصوت: ' + ev.error], 'warn'); };
-      try { recog.start(); mic.classList.add('on'); } catch (e) { recog = null; }
-    } });
+    mic = h('button', { class: 'btn micbtn', title: T(['Tap and talk, or press and hold while you talk', 'اضغط واتكلم، أو اضغط مطولًا واتكلم وسيب']), text: '🎤' });
+    voiceBind(mic);
     const chips = h('div', { class: 'row wrap', style: { margin: '6px 0' } });
     const mk = (en, ar, cmd) => chips.appendChild(h('button', { class: 'btn sm', onclick: () => A.run(cmd[EL.lang === 'ar' ? 1 : 0]), text: T([en, ar]) }));
     mk('Check my circuit', 'افحص دايرتي', ['check my circuit', 'افحص الدايرة']); mk('DOL starter', 'ستارت ستوب', ['build dol starter', 'ارسم دايرة ستارت ستوب']); mk('Star delta', 'ستار دلتا', ['build star delta', 'ارسم ستار دلتا']); mk('Add contactor', 'ضيف كونتاكتور', ['add contactor', 'ضيف كونتاكتور']); mk('Help', 'مساعدة', ['help', 'مساعدة']);
