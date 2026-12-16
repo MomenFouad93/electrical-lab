@@ -222,6 +222,7 @@
     const model = h('input', { type: 'text', id: 'aimModel', value: cfg.model || 'claude-sonnet-5-5', class: 'ltr' });
     const save = () => EL.ai.save({ key: key.value.trim(), model: model.value.trim() || 'claude-sonnet-5-5' });
     key.addEventListener('change', save); model.addEventListener('change', save);
+    const noKey = h('div'); box.append(noKey); // the 'add your key first' message sits right above the key box it points to
     box.append(h('details', { class: 'card aim-key', open: openKey || !EL.ai.ready() ? true : null }, h('summary', { text: T(['AI key and model', 'مفتاح وموديل الذكاء الاصطناعي']) + (EL.ai.ready() ? ' ✓' : '') }),
       h('label', { class: 'f', text: 'API key' }), key, h('label', { class: 'f', text: T(['Model', 'الموديل']) }), model,
       h('div', { class: 'row', style: { marginTop: '6px' } }, btn(T(['Save', 'احفظ']), () => { save(); ui.toast(['Saved on this device.', 'اتحفظ على الجهاز ده.'], 'ok'); render(); }, 'sm'))));
@@ -232,7 +233,9 @@
     if (st.err) {
       const ec = h('div', { class: 'card bad aim-err', role: 'alert' }, h('p', { text: st.err }), h('div', { class: 'row wrap' }, btn('↻ ' + T(['Try again', 'جرّب تاني']), () => { save(); run(); }, 'pri', { id: 'aimRetry' })));
       if (st.errRaw) ec.append(h('details', null, h('summary', { text: T(['What the AI answered', 'الذكاء الاصطناعي رد بإيه']) }), h('pre', { class: 'aim-raw', text: st.errRaw.slice(0, 3000) })));
-      box.append(ec);
+      const keyFirst = !EL.ai.ready() && !st.errRaw && st.err === T(['Add your API key first (below).', 'حط مفتاح الـAPI الأول (تحت).']);
+      (keyFirst ? noKey : box).append(ec);
+      requestAnimationFrame(() => ec.scrollIntoView({ block: 'nearest' }));
     }
     const rc = resultCard(); if (rc) { box.append(rc); requestAnimationFrame(() => rc.scrollIntoView({ block: 'nearest' })); }
   }

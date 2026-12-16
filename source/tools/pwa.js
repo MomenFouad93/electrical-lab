@@ -46,7 +46,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.open(CACHE).then((c) => new Promise((res) => {
       let done = false; const fin = (r) => { if (!done && r) { done = true; res(r); } };
       const tm = setTimeout(() => c.match('index.html').then((h) => h && fin(h)), 5000);
-      fetch(req, { cache: 'no-cache' }).then((r) => { if (r && r.ok) { c.put('index.html', r.clone()); clearTimeout(tm); fin(r); } else return c.match('index.html').then((h) => fin(h || r)); })
+      fetch(req, { cache: 'no-store' }).then((r) => { if (r && r.ok) { c.put('index.html', r.clone()); clearTimeout(tm); fin(r); } else return c.match('index.html').then((h) => fin(h || r)); })
         .catch(() => c.match('index.html').then((h) => { clearTimeout(tm); fin(h || Response.error()); }));
     })));
     return;

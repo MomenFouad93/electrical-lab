@@ -21,7 +21,9 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } }
       ok(s.o === 'wide' && !s.compact && !s.over, tag + ' wide ' + JSON.stringify(s));
       await p.evaluate(() => document.querySelector('#prRot').click()); await p.waitForTimeout(250); s = await st();
       ok(s.o === 'tall' && s.compact && !s.over && s.bw <= (name === 'laptop' ? 560 : 400), tag + ' tall ' + JSON.stringify(s));
-      { const y = await p.evaluate(() => [document.querySelector('.pr-board').getBoundingClientRect().top, document.querySelector('.pr-task').getBoundingClientRect().top]); ok(y[0] < y[1], tag + ' tall: board above task panel ' + y); }
+      /* tall: on a phone the board sits above the task panel; on a laptop/tablet the tall board fits the height with the panel beside it */
+      { const y = await p.evaluate(() => { const b = document.querySelector('.pr-board').getBoundingClientRect(), t = document.querySelector('.pr-task').getBoundingClientRect(); return [b.top, t.top, b.right, b.left, t.left, t.right]; });
+        ok(name === 'phone' ? y[0] < y[1] : (y[2] <= y[4] + 1 || y[5] <= y[3] + 1), tag + ' tall: board placed ' + y); }
       await p.reload(); await p.waitForTimeout(400); await p.click('#tabs .tab[data-v=loto]'); await p.waitForTimeout(300);
       s = await st(); ok(s.o === 'tall', tag + ' persists after reload ' + JSON.stringify(s));
       await p.click('.pr-rotfab'); await p.waitForTimeout(250); s = await st(); ok(s.o === 'auto', tag + ' back to auto ' + JSON.stringify(s));

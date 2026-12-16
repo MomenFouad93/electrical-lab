@@ -35,6 +35,7 @@
         h('span', { text: l.n }), sel ? tick() : h('span', { class: 'lcode', text: l.s }));
       menu.appendChild(b);
     }
+    menu.appendChild(h('div', { class: 'lver', dir: 'ltr', 'aria-hidden': 'true', text: 'v' + (EL.BUILD || 'dev') })); // which version this device runs
     document.body.appendChild(menu);
     const r = btn.getBoundingClientRect(), w = menu.offsetWidth, vw = document.documentElement.clientWidth;
     let left = EL.isRtl() ? r.left : r.right - w;

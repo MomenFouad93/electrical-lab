@@ -1,5 +1,5 @@
 /* Electrical training lab: offline cache. The page is loaded network-first so every open with internet gets the newest version. */
-const CACHE = 'ellab-20261208.1506';
+const CACHE = 'ellab-20261216.1149';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('ellab-') === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -12,7 +12,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.open(CACHE).then((c) => new Promise((res) => {
       let done = false; const fin = (r) => { if (!done && r) { done = true; res(r); } };
       const tm = setTimeout(() => c.match('index.html').then((h) => h && fin(h)), 5000);
-      fetch(req, { cache: 'no-cache' }).then((r) => { if (r && r.ok) { c.put('index.html', r.clone()); clearTimeout(tm); fin(r); } else return c.match('index.html').then((h) => fin(h || r)); })
+      fetch(req, { cache: 'no-store' }).then((r) => { if (r && r.ok) { c.put('index.html', r.clone()); clearTimeout(tm); fin(r); } else return c.match('index.html').then((h) => fin(h || r)); })
         .catch(() => c.match('index.html').then((h) => { clearTimeout(tm); fin(h || Response.error()); }));
     })));
     return;

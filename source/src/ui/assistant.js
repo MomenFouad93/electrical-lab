@@ -480,16 +480,20 @@
     mic = h('button', { class: 'btn micbtn', title: T(['Tap and talk, or press and hold while you talk', 'اضغط واتكلم، أو اضغط مطولًا واتكلم وسيب']), text: '🎤' });
     voiceBind(mic);
     const chips = h('div', { class: 'row wrap', style: { margin: '6px 0' } });
-    const mk = (en, ar, cmd) => chips.appendChild(h('button', { class: 'btn sm', onclick: () => A.run(cmd[EL.lang === 'ar' ? 1 : 0]), text: T([en, ar]) }));
+    const relang = []; // [element, property, [English, Arabic]]: re-texted when the language changes
+    const mk = (en, ar, cmd) => { const b = chips.appendChild(h('button', { class: 'btn sm', onclick: () => A.run(cmd[EL.lang === 'ar' ? 1 : 0]), text: T([en, ar]) })); relang.push([b, 'textContent', [en, ar]]); };
     mk('Check my circuit', 'افحص دايرتي', ['check my circuit', 'افحص الدايرة']); mk('DOL starter', 'ستارت ستوب', ['build dol starter', 'ارسم دايرة ستارت ستوب']); mk('Star delta', 'ستار دلتا', ['build star delta', 'ارسم ستار دلتا']); mk('Add contactor', 'ضيف كونتاكتور', ['add contactor', 'ضيف كونتاكتور']); mk('Help', 'مساعدة', ['help', 'مساعدة']);
     misEl = h('div'); chEl = h('div'); logEl = h('div');
-    root.append(h('h3', { text: T(['Assistant', 'المساعد']) }), log, h('div', { class: 'row' }, input, mic), chips,
-      h('details', { open: true }, h('summary', { style: { cursor: 'pointer', fontWeight: '700', margin: '10px 0' }, text: T(['Missions', 'مهام']) }), misEl),
-      h('details', {}, h('summary', { style: { cursor: 'pointer', fontWeight: '700', margin: '10px 0' }, text: T(['Fault finding practice', 'تدريب على إيجاد الأعطال']) }), chEl),
-      h('details', {}, h('summary', { style: { cursor: 'pointer', fontWeight: '700', margin: '10px 0' }, text: T(['Event log', 'سجل الأحداث']) }), logEl));
+    const tx = (el, prop, pr) => { relang.push([el, prop, pr]); el[prop] = T(pr); return el; };
+    const sum = (pr) => tx(h('summary', { style: { cursor: 'pointer', fontWeight: '700', margin: '10px 0' } }), 'textContent', pr);
+    tx(mic, 'title', ['Tap and talk, or press and hold while you talk', 'اضغط واتكلم، أو اضغط مطولًا واتكلم وسيب']);
+    root.append(tx(h('h3'), 'textContent', ['Assistant', 'المساعد']), log, h('div', { class: 'row' }, input, mic), chips,
+      h('details', { open: true }, sum(['Missions', 'مهام']), misEl),
+      h('details', {}, sum(['Fault finding practice', 'تدريب على إيجاد الأعطال']), chEl),
+      h('details', {}, sum(['Event log', 'سجل الأحداث']), logEl));
     ui.onLog = () => { logEl.innerHTML = ''; ui.logs.slice(-25).reverse().forEach((l) => logEl.appendChild(h('div', { class: 'kv' }, h('span', { text: l.m })))); };
     renderMissions(); renderChal();
     say([{ l: '', t: ['Hi. Ask me to build a circuit, check it, or explain why something is not working. Voice works on browsers that support it.', 'أهلًا. اطلب مني أبني دايرة أو أفحصها أو أشرح ليه حاجة مش شغالة. الصوت بيشتغل على المتصفحات اللي بتدعمه.'] }]);
-    ui.onRefresh(() => { input.placeholder = T(['Type or speak a command...', 'اكتب أو قول أمر...']); renderMissions(); renderChal(); });
+    ui.onRefresh(() => { input.placeholder = T(['Type or speak a command...', 'اكتب أو قول أمر...']); for (const [el, prop, pr] of relang) el[prop] = T(pr); renderMissions(); renderChal(); });
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -8,8 +8,15 @@
   const OK = 'ellab.loto.orient';
   PR.orient = 'auto'; try { const o = localStorage.getItem(OK); if (o === 'wide' || o === 'tall') PR.orient = o; } catch (e) {}
   PR.setOrient = (o) => { PR.orient = o; try { localStorage.setItem(OK, o); } catch (e) {} };
-  PR.isPortrait = () => PR.orient === 'tall' ? true : PR.orient === 'wide' ? false : typeof window !== 'undefined' && (window.innerWidth <= 820 || window.innerHeight <= 500 || (window.innerHeight > window.innerWidth && window.innerWidth < 1000)); // phones in either orientation
-  if (typeof window !== 'undefined') window.addEventListener('resize', () => { const b = document.querySelector('.pr-board'); if (b && b.isConnected && PR.isPortrait() !== PR.portrait && EL.loto && EL.loto.render) EL.loto.render(); });
+  PR.isPortrait = () => PR.orient === 'tall' ? true : PR.orient === 'wide' ? false : typeof window !== 'undefined' && (window.innerWidth <= 820 || window.innerHeight <= 500 || (window.innerHeight > window.innerWidth && window.innerWidth < 1100)); // phones in either orientation, tablets in portrait (iPad Pro 12.9 too)
+  /* rotation / window resize: re-lay the board once the size has settled (iOS reports the new size late, so check again shortly after) */
+  if (typeof window !== 'undefined') {
+    let tm = [];
+    const relay = () => { const b = document.querySelector('.pr-board'); if (!b || !b.isConnected || !b.offsetParent || PR.isPortrait() === PR.portrait || !EL.loto || !EL.loto.render) return; PR.endDrag && PR.endDrag(); EL.loto.render(); };
+    const soon = () => { tm.forEach(clearTimeout); tm = [setTimeout(relay, 120), setTimeout(relay, 450)]; };
+    window.addEventListener('resize', soon); window.addEventListener('orientationchange', soon);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', soon);
+  }
   const pair = (a, b) => [a, b];
 
   /* ---------- point names and roles ---------- */
@@ -435,11 +442,12 @@
       const b = h('button', { class: 'pr-k' + (PR.tool === k ? ' on' : ''), title: k === 'key' ? '' : T(L.dev(k).name), 'data-k': k }, h('span', { html: iconOf(k, sz) }), h('small', { text: nameOf(k) }));
       let st = null, ghost = null, noClick = 0;
       const stop = () => { if (ghost) { ghost.remove(); ghost = null; } st = null; };
+      b.addEventListener('pointerdown', () => { PR.endDrag = () => { stop(); document.querySelectorAll('.pr-ghost').forEach((x) => x.remove()); }; });
       b.addEventListener('pointerdown', (e) => { st = { x: e.clientX, y: e.clientY, id: e.pointerId, drag: false }; });
       b.addEventListener('pointermove', (e) => {
         if (!st || st.id !== e.pointerId) return;
         const dx = e.clientX - st.x, dy = e.clientY - st.y;
-        if (!st.drag && Math.hypot(dx, dy) > 10 && (Math.abs(dy) > Math.abs(dx) || e.pointerType !== 'touch')) {
+        if (!st.drag && Math.hypot(dx, dy) > 10 && (Math.abs(dy) > Math.abs(dx) || e.pointerType !== 'touch' || !b.closest('.pr-drow') || getComputedStyle(b.closest('.pr-dock')).display === 'none')) {
           st.drag = true; try { b.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
           ghost = h('div', { class: 'pr-ghost', html: iconOf(k, 46) }); document.body.appendChild(ghost);
         }
