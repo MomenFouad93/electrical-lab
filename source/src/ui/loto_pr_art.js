@@ -51,9 +51,9 @@
     }
     const rz = `<path d="M${(cx + Math.sin(0.4 * Math.PI) * (r - 3)).toFixed(1)} ${(cy - Math.cos(0.4 * Math.PI) * (r - 3)).toFixed(1)} A${r - 3} ${r - 3} 0 0 1 ${(cx + Math.sin(0.75 * Math.PI) * (r - 3)).toFixed(1)} ${(cy - Math.cos(0.75 * Math.PI) * (r - 3)).toFixed(1)}" fill="none" stroke="#d9342b" stroke-width="3" opacity=".0"/>`;
     return `<g><circle cx="${cx}" cy="${cy}" r="${r + 5}" fill="#8d96a6" stroke="#333" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fbfbf5" stroke="#222" stroke-width="1.5"/>${t}${rz}` +
-      `<text x="${cx}" y="${cy + r * 0.52}" font-size="${(r * 0.42).toFixed(1)}" text-anchor="middle" fill="#444" font-weight="700">bar</text>` +
+      `<text x="${cx}" y="${cy + r * 0.66}" font-size="${(r * 0.4).toFixed(1)}" text-anchor="middle" fill="#444" font-weight="700">bar</text>` +
       `<g id="${id}n" transform="rotate(-135 ${cx} ${cy})"><path d="M${cx - 2.5} ${cy + 4} L${cx} ${cy - r + 7} L${cx + 2.5} ${cy + 4} Z" fill="#c62828"/></g><circle cx="${cx}" cy="${cy}" r="3.5" fill="#222"/></g>` +
-      `<text id="${id}t" x="${cx}" y="${cy + r + 20}" font-size="14" text-anchor="middle" fill="#111" font-weight="700">0.0</text>`;
+      `<text id="${id}t" x="${cx + r + 9}" y="${cy + 5}" font-size="14" text-anchor="start" fill="#111" font-weight="800" stroke="#fff6cc" stroke-width="3" paint-order="stroke">0.0</text>`;
   };
   /* ball valve on a horizontal pipe, red lever; open = lever along the pipe, closed = across */
   const ball = (id, cx, cy, rot) => `<g${rot ? ` transform="rotate(${rot} ${cx} ${cy})"` : ''}><rect x="${cx - 24}" y="${cy - 10}" width="48" height="20" rx="3" fill="#b8c0cf" stroke="#333" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="14" fill="#d8dde8" stroke="#333" stroke-width="2"/><g id="${id}l" transform="rotate(0 ${cx} ${cy})"><rect x="${cx - 4}" y="${cy - 5}" width="46" height="10" rx="5" fill="#d9342b" stroke="#601510" stroke-width="1.5"/><rect x="${cx + 34}" y="${cy - 7}" width="10" height="14" rx="4" fill="#b8231b" stroke="#601510"/></g><circle cx="${cx}" cy="${cy}" r="5" fill="#333"/></g>`;
@@ -98,13 +98,13 @@
     s += `<rect x="140" y="332" width="128" height="116" rx="8" fill="#f5c518" stroke="#111" stroke-width="3"/><circle cx="204" cy="390" r="40" fill="#e9b400" stroke="#111" stroke-width="2"/>` +
       `<text x="204" y="350" font-size="16" font-weight="800" text-anchor="middle" fill="#111">0</text><text x="252" y="396" font-size="16" font-weight="800" text-anchor="middle" fill="#111">I</text>` +
       `<g id="q1k" transform="rotate(0 204 390)"><rect x="196" y="352" width="16" height="48" rx="6" fill="#d9342b" stroke="#601510" stroke-width="2"/><circle cx="204" cy="390" r="12" fill="#b8231b" stroke="#601510" stroke-width="2"/></g>` +
-      `<g fill="#444"><circle cx="176" cy="338" r="3.5"/><circle cx="204" cy="338" r="3.5"/><circle cx="232" cy="338" r="3.5"/><circle cx="176" cy="442" r="3.5"/><circle cx="204" cy="442" r="3.5"/><circle cx="232" cy="442" r="3.5"/></g>`;
+      `<g fill="#444"><circle cx="156" cy="344" r="3.5"/><circle cx="252" cy="344" r="3.5"/><circle cx="156" cy="436" r="3.5"/><circle cx="252" cy="436" r="3.5"/></g>`;
     /* built-in multi-lock hasp beside the handle */
     s += `<rect x="276" y="352" width="44" height="64" rx="5" fill="#d9342b" stroke="#222" stroke-width="2"/><g fill="#222"><circle cx="298" cy="364" r="5"/><circle cx="298" cy="384" r="5"/><circle cx="298" cy="404" r="5"/></g>`;
-    s += dot('ldQ1a', 236, 322) + dot('ldQ1b', 236, 460);
-    s += `<text x="204" y="486" font-size="13" text-anchor="middle" fill="#111" font-weight="800">Q1 ISOLATOR</text>`;
+    s += dot('ldQ1a', 236, 322) + dot('ldQ1b', 246, 460);
+    s += `<text x="186" y="488" font-size="13" text-anchor="middle" fill="#111" font-weight="800">Q1 ISOLATOR</text>`;
     /* motor */
-    s += `<path id="wM" d="M204 470 V510 H178 V528" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<path id="wM" d="M246 468 V506 H178 V528" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round"/>`;
     s += `<rect x="120" y="528" width="150" height="70" rx="16" fill="url(#tealg)" stroke="#12525f" stroke-width="3"/><g stroke="#12525f" stroke-width="2" opacity=".6">${Array.from({ length: 8 }, (_, i) => `<line x1="${136 + i * 16}" y1="532" x2="${136 + i * 16}" y2="594"/>`).join('')}</g><rect x="158" y="512" width="40" height="18" rx="3" fill="#2a97ad" stroke="#12525f" stroke-width="2"/>` +
       `<rect x="270" y="556" width="26" height="14" fill="#9aa3b5" stroke="#333" stroke-width="2"/><g class="spin" id="fanM"><circle cx="318" cy="563" r="24" fill="#cfd5e3" stroke="#333" stroke-width="2"/><path d="M318 541 v44 M296 563 h44 M302 547 l32 32 M334 547 l-32 32" stroke="#555" stroke-width="3"/><circle cx="318" cy="563" r="5" fill="#333"/></g>`;
     s += `<text x="204" y="618" font-size="14" text-anchor="middle" fill="#111" font-weight="800">M1 MOTOR</text>`;
@@ -122,7 +122,7 @@
     s += pbtn('pb3', 400, 379, 20) + pbtn('pb4', 480, 379, 20) + pbtn('pb5', 560, 379, 20, true) + pbtn('pb6', 640, 379, 20);
     s += `<g>${tag(368, 420, 64, 'CYL OUT', 11)}${tag(448, 420, 64, 'CYL IN', 11)}${tag(528, 420, 64, 'E-STOP', 11)}${tag(608, 420, 64, 'RESET', 11)}</g>`;
     s += lamp('lmpCyl', 716, 379, 9, '#3a2f12') + lamp('lmpEst', 776, 379, 9, '#3a1512');
-    s += `<g font-size="10" fill="#111" text-anchor="middle" font-weight="800"><text x="716" y="408">CYL</text><text x="776" y="408">E-STOP</text></g>`;
+    s += `<g font-size="10" fill="#111" text-anchor="middle" font-weight="800"><text x="716" y="402">CYL</text><text x="776" y="402">E-STOP</text></g>`;
     /* breaker panel with clear cover */
     s += `<rect x="350" y="446" width="470" height="244" rx="10" fill="#27303f" stroke="#111" stroke-width="3"/><rect x="358" y="478" width="454" height="12" fill="#9aa3b5"/><rect x="358" y="598" width="454" height="10" fill="#9aa3b5"/>`;
     const mccb = (id, x, nm) => `<rect x="${x}" y="456" width="100" height="136" rx="6" fill="#3a4354" stroke="#111" stroke-width="2.5"/><rect x="${x + 14}" y="466" width="72" height="62" rx="4" fill="#171c26"/><g id="${id}h"><rect x="${x + 34}" y="470" width="32" height="26" rx="4" fill="#e9edf5" stroke="#111" stroke-width="2"/></g><text id="${id}s" x="${x + 50}" y="548" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">OFF</text><text x="${x + 50}" y="576" font-size="12" text-anchor="middle" fill="#bcc5d6">MCCB 63 A</text>` + tag(x + 4, 600, 92, nm, 11);
@@ -150,7 +150,7 @@
     s += `<text x="592" y="944" font-size="13" font-weight="800" text-anchor="middle" fill="#111">FRL</text>`;
     /* dump valve */
     s += ball('dmp', 656, 948, 90) + `<g id="dmpf" opacity="0"><circle cx="656" cy="982" r="5" fill="#cfe9ff"/><circle cx="644" cy="990" r="4" fill="#cfe9ff"/><circle cx="668" cy="992" r="4" fill="#cfe9ff"/><circle cx="656" cy="1000" r="3" fill="#cfe9ff"/></g>`;
-    s += `<text id="dmps" x="690" y="962" font-size="11" font-weight="800" fill="#111">CLOSED</text><text x="690" y="978" font-size="12" font-weight="800" fill="#111">DUMP VALVE</text>`;
+    s += `<text id="dmps" x="710" y="966" font-size="11" font-weight="800" fill="#111">CLOSED</text><text x="710" y="982" font-size="12" font-weight="800" fill="#111">DUMP VALVE</text>`;
     /* cylinder: rod first so it hides inside the body when retracted */
     s += `<g id="cyR"><rect x="740" y="884" width="60" height="12" fill="#c9ced9" stroke="#333" stroke-width="2"/><rect x="798" y="874" width="14" height="32" rx="3" fill="#e9b400" stroke="#333" stroke-width="2"/></g>` +
       `<rect x="680" y="866" width="84" height="48" rx="6" fill="url(#metal)" stroke="#333" stroke-width="3"/><rect x="676" y="862" width="10" height="56" rx="3" fill="#555"/><rect x="758" y="862" width="10" height="56" rx="3" fill="#555"/><text x="722" y="896" font-size="12" font-weight="800" text-anchor="middle" fill="#222">CYL</text>`;
@@ -173,7 +173,7 @@
     s += ball('w1', 240, 1100) + `<text id="w1s" x="226" y="1134" font-size="11" font-weight="800" fill="#111">OPEN</text><text x="226" y="1150" font-size="12" font-weight="800" fill="#111">SUPPLY VALVE</text>`;
     s += ball('w2', 600, 1250) + `<text id="w2s" x="600" y="1288" font-size="11" font-weight="800" text-anchor="middle" fill="#111">OPEN</text><text x="660" y="1274" font-size="12" font-weight="800" fill="#111">OUTLET VALVE</text>`;
     /* big red gate valve with handwheel */
-    s += `<rect x="776" y="1140" width="32" height="24" rx="3" fill="#b8c0cf" stroke="#333" stroke-width="2"/><rect x="786" y="1118" width="12" height="24" fill="#8f98ab" stroke="#333" stroke-width="2"/><g id="w3w"><circle cx="792" cy="1100" r="26" fill="#d9342b" stroke="#601510" stroke-width="3"/><circle cx="792" cy="1100" r="17" fill="#f2c200" stroke="#601510" stroke-width="2"/><path d="M792 1076 v48 M768 1100 h48 M775 1083 l34 34 M809 1083 l-34 34" stroke="#601510" stroke-width="3"/></g><text id="w3s" x="826" y="1192" font-size="11" font-weight="800" text-anchor="end" fill="#111">CLOSED</text><text x="826" y="1208" font-size="12" font-weight="800" text-anchor="end" fill="#111">DRAIN VALVE</text><g id="w3f" opacity="0"><circle cx="824" cy="1158" r="4" fill="#7fd0ff"/><circle cx="826" cy="1172" r="3" fill="#7fd0ff"/></g>`;
+    s += `<rect x="776" y="1140" width="32" height="24" rx="3" fill="#b8c0cf" stroke="#333" stroke-width="2"/><rect x="786" y="1118" width="12" height="24" fill="#8f98ab" stroke="#333" stroke-width="2"/><g id="w3w"><circle cx="792" cy="1100" r="26" fill="#d9342b" stroke="#601510" stroke-width="3"/><circle cx="792" cy="1100" r="17" fill="#f2c200" stroke="#601510" stroke-width="2"/><path d="M792 1076 v48 M768 1100 h48 M775 1083 l34 34 M809 1083 l-34 34" stroke="#601510" stroke-width="3"/></g><text id="w3s" x="828" y="1192" font-size="11" font-weight="800" text-anchor="end" fill="#111">CLOSED</text><text x="828" y="1208" font-size="11" font-weight="800" text-anchor="end" fill="#111">DRAIN VALVE</text><g id="w3f" opacity="0"><circle cx="824" cy="1158" r="4" fill="#7fd0ff"/><circle cx="826" cy="1172" r="3" fill="#7fd0ff"/></g>`;
 
     /* ===== KIT RAIL ===== */
     s += `<rect x="66" y="1320" width="768" height="126" rx="8" fill="none" stroke="#111" stroke-width="3"/>${tab(66, 1320, 140, 'LOTO KIT')}<rect x="84" y="1368" width="732" height="10" rx="5" fill="#7d8697" stroke="#333" stroke-width="2"/>`;
@@ -188,10 +188,11 @@
     s += `<g transform="${A.SUP}">`;
     s += `<rect x="930" y="96" width="140" height="84" rx="8" fill="#e9ecf1" stroke="#555" stroke-width="3" filter="url(#shd)"/><text x="1000" y="128" font-size="15" font-weight="800" text-anchor="middle" fill="#222">SUPPLY</text><text x="1000" y="150" font-size="12" text-anchor="middle" fill="#555">wall outlet box</text><path d="M946 160 h108" stroke="#c62828" stroke-width="4"/><circle cx="950" cy="180" r="4" fill="#444"/><circle cx="1050" cy="180" r="4" fill="#444"/>`;
     s += `<path d="M960 270 q0 -14 0 -22" stroke="#444" stroke-width="3"/><path d="M1040 270 q0 -14 0 -22" stroke="#444" stroke-width="3"/><path d="M946 262 h28 M1026 262 h28" stroke="#555" stroke-width="5" stroke-linecap="round"/>`;
-    s += `<g id="plugLabs" font-size="12" font-weight="800" text-anchor="middle" fill="#222"><text x="960" y="392">1-PH 230 V</text><text x="1040" y="392">3-PH 400 V</text></g></g>`;
+    s += `</g>`;
     s += `<g pointer-events="none"><path id="cabB" d="M${H.plugB[0]} ${H.top} V${H.plugB[1] - 30}" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/><path id="cabBi" d="M${H.plugB[0]} ${H.top} V${H.plugB[1] - 30}" fill="none" stroke="#2a6fe0" stroke-width="7" stroke-linecap="round"/>`;
     s += `<path id="cabR" d="M${H.plugR[0]} ${H.top} V${H.plugR[1] - 30}" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/><path id="cabRi" d="M${H.plugR[0]} ${H.top} V${H.plugR[1] - 30}" fill="none" stroke="#e03a2e" stroke-width="7" stroke-linecap="round"/></g>`;
     s += plug('plugB', '#2a6fe0', '#143e86', [[-12, 7], [12, 7], [0, -10]]) + plug('plugR', '#e03a2e', '#7d1a12', [[-14, 10], [14, 10], [-8, -10], [8, -10]]);
+    s += `<g transform="${A.SUP}"><g id="plugLabs" font-size="12" font-weight="800" text-anchor="middle" fill="#222" stroke="#e9ecf1" stroke-width="3" paint-order="stroke" pointer-events="none"><text id="plabB" x="960" y="392">1-PH 230 V</text><text id="plabR" x="1040" y="392">3-PH 400 V</text></g></g>`;
     s += `<g transform="${A.PPE}">`;
     /* PPE poster */
     s += `<g filter="url(#shd)"><rect x="910" y="560" width="170" height="210" rx="10" fill="#1d5fc6" stroke="#fff" stroke-width="4"/></g><text x="995" y="592" font-size="18" font-weight="900" text-anchor="middle" fill="#fff">WEAR PPE</text>`;

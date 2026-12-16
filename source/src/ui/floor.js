@@ -87,6 +87,7 @@
     const cabT = T(st.cables ? ['Site cables: on', 'كابلات الموقع: ظاهرة'] : ['Site cables: off', 'كابلات الموقع: مخفية']);
     cab.textContent = phone ? '🔌' : '🔌 ' + cabT; cab.title = cabT; cab.classList.toggle('on', st.cables);
     iob.textContent = phone ? '▦' : '▦ ' + T(['PLC I/O', 'مداخل ومخارج الـPLC']); iob.title = T(['PLC I/O', 'مداخل ومخارج الـPLC']); iob.classList.toggle('on', st.io);
+    split.title = T(['Drag to share the screen between the process and the panel', 'اسحب عشان تقسم الشاشة بين العملية واللوحة']); // follows a language switch
     const dcb = chip.querySelector('.fl-doc'); if (dcb) { dcb.textContent = phone ? '📄' : '📄 ' + T(['Documents', 'المستندات']); dcb.title = T(['Documents', 'المستندات']); }
     let s = '';
     if (st.cables) {

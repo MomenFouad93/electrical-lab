@@ -331,6 +331,7 @@
       pg.setAttribute('transform', `translate(${px} ${py}) scale(${on ? 1.12 : 1})`);
       const dpath = on ? (A.portrait ? `M${hx} ${top} C ${hx} ${top + 90}, ${sx} -90, ${sx} 22` : `M${hx} ${top} C ${hx} ${top - 34}, ${sx + 140} ${top - 34}, ${sx + 40} ${sy - 30} S ${sx} ${sy - 10} ${sx} ${sy}`) : `M${hx} ${top} V${py - 12}`; // phones: the cable goes behind the board, not over it
       set('cab' + key.slice(-1), 'd', dpath); set('cab' + key.slice(-1) + 'i', 'd', dpath);
+      const lab = $(svg, 'plab' + key.slice(-1)); if (lab) lab.style.display = on ? 'none' : ''; // the wall label names the hanging plug; the board socket has its own label
     };
     place('plugB', A.HOME.plugB[0], 420, 262); place('plugR', A.HOME.plugR[0], 560, 262);
     lamp('lmpL1', d.red, '#39e46f'); lamp('lmpL2', d.red, '#39e46f'); lamp('lmpL3', d.red, '#39e46f'); lamp('lmpN', d.blue, '#39e46f');
