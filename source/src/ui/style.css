@@ -416,7 +416,7 @@ table.t td.n{font-family:var(--mono);text-align:end;white-space:nowrap}
 .pr-cap{min-height:44px;margin-bottom:6px;padding-right:44px}.pr-boardcol{position:relative}.pr-rotfab{position:absolute;top:2px;right:2px;width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);background:var(--panel,#161c2b);color:#00d4ff;font-size:20px;line-height:1;cursor:pointer;z-index:6}
 .pr-info,.pr-demo{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;line-height:1.35;font-size:13px}
 .pr-demo{background:#2f6b3a;border-color:#4a9a58;font-weight:700;font-size:15px}
-.pr-board{margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--edge);background:#cfd5de;max-width:calc((100vh - 200px) * 0.7333);max-width:calc((100dvh - 200px) * 0.7333)}
+.pr-board{margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--edge);background:#cfd5de;max-width:calc((100vh - 200px - var(--suite-h,0px)) * 0.7333);max-width:calc((100dvh - 200px - var(--suite-h,0px)) * 0.7333)}
 .prsvg{direction:ltr;display:block;width:100%;height:auto;aspect-ratio:1100/1500;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .pr-k{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .pr-ghost{position:fixed;z-index:999;pointer-events:none;width:56px;height:56px;border-radius:12px;background:#ffffffe6;box-shadow:0 6px 18px #0007;display:grid;place-items:center;border:2px solid #00d4ff}
@@ -616,7 +616,7 @@ table.t td.n{font-family:var(--mono);text-align:end;white-space:nowrap}
 /* tall board on a tablet in portrait (or Tall chosen on a laptop): the board fits the screen height, controls and kit beside it (no bottom dock) */
 @media (min-width:640px) and (min-height:700px){
 .pr-wrap.compact,.pr-wrap.compact.forcetall{max-width:none;grid-template-columns:auto minmax(240px,1fr);grid-template-areas:"b t" "b s";grid-template-rows:auto 1fr;column-gap:14px}
-.pr-wrap.compact .pr-boardcol{width:340px;width:min(clamp(340px,calc((100vh - 190px) * .4809),640px),calc(100vw - 300px));width:min(clamp(340px,calc((100dvh - 190px) * .4809),640px),calc(100vw - 300px))}
+.pr-wrap.compact .pr-boardcol{width:340px;width:min(clamp(340px,calc((100vh - 190px - var(--suite-h,0px)) * .4809),640px),calc(100vw - 300px));width:min(clamp(340px,calc((100dvh - 190px - var(--suite-h,0px)) * .4809),640px),calc(100vw - 300px))}
 .pr-wrap.compact .pr-board{margin:0;border-radius:12px;border:1px solid var(--edge)}
 .pr-wrap.compact .pr-dock{display:none}
 .pr-wrap.compact .pr-side .pr-hand{display:block}.pr-wrap.compact .pr-side .pr-kit{display:grid}.pr-wrap.compact .pr-side h4:first-of-type{display:block}

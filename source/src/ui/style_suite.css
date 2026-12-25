@@ -1,0 +1,10 @@
+/* Cairo Digital Plant suite bar (src/vendor/suite-bar.js) sits above the lab header as the first flex row of the body.
+   Language and version live in the bar now: the lab's own language button and name are hidden (code kept for ellab.lang). */
+#suite-bar{flex:0 0 auto}
+#btnLang{display:none}
+.top .brand{display:none}
+/* overlays start under the bar, so nothing hides behind it */
+.modal{top:var(--suite-h,0px)}
+.modal .box{max-height:min(88vh,calc(100vh - var(--suite-h,0px) - 28px));max-height:min(88dvh,calc(100dvh - var(--suite-h,0px) - 28px))}
+@media (max-width:600px){.modal .box.scl-box{max-height:min(94vh,calc(100vh - var(--suite-h,0px) - 12px));max-height:min(94dvh,calc(100dvh - var(--suite-h,0px) - 12px))}}
+.lmenu{max-height:calc(100vh - 80px - var(--suite-h,0px))}

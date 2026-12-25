@@ -8,7 +8,7 @@
   "orientation": "any",
   "description": "Electrical bench, process plant and PLC ladder projects, LOTO practice board, PCB repair and inspection trainer.",
   "background_color": "#0c1423",
-  "theme_color": "#0c1423",
+  "theme_color": "#242269",
   "icons": [
     {
       "src": "icons/icon-192.png",

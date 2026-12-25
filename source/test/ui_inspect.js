@@ -7,7 +7,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message + ' ' + (e.stack || '').split('\n')[1]));
   await p.goto('file:///home/claude/lab/dist/electrical-lab.html'); await p.waitForTimeout(800);
-  if (mode === 'ar') await p.click('#btnLang');
+  if (mode === 'ar') await p.evaluate(() => EL.ui.setLang('ar'));
   await p.click('#tabs .tab[data-v=inspect]'); await p.waitForTimeout(400);
   const S = (n) => p.screenshot({ path: `/tmp/claude-0/shots/ins_${mode}_${n}.png` });
   await S('1grid');

@@ -6,10 +6,9 @@ const { ok, sleep } = Q;
   const langs = await p.evaluate(() => EL.langs.map((l) => l.c + (l.rtl ? '(rtl)' : '')));
   console.log('     languages:', langs.join(' '));
   const pick = async (code) => {
-    await p.click('#btnLang'); await sleep(200);
-    const items = await p.$$eval('.lmenu button', (a) => a.length);
-    const idx = await p.evaluate((c) => EL.langs.findIndex((l) => l.c === c), code);
-    await (await p.$$('.lmenu button'))[idx].click(); await sleep(500);
+    await p.click('#suite-bar .lb'); await sleep(200); // the suite bar is the one language menu (open shadow root)
+    const items = await p.$$eval('#suite-bar .menu button', (a) => a.length);
+    await p.click(`#suite-bar .menu button[data-l="${code}"]`); await sleep(500);
     return items;
   };
   const english = /\b(Network|Download to PLC|Symbols|Check program|Process check|Add a unit|Ready projects|What to try|Open the panel|Save the bench|Properties and links|Live values|Contacts and compare|Coils and boxes|Watch table|Why is it OFF)\b/g;

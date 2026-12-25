@@ -28,7 +28,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), html);
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   name: 'Electrical & Mechanical Lab', short_name: 'E&M Lab', id: './', start_url: './', scope: './', display: 'standalone', orientation: 'any',
   description: 'Electrical bench, process plant and PLC ladder projects, LOTO practice board, PCB repair and inspection trainer.',
-  background_color: '#0c1423', theme_color: '#0c1423',
+  background_color: '#0c1423', theme_color: '#242269',
   icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
 }, null, 2));
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ build: BUILD, note: NOTE }));

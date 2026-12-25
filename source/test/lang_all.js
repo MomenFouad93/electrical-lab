@@ -8,11 +8,11 @@ const LANGS = ['en','ar','fr','pt','zh','ru','pl','hu','es'];
     p.on('pageerror', (e) => errs.push(name + ' PAGEERR ' + e.message));
     await p.goto('file:///home/claude/lab/dist/electrical-lab.html'); await p.waitForTimeout(500);
     for (const L of LANGS) {
-      await p.click('#btnLang'); await p.waitForTimeout(150);
-      const items = await p.$$eval('.lmenu button', (bs) => bs.length);
-      await p.click('.lmenu button[lang="' + ({ en:'en', ar:'ar', fr:'fr', pt:'pt-BR', zh:'zh-CN', ru:'ru', pl:'pl', hu:'hu', es:'es' }[L]) + '"]');
+      await p.click('#suite-bar .lb'); await p.waitForTimeout(150);
+      const items = await p.$$eval('#suite-bar .menu button', (bs) => bs.length);
+      await p.click('#suite-bar .menu button[data-l="' + L + '"]');
       await p.waitForTimeout(250);
-      const st = await p.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, ls: localStorage.getItem('ellab.lang'), cur: EL.lang, btn: document.querySelector('#btnLang .lc').textContent }));
+      const st = await p.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, ls: localStorage.getItem('ellab.lang'), cur: EL.lang, btn: document.getElementById('suite-bar').shadowRoot.querySelector('.lc').textContent }));
       const tabsTxt = await p.$$eval('#tabs .tab', (t) => t.map((x) => x.textContent.trim()).join(' | '));
       const ovf = await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
       out.push(`${name} ${L} items=${items} html.lang=${st.lang} dir=${st.dir} ls=${st.ls} btn=${st.btn} ovf=${ovf} :: ${tabsTxt}`);

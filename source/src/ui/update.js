@@ -10,7 +10,7 @@
   const idle = () => {
     const a = document.activeElement;
     if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return false;
-    if (document.querySelector('.modal, .lmenu')) return false;
+    if (document.querySelector('.modal, .lmenu') || (ui.suiteMenuOpen && ui.suiteMenuOpen())) return false;
     return Date.now() - lastInput > 90000;
   };
   const GUARD = 'ellab.updTry'; // sessionStorage: one automatic reload per new build, so a stale server never loops
