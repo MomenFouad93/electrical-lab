@@ -155,3 +155,4 @@ html[data-theme=dark] .hx-box:focus-visible{outline-color:#fff}
 /* long languages: the hint never runs over the pipe */
 .hx-home.ph .hx-tip{max-width:41%;line-height:1.15}
 .hx-home.ph .b-safe .hx-tx small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.hx-home.ph.low .b-safe .hx-tx small{display:none}
+.st-open{width:100%;justify-content:center;margin-top:10px;min-height:46px}

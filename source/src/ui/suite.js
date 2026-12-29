@@ -7,7 +7,7 @@
   if (g.innerWidth <= 480) for (const l of EL.langs) if (l.c !== 'zh') app[l.c] = l.c === 'ar' ? 'هاب الهندسة' : 'E&M Hub'; // the full name is cut on phones
   g.SUITE = {
     app,
-    version: () => EL.BUILD || 'dev',
+    version: () => '', // the number moved to the settings; its place in the bar holds the M.F mark (ui/sign.js)
     langs: EL.langs.map((l) => l.c),
     getLang: () => EL.lang || 'en',
     setLang: (c) => ui.setLang(c),

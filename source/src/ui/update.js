@@ -25,14 +25,14 @@
     bar(v); // stays until the user taps it, or until the app is opened again while idle
   }
   function check(force) {
-    if (!web()) return;
+    if (!web()) return Promise.resolve('off');
     const now = Date.now();
-    if (!force && now - lastCheck < 60000) return;
+    if (!force && now - lastCheck < 60000) return Promise.resolve('same');
     lastCheck = now;
-    fetch('version.json?t=' + now, { cache: 'no-store' })
+    return fetch('version.json?t=' + now, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((v) => { if (v && typeof v.build === 'string' && v.build !== EL.BUILD && v.build > EL.BUILD) newer(v); })
-      .catch(() => {});
+      .then((v) => { if (v && typeof v.build === 'string' && v.build !== EL.BUILD && v.build > EL.BUILD) { newer(v); return 'new'; } return v && v.build ? 'same' : 'off'; })
+      .catch(() => 'off');
   }
   function bar(v) {
     if (shown && document.querySelector('.upd-bar')) return;

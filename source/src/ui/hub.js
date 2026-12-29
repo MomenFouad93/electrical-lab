@@ -98,9 +98,8 @@
     const page = h('div', { class: 'hx hx-home' + (first ? ' hx-new' : '') + (last ? ' hx-last' : '') }, top, h('div', { class: 'hx-boxes' }, BOXES.map(([k, t, d]) => h('button', { class: 'hx-box b-' + k, type: 'button', 'data-box': k, onclick: (e) => openFrom(k, e.currentTarget) }, h('span', { class: 'hx-bob' }, h('span', { class: 'hx-in' }, h('span', { class: 'hx-pic', html: EL.hubArt[k]() }), h('span', { class: 'hx-tx' }, h('b', { text: T(t) }), h('small', { text: T(d) }))))))));
     root.append(page);
     const foot = h('div', { class: 'hx-foot' }, h('button', { class: 'btn', id: 'hbRec', onclick: () => EL.record.open(), text: T(['My record', 'سجلي']) }), h('button', { class: 'btn', onclick: () => EL.go('guide'), text: T(['Guide', 'الدليل']) }));
-    const th = h('button', { class: 'btn', id: 'hbTheme' }), lab = () => { th.textContent = EL.theme.get() === 'dark' ? '☀ ' + T(['Light', 'فاتح']) : '☾ ' + T(['Dark', 'داكن']); }; th.addEventListener('click', () => { EL.theme.set(EL.theme.get() === 'dark' ? 'light' : 'dark'); lab(); }); lab(); foot.append(th);
-    const start = HB.startOn(); foot.append(h('label', { class: 'hb-start' }, h('span', { text: T(['Open the app on', 'افتح التطبيق على']) }), h('select', { id: 'hbStart', onchange: (e) => { try { localStorage.setItem('ellab.start', e.target.value); } catch (x) {} } }, [['hub', ['Home', 'الرئيسية']], ['bench', ['My bench', 'المعمل بتاعي']]].map(([v, n]) => h('option', { value: v, selected: start === v ? true : null, text: T(n) })))));
-    foot.append(EL.sign.line()); page.append(foot); fit();
+    foot.append(h('button', { class: 'btn', id: 'hbSet', onclick: () => ui.settings(), text: '⚙ ' + T(['Settings', 'الإعدادات']) }));
+    page.append(foot); fit();
   }
   /* the home screen measures the room it has and shares it out, so that the welcome panel and all five boxes are seen at once:
      4 + 1 on a wide screen, 2 + 2 + 1 on a phone or an upright tablet, 5 in a row on a phone on its side. Very small screens scroll. */
@@ -190,6 +189,6 @@
 
   /* ---------- all sections menu (phones: the tab row is longer than the screen) ---------- */
   ui.sections = function () {
-    const m = ui.modal([h('h3', { text: T(['All sections', 'كل الأقسام']) }), h('div', { class: 'hb-menu' }, ui.$$('#tabs .tab').map((t) => h('button', { class: 'btn' + (t.classList.contains('on') ? ' on' : ''), 'data-v': t.dataset.v, onclick: () => { m.remove(); if (t.dataset.v === 'hub') { st.box = null; st.tool = null; st.branch = null; st.case = null; } ui.show(t.dataset.v); }, text: t.textContent }))), EL.sign.line()]);
+    const m = ui.modal([h('h3', { text: T(['All sections', 'كل الأقسام']) }), h('div', { class: 'hb-menu' }, ui.$$('#tabs .tab').map((t) => h('button', { class: 'btn' + (t.classList.contains('on') ? ' on' : ''), 'data-v': t.dataset.v, onclick: () => { m.remove(); if (t.dataset.v === 'hub') { st.box = null; st.tool = null; st.branch = null; st.case = null; } ui.show(t.dataset.v); }, text: t.textContent }))), h('button', { class: 'btn st-open', id: 'mnSet', onclick: () => { m.remove(); ui.settings(); }, text: '⚙ ' + T(['Settings', 'الإعدادات']) })]);
   };
 })(typeof window !== 'undefined' ? window : globalThis);

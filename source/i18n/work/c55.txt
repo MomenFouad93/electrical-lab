@@ -1,17 +1,44 @@
 #7460
-Conçu et développé par Momen Fouad
-Projetado e desenvolvido por Momen Fouad
-由 Momen Fouad 设计和开发
-Дизайн и разработка: Momen Fouad
-Projekt i wykonanie: Momen Fouad
-Tervezte és fejlesztette: Momen Fouad
-Diseñado y desarrollado por Momen Fouad
+Apparence
+Aparência
+外观
+Оформление
+Wygląd
+Megjelenés
+Apariencia
 
 #7461
-© 2026 Momen Fouad. Tous droits réservés.
-© 2026 Momen Fouad. Todos os direitos reservados.
-© 2026 Momen Fouad。保留所有权利。
-© 2026 Momen Fouad. Все права защищены.
-© 2026 Momen Fouad. Wszelkie prawa zastrzeżone.
-© 2026 Momen Fouad. Minden jog fenntartva.
-© 2026 Momen Fouad. Todos los derechos reservados.
+Version
+Versão
+版本
+Версия
+Wersja
+Verzió
+Versión
+
+#7462
+Rechercher une mise à jour
+Procurar atualização
+检查更新
+Проверить обновления
+Sprawdź aktualizacje
+Frissítés keresése
+Buscar actualizaciones
+
+#7463
+Vous avez la dernière version.
+Você tem a versão mais recente.
+已是最新版本。
+У вас последняя версия.
+Masz najnowszą wersję.
+A legújabb verziót használja.
+Tiene la última versión.
+
+#7464
+Vérification impossible. Connectez-vous à Internet et réessayez.
+Não foi possível verificar. Conecte-se à internet e tente de novo.
+无法检查。请连接网络后重试。
+Не удалось проверить. Подключитесь к интернету и повторите.
+Nie udało się sprawdzić. Połącz się z internetem i spróbuj ponownie.
+Nem sikerült ellenőrizni. Csatlakozzon az internethez, és próbálja újra.
+No se pudo comprobar. Conéctese a internet e inténtelo de nuevo.

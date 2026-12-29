@@ -1,8 +1,14 @@
-.sg-mark{position:fixed;width:58px;height:21px;color:#fff;opacity:.92;pointer-events:none;z-index:2147483001}
+/* the end of the top bar is kept free for the mark, where the version number used to be (the number is in the settings) */
+#suite-bar{box-sizing:border-box;padding-right:calc(66px + env(safe-area-inset-right,0px));background:linear-gradient(#F55B41,#F55B41) bottom/100% 3px no-repeat,#242269}
+[dir=rtl] #suite-bar{padding-right:0;padding-left:calc(66px + env(safe-area-inset-left,0px))}
+.sg-mark{position:fixed;width:58px;height:21px;top:calc((var(--suite-h,40px) - 3px + env(safe-area-inset-top,0px)) / 2 - 10.5px);right:calc(12px + env(safe-area-inset-right,0px));color:#fff;opacity:.94;pointer-events:none;z-index:2147483001}
+[dir=rtl] .sg-mark{right:auto;left:calc(12px + env(safe-area-inset-left,0px))}
 .sg-mark svg,.sg-mini svg{display:block;width:100%;height:100%;overflow:visible}
-.sg-line{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;margin:0;color:var(--mute);font-size:12.5px;line-height:1.5}
-.sg-mini{flex:0 0 46px;height:17px;color:var(--ink)}
-.hx-foot .sg-line{flex:1 0 100%}.hb-menu+.sg-line{margin-top:14px}#guideRoot .sg-line,.sg-line.end{margin:22px 0 6px}
+.st-modal h3{min-height:34px}.st-row{clear:both;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid var(--edge);font-size:15px}
+.st-row select{min-height:40px;min-width:150px;max-width:60%;font-size:16px;background:var(--panel2);border:1px solid var(--edge2);border-radius:8px;padding:6px 8px}
+#stCheck{margin-top:14px;min-height:42px}.st-msg{margin:8px 0 0;min-height:1.4em;color:var(--mute);font-size:14px}
+.sg-line{display:flex;gap:14px;align-items:center;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--edge);color:var(--mute);font-size:13px;line-height:1.55;text-align:left}
+.sg-line p{margin:0}.sg-line p span{display:block}.sg-mini{flex:0 0 62px;height:22px;color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){.sg-mark path{stroke-dasharray:100;animation:sgDraw .7s ease-out both}.sg-mark path:nth-child(2){animation-delay:.6s}.sg-mark path:nth-child(3){animation-delay:1.1s;animation-duration:.35s}.sg-mark path:nth-child(4){animation-delay:1.4s;animation-duration:.3s}.sg-mark circle{animation:sgDot .2s .55s both}}
 @keyframes sgDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes sgDot{from{opacity:0}}
