@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywRqA6uPV6o9ChLz3HdoMWp2AW+5wRz2r7eu+5ypEg0='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.anthropic.com https://commons.wikimedia.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tRIz8VSX7wiV70VU4KjE0NTq2gJnhM8uOrm5xEX8lMA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.anthropic.com https://commons.wikimedia.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -1351,7 +1351,7 @@ svg.aim-pv{height:220px}
 @keyframes sgDot{from{opacity:0}}
 @media print{.sg-mark{display:none}}
 
-/* Cairo Digital Plant suite bar (src/vendor/suite-bar.js) sits above the lab header as the first flex row of the body.
+/* The top bar (src/ui/topbar.js) sits above the lab header as the first flex row of the body.
    Language and version live in the bar now: the lab's own language button and name are hidden (code kept for ellab.lang). */
 #suite-bar{flex:0 0 auto;line-height:1.45}
 #btnLang{display:none}
@@ -1406,7 +1406,7 @@ svg.aim-pv{height:220px}
 .np-note{margin-top:6px}
 .wsz select,.wcard select{unicode-bidi:plaintext}
 
-/* Light theme (Servier colours). The working surfaces (bench, plant, line, ladder, 3D, photos) keep their dark board, like a drawing on a dark table. */
+/* Light theme. The working surfaces (bench, plant, line, ladder, 3D, photos) keep their dark board, like a drawing on a dark table. */
 html[data-theme=light]{--bg:#eef2f9;--bg2:#f8fafd;--panel:#ffffff;--panel2:#eef2fa;--edge:#d5deee;--edge2:#b4c1da;--ink:#242269;--mute:#535e84;--dim:#6b769a;--accent:#dd4227;--gold:#8f6a00;--green:#4c8420;--cyan:#0f7f9b;--red:#c8321f;color-scheme:light}
 html[data-theme=light] :is(.cvhost,#ladHost,.ld-stage,.ins-photo,.pl-cyc,.xp-box,.phase-ask,.wsz,.fl-io,.m-tray,.m-stage,.toast,.scl-code,.aim-pv,.upd-bar,.pj-hero,.pj-thumb,.fp,.m-th,.fold-h,.pr-stage,.prsvg,.pl-empty,.ld-net,.wcard,.fl-chips,.gp-ic){--bg:#0c1423;--bg2:#101a2d;--panel:#141f33;--panel2:#192640;--edge:#25344f;--edge2:#344665;--ink:#e7edf8;--mute:#8c9bb8;--dim:#5d6c8a;--accent:#F55B41;--gold:#FDC300;--green:#91C361;--cyan:#47BFD9;--red:#e5483b;color:var(--ink);color-scheme:dark}
 html[data-theme=light] :is(.btn.on,.btn.pri,.btn.ok,.btn.bad,.pwr.on,.pwr.off,.pill.ok,.pill.bad,.pill.warn,.pill.info,.pr-demo){color:#fff}
@@ -1563,7 +1563,7 @@ html[data-theme=light] .gp-ic{background:#141f33;border-radius:7px}
   <section class="view" id="v-guide"><div class="scroll"><div class="wrapc guide" id="guideRoot"></div></div></section>
 </main>
 <div class="gtoasts" id="appToasts"></div>
-<script>window.EL = window.EL || {}; window.EL.BUILD = "20261229.2049";
+<script>window.EL = window.EL || {}; window.EL.BUILD = "20261229.2058";
 /* src/core.js */
 /* Core: namespace, language helper, circuit solver (complex MNA, per island, DC + AC superposition) */
 (function (g) {
@@ -34587,8 +34587,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* src/ui/suite.js */
-/* Cairo Digital Plant suite bar (src/vendor/suite-bar.js, same file in every site app): the one place for language and version.
-   Wired to the lab's own language system (EL.lang / ui.setLang, key ellab.lang) and build stamp (EL.BUILD = version.json "build"). */
+/* Settings of the top bar (ui/topbar.js): app name, languages (EL.lang / ui.setLang, key ellab.lang) and what a tap on the name does. */
 (function (g) {
   const EL = g.EL, ui = EL.ui;
   const app = {};
@@ -34600,8 +34599,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
     langs: EL.langs.map((l) => l.c),
     getLang: () => EL.lang || 'en',
     setLang: (c) => ui.setLang(c),
-    /* the offline single file (company laptop) opens the live portal */
-    home: g.location && g.location.protocol === 'file:' ? 'https://momenfouad93.github.io/Work-Log2/plant/' : '/Work-Log2/plant/',
+    home: () => { if (EL.hub) EL.hub.home(); },
   };
   /* is the bar's language menu open? (the update check waits while it is) */
   ui.suiteMenuOpen = () => { try { const s = g.SuiteBar && g.SuiteBar.el; return !!(s && s.shadowRoot && s.shadowRoot.querySelector('.menu.on')); } catch (e) { return false; } };
@@ -35510,25 +35508,16 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 
-/* src/vendor/suite-bar.js */
-/* Cairo Digital Plant – suite bar (shared look for every site app).
-   Same file in every app. Configure BEFORE this script runs (or call SuiteBar.init later):
-     window.SUITE = {
-       app: "My Work Log",                 // app name shown in the bar (string or {en,fr,ar,...})
-       version: "wl-v21",                  // string, or a function returning the version string
-       langs: ["en","fr","ar"],            // languages this app supports (codes below); omit to hide the button
-       getLang: () => "en",                // current app language code
-       setLang: code => {},                // switch the app language (the app's own function)
-       home: "/Work-Log2/plant/"           // portal link (default below)
-     };
+/* src/ui/topbar.js */
+/* Top bar: app mark and name (tap = home screen) and the language menu.
+   Configured by window.SUITE (ui/suite.js): app, langs, getLang, setLang, home (function), version (optional string).
    The bar lives in a shadow root, so app CSS never changes it and it never changes the app.
-   Height is exposed as the CSS variable --suite-h on <html> (use it to offset fixed/100vh layouts). */
+   Height is exposed as the CSS variable --suite-h on <html> (use it to offset fixed / 100vh layouts). */
 (function () {
   "use strict";
   if (window.SuiteBar && window.SuiteBar.el) return;
   var NAMES = { en: "English", fr: "Français", ar: "العربية", es: "Español", pt: "Português (BR)", ru: "Русский", zh: "中文", pl: "Polski", hu: "Magyar", it: "Italiano", de: "Deutsch" };
-  var HOME_T = { en: "Cairo Digital Plant", fr: "Cairo Digital Plant", ar: "مصنع القاهرة الرقمي", es: "Planta digital El Cairo", pt: "Planta digital do Cairo", ru: "Цифровой завод Каир", zh: "开罗数字工厂", pl: "Cyfrowy zakład Kair", hu: "Kairói digitális gyár" };
-  var BACK_T = { en: "All apps", fr: "Toutes les applis", ar: "كل التطبيقات", es: "Todas las apps", pt: "Todos os apps", ru: "Все приложения", zh: "全部应用", pl: "Wszystkie aplikacje", hu: "Összes alkalmazás" };
+  var HOME_T = { en: "Home", fr: "Accueil", ar: "الرئيسية", es: "Inicio", pt: "Início", ru: "Главная", zh: "首页", pl: "Start", hu: "Kezdőlap" };
   var LANG_T = { en: "Language", fr: "Langue", ar: "اللغة", es: "Idioma", pt: "Idioma", ru: "Язык", zh: "语言", pl: "Język", hu: "Nyelv" };
   var H = 40;
 
@@ -35542,13 +35531,10 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
   var CSS = ":host{all:initial;display:block;position:relative;z-index:2147483000;font-family:'Century Gothic','TeX Gyre Adventor','URW Gothic',Futura,'Segoe UI',Arial,sans-serif}" +
     ".bar{box-sizing:border-box;height:" + H + "px;padding:0 12px;padding-top:env(safe-area-inset-top,0);height:calc(" + H + "px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;background:#242269;color:#fff;border-bottom:3px solid #F55B41;font-size:14px;line-height:1}" +
     "a,button{font:inherit;color:inherit}" +
-    ".home{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0;padding:6px 8px;margin:0 -8px;border-radius:8px}" +
+    ".home{border:0;background:none;cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0;padding:6px 8px;margin:0 -8px;border-radius:8px}" +
     ".home:hover,.home:focus-visible{background:rgba(255,255,255,.12);outline:none}" +
-    ".mark{flex:none;width:18px;height:18px}" +
-    ".brand{font-weight:700;letter-spacing:.14em;font-size:12px}" +
-    ".plant{opacity:.85;white-space:nowrap}" +
-    ".sep{opacity:.45}" +
-    ".app{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}" +
+    ".mark{flex:none;width:22px;height:22px}" +
+    ".app{font-weight:700;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}" +
     ".sp{flex:1}" +
     ".lang{position:relative}" +
     ".lb{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 10px;cursor:pointer;min-height:28px}" +
@@ -35559,21 +35545,20 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
     ".menu button:hover,.menu button:focus-visible{background:#F1F3FA;outline:none}" +
     ".menu button[aria-checked=true]{font-weight:700;color:#C8412B}" +
     ".ver{font-size:12px;opacity:.8;white-space:nowrap;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 8px}" +
-    "@media(max-width:640px){.plant,.sep.s1{display:none}.brand{display:none}.ver{font-size:11px;padding:3px 6px}}" +
+    "@media(max-width:640px){.ver{font-size:11px;padding:3px 6px}}" +
     "@media(max-width:380px){.lc{display:none}}" +
     "@media print{:host{display:none}}";
 
-  var MARK = '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g fill="#F55B41"><path d="M12 1l2.2 6.2L20.5 5l-2.2 6.3L24 12l-5.7.7 2.2 6.3-6.3-2.2L12 23l-2.2-6.2L3.5 19l2.2-6.3L0 12l5.7-.7L3.5 5l6.3 2.2z"/></g><circle cx="12" cy="12" r="3.2" fill="#242269"/></svg>';
+  /* own mark: a gear with a lightning bolt, mechanical and electrical */
+  var MARK = '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff"><rect x="10.4" y="0.9" width="3.2" height="4.4" rx=".8" transform="rotate(0 12 12)"/><rect x="10.4" y="0.9" width="3.2" height="4.4" rx=".8" transform="rotate(45 12 12)"/><rect x="10.4" y="0.9" width="3.2" height="4.4" rx=".8" transform="rotate(90 12 12)"/><rect x="10.4" y="0.9" width="3.2" height="4.4" rx=".8" transform="rotate(135 12 12)"/><rect x="10.4" y="0.9" width="3.2" height="4.4" rx=".8" transform="rotate(180 12 12)"/><rect x="10.4" y="0.9" width="3.2" height="4.4" rx=".8" transform="rotate(225 12 12)"/><rect x="10.4" y="0.9" width="3.2" height="4.4" rx=".8" transform="rotate(270 12 12)"/><rect x="10.4" y="0.9" width="3.2" height="4.4" rx=".8" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="8.3"/></g><path d="M13.4 5.6L7.9 13.1h3.5l-.9 5.3 5.6-7.6h-3.6z" fill="#F2A900" stroke="#242269" stroke-width=".7" stroke-linejoin="round"/></svg>';
 
   var host, root, menuOpen = false;
   function render() {
     if (!root) return;
     var c = cfg(), langs = (c.langs || []).filter(function (l) { return NAMES[l]; }), cur = lang(), v = ver();
     root.innerHTML = "<style>" + CSS + "</style>" +
-      '<nav class="bar" dir="' + (rtl() ? "rtl" : "ltr") + '" aria-label="' + esc(tr(HOME_T)) + '">' +
-      '<a class="home" href="' + esc(c.home || "/Work-Log2/plant/") + '" title="' + esc(tr(BACK_T)) + '" aria-label="' + esc(tr(BACK_T) + " – " + tr(HOME_T)) + '">' + MARK +
-      '<span class="brand">SERVIER</span><span class="plant">' + esc(tr(HOME_T)) + "</span></a>" +
-      '<span class="sep s1">|</span><span class="app">' + esc(txt(c.app)) + "</span><span class=\"sp\"></span>" +
+      '<nav class="bar" dir="' + (rtl() ? "rtl" : "ltr") + '" aria-label="' + esc(txt(c.app)) + '">' +
+      '<button class="home" type="button" title="' + esc(tr(HOME_T)) + '" aria-label="' + esc(txt(c.app) + ", " + tr(HOME_T)) + '">' + MARK + '<span class="app">' + esc(txt(c.app)) + "</span></button><span class=\"sp\"></span>" +
       (langs.length > 1 ? '<div class="lang"><button class="lb" type="button" aria-haspopup="menu" aria-expanded="' + menuOpen + '" title="' + esc(tr(LANG_T)) + '">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>' +
         '<span class="lc">' + esc(cur.toUpperCase()) + "</span></button>" +
@@ -35582,6 +35567,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
         }).join("") + "</div></div>" : "") +
       (v ? '<span class="ver" title="Version">' + esc(String(v)) + "</span>" : "") +
       "</nav>";
+    root.querySelector(".home").addEventListener("click", function () { if (typeof cfg().home === "function") cfg().home(); });
     var lb = root.querySelector(".lb");
     if (lb) lb.addEventListener("click", function (e) { e.stopPropagation(); menuOpen = !menuOpen; render(); if (menuOpen) { var f = root.querySelector('.menu [aria-checked="true"]') || root.querySelector(".menu button"); if (f) f.focus(); } });
     Array.prototype.forEach.call(root.querySelectorAll(".menu button"), function (b) {

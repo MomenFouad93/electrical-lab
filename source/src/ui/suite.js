@@ -1,5 +1,4 @@
-/* Cairo Digital Plant suite bar (src/vendor/suite-bar.js, same file in every site app): the one place for language and version.
-   Wired to the lab's own language system (EL.lang / ui.setLang, key ellab.lang) and build stamp (EL.BUILD = version.json "build"). */
+/* Settings of the top bar (ui/topbar.js): app name, languages (EL.lang / ui.setLang, key ellab.lang) and what a tap on the name does. */
 (function (g) {
   const EL = g.EL, ui = EL.ui;
   const app = {};
@@ -11,8 +10,7 @@
     langs: EL.langs.map((l) => l.c),
     getLang: () => EL.lang || 'en',
     setLang: (c) => ui.setLang(c),
-    /* the offline single file (company laptop) opens the live portal */
-    home: g.location && g.location.protocol === 'file:' ? 'https://momenfouad93.github.io/Work-Log2/plant/' : '/Work-Log2/plant/',
+    home: () => { if (EL.hub) EL.hub.home(); },
   };
   /* is the bar's language menu open? (the update check waits while it is) */
   ui.suiteMenuOpen = () => { try { const s = g.SuiteBar && g.SuiteBar.el; return !!(s && s.shadowRoot && s.shadowRoot.querySelector('.menu.on')); } catch (e) { return false; } };
