@@ -25,6 +25,7 @@
     if (v === 'projects' && EL.projects && EL.projects.onShow) EL.projects.onShow();
     if (v === 'prog' && ui.ladder) ui.ladder.onShow();
     try { localStorage.setItem('ellab.view', v); } catch (e) {}
+    if (EL.nav) EL.nav.sync();
   };
   function loop(t) {
     try { if (view === 'bench' || view === 'pcb' || view === 'prog') EL.bench.frame(t); if (view === 'prog' && ui.ladder) ui.ladder.frame(); } catch (e) { console.error(e); if (!loop.err) { loop.err = 1; ui.toast('Error: ' + e.message, 'bad', 9000); } }
@@ -54,6 +55,7 @@
     if (EL.guide) EL.guide.init();
     if (EL.learnUI) EL.learnUI.init();
     if (EL.hub) { EL.hub.init(); if (EL.hub.startOn() === 'hub') ui.show('hub'); }
+    if (EL.nav) EL.nav.init();
     if (ui.diag) {
       ui.diag.attach('bench', EL.bench.ed, $('#pane-diag'), () => EL.bench.openPane('diag'));
       if (EL.pcb && EL.pcb.ed) ui.diag.attach('pcb', EL.pcb.ed, $('#ppane-diag'), () => { EL.pcb.pane('diag'); if (window.innerWidth <= 900 && !$('#pside').classList.contains('open')) EL.pcb.sheet('side'); });

@@ -62,24 +62,24 @@
   HB.home = () => HB.open(null);
   HB.state = () => st;
   function modeSeg(b) { return h('div', { class: 'hb-modes', role: 'tablist' }, MODES.filter(([k]) => !b || HB.list(b, k).length).map(([k, n, d]) => h('button', { class: st.mode === k ? 'on' : '', role: 'tab', 'aria-selected': String(st.mode === k), 'data-mode': k, onclick: () => { st.mode = k; save(); HB.render(); } }, h('b', { text: T(n) }), h('small', { text: T(d) })))); }
-  HB.render = function () {
+  HB.render = function () { draw(); if (EL.nav) EL.nav.sync(); };
+  function draw() {
     if (!root) return; root.innerHTML = ''; const top = root.parentElement;
     if (st.case) { EL.cases.render(root, st.case); top.scrollTop = 0; return; }
     if (st.branch) { branch(st.branch); top.scrollTop = 0; return; }
     const p = LN.load(), last = p.last && LN.map[p.last.id];
-    root.append(h('div', { class: 'hb-head' }, h('h1', { text: T(['Lab Hub', 'لاب هاب']) }), h('p', { text: T(['Choose how you want to work, then the room.', 'اختار عايز تشتغل إزاي، وبعدين اختار الأوضة.']) })), modeSeg());
+    root.append(h('div', { class: 'hb-head' }, h('h1', { text: T(['Lab Hub', 'لاب هاب']) }), h('p', { text: T(['Choose how you want to work, then the room.', 'اختار عايز تشتغل إزاي، وبعدين اختار الأوضة.']) }),
+      h('div', { class: 'hb-me' }, last ? h('button', { class: 'btn pri', id: 'hbLast', onclick: () => EL.learnUI.open(last.id, p.last.tab), text: T(['Continue: ', 'كمّل: ']) + T(last.t) }) : null, h('button', { class: 'btn', id: 'hbRec', onclick: () => EL.record.open(), text: T(['My record', 'سجلي']) }))), modeSeg());
     const plant = h('div', { class: 'hb-plant' });
     for (const [id, arts] of ROOMS) { const b = LN.branches.find((x) => x.id === id), n = HB.list(id, st.mode).length; if (!n) continue;
       const pic = arts.filter((a) => LN.art[a]); plant.append(h('button', { class: 'hb-room r-' + id, 'data-b': id, onclick: () => HB.open(id) }, h('span', { class: 'hb-scene', html: pic.map((a) => LN.artSvg(a, { on: false })).join('') }), h('span', { class: 'hb-name' }, h('b', { text: T(b.t) }), h('small', { text: T(b.d) })), h('em', { text: String(n) }))); }
     root.append(h('div', { class: 'hb-bld' }, h('div', { class: 'hb-roof', 'aria-hidden': 'true' }), plant, h('div', { class: 'hb-ground', 'aria-hidden': 'true' })));
     const foot = h('div', { class: 'hb-foot' });
-    if (last) foot.append(h('button', { class: 'btn pri', id: 'hbLast', onclick: () => EL.learnUI.open(last.id, p.last.tab), text: T(['Continue: ', 'كمّل: ']) + T(last.t) }));
     foot.append(h('button', { class: 'btn', onclick: () => EL.go('bench'), text: T(['My bench', 'المعمل بتاعي']) }), h('button', { class: 'btn', onclick: () => EL.go('projects'), text: T(['My projects', 'مشاريعي']) }));
-    if (EL.record) foot.append(h('button', { class: 'btn', id: 'hbRec', onclick: () => EL.record.open(), text: T(['My record', 'سجلي']) }));
     const th = h('button', { class: 'btn', id: 'hbTheme' }), lab = () => { th.textContent = EL.theme.get() === 'dark' ? '☀ ' + T(['Light', 'فاتح']) : '☾ ' + T(['Dark', 'داكن']); }; th.addEventListener('click', () => { EL.theme.set(EL.theme.get() === 'dark' ? 'light' : 'dark'); lab(); }); lab(); foot.append(th);
     const start = HB.startOn(); foot.append(h('label', { class: 'hb-start' }, h('span', { text: T(['Open the app on', 'افتح التطبيق على']) }), h('select', { id: 'hbStart', onchange: (e) => { try { localStorage.setItem('ellab.start', e.target.value); } catch (x) {} } }, [['hub', ['Lab Hub', 'لاب هاب']], ['bench', ['My bench', 'المعمل بتاعي']]].map(([v, n]) => h('option', { value: v, selected: start === v ? true : null, text: T(n) })))));
     root.append(foot);
-  };
+  }
   HB.startOn = () => { try { return localStorage.getItem('ellab.start') === 'bench' ? 'bench' : 'hub'; } catch (e) { return 'hub'; } };
   function branch(id) {
     const b = LN.branches.find((x) => x.id === id); if (!b) { st.branch = null; HB.render(); return; }

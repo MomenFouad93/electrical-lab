@@ -1,6 +1,6 @@
 /* Light theme (Servier colours). The working surfaces (bench, plant, line, ladder, 3D, photos) keep their dark board, like a drawing on a dark table. */
 html[data-theme=light]{--bg:#eef2f9;--bg2:#f8fafd;--panel:#ffffff;--panel2:#eef2fa;--edge:#d5deee;--edge2:#b4c1da;--ink:#242269;--mute:#535e84;--dim:#6b769a;--accent:#dd4227;--gold:#8f6a00;--green:#4c8420;--cyan:#0f7f9b;--red:#c8321f;color-scheme:light}
-html[data-theme=light] :is(.cvhost,#ladHost,.ld-stage,.ins-photo,.pl-cyc,.xp-box,.phase-ask,.wsz,.fl-io,.m-tray,.m-stage,.toast,.scl-code,.aim-pv,.upd-bar,.pj-hero,.pj-thumb,.fp,.m-th,.fold-h,.pr-stage,.prsvg,.pl-empty,.ld-net,.wcard){--bg:#0c1423;--bg2:#101a2d;--panel:#141f33;--panel2:#192640;--edge:#25344f;--edge2:#344665;--ink:#e7edf8;--mute:#8c9bb8;--dim:#5d6c8a;--accent:#F55B41;--gold:#FDC300;--green:#91C361;--cyan:#47BFD9;--red:#e5483b;color:var(--ink);color-scheme:dark}
+html[data-theme=light] :is(.cvhost,#ladHost,.ld-stage,.ins-photo,.pl-cyc,.xp-box,.phase-ask,.wsz,.fl-io,.m-tray,.m-stage,.toast,.scl-code,.aim-pv,.upd-bar,.pj-hero,.pj-thumb,.fp,.m-th,.fold-h,.pr-stage,.prsvg,.pl-empty,.ld-net,.wcard,.fl-chips,.gp-ic){--bg:#0c1423;--bg2:#101a2d;--panel:#141f33;--panel2:#192640;--edge:#25344f;--edge2:#344665;--ink:#e7edf8;--mute:#8c9bb8;--dim:#5d6c8a;--accent:#F55B41;--gold:#FDC300;--green:#91C361;--cyan:#47BFD9;--red:#e5483b;color:var(--ink);color-scheme:dark}
 html[data-theme=light] :is(.btn.on,.btn.pri,.btn.ok,.btn.bad,.pwr.on,.pwr.off,.pill.ok,.pill.bad,.pill.warn,.pill.info,.pr-demo){color:#fff}
 html[data-theme=light] :is(.msg.me){background:#dfe7f6}
 html[data-theme=light] :is(.dg-stale,.dg-safe,.dg-warnbox,.ld-note,.aim-priv){background:#fff4cf;border-color:#d9b23a;color:#5f4700}
@@ -24,3 +24,5 @@ html[data-theme=light] .top{box-shadow:0 1px 0 var(--edge)}
 html[data-theme=light] .ln-node>rect{fill:#fff}html[data-theme=light] .ln-node.cur>rect{fill:#fdf1ee}
 html[data-theme=light] .ln-pipe .pc{stroke:#fff}
 html[data-theme=light] .hb-ground{background:#8fa0c2}
+html[data-theme=light] .pj-eng{background:#d9f1f7;color:#0b5f75}
+html[data-theme=light] .gp-ic{background:#141f33;border-radius:7px}

@@ -302,7 +302,7 @@
     left.appendChild(log);
     // selected point panel
     left.appendChild(pointPanel(R));
-    left.appendChild(reviewCard(R));
+    if (!R.exam) left.appendChild(reviewCard(R)); // the review tells the next step: training only
     grid.appendChild(left);
     // steps accordion
     const acc = h('div', {});
@@ -341,7 +341,7 @@
     card.appendChild(h('div', { class: 'row' }, h('span', { html: D.icon(t.icon, 44) }), h('div', { class: 'grow' }, h('b', { text: T(p.name) }), h('div', { class: 'mute', text: T(t.name) + (LO.mode === 'learn' ? (t.integral ? T([' - has a padlock hole', ' - فيه فتحة قفل']) : t.iso ? T([' - needs a lockout device', ' - محتاج جهاز لوتو']) : T([' - control device, not isolation', ' - جهاز تحكم، مش عزل'])) : '') }))));
     if (p.note && LO.mode === 'learn') card.appendChild(h('p', { class: 'mute', text: T(p.note) }));
     const inside = EL.lotoBoard && EL.lotoDet && EL.lotoDet.byType[p.type];
-    if (inside) card.appendChild(h('div', { class: 'row wrap', style: { margin: '6px 0 0' } }, h('button', { class: 'btn sm', onclick: () => EL.lotoBoard.openDetail(inside), text: '🔍 ' + T(['Look inside this device', 'شوف جوه الجهاز ده']) })));
+    if (inside && !R.exam) card.appendChild(h('div', { class: 'row wrap', style: { margin: '6px 0 0' } }, h('button', { class: 'btn sm', onclick: () => EL.lotoBoard.openDetail(inside), text: '🔍 ' + T(['Look inside this device', 'شوف جوه الجهاز ده']) })));
     const ol = opLabel[p.type] || [['Operate', 'شغّل'], ['Restore', 'رجّع']];
     card.appendChild(h('div', { class: 'row wrap', style: { margin: '8px 0' } }, h('button', { class: 'btn' + (st.on ? '' : ' on'), onclick: () => operate(p.id), text: T(st.on ? ol[0] : ol[1]) }), st.locks.length ? h('button', { class: 'btn sm', onclick: () => removeLocks(p.id), text: T(['Remove my locks (undo)', 'شيل أقفالي (تراجع)']) }) : null));
     // device chooser
@@ -388,7 +388,7 @@
     if (!R.sec) { R.sec = Math.max(1, Math.round((Date.now() - R.t0) / 1000)); if (R.exam && EL.record) EL.record.lotoDone(T(R.sc.name), s.total, R.sec); }
     const grade = s.total >= 90 ? ['Safe to work. Well done.', 'آمن للشغل. شغل ممتاز.', 'ok'] : s.total >= 70 ? ['Needs improvement. Review the mistakes.', 'محتاج تحسين. راجع الأخطاء.', 'warn'] : ['Unsafe. This would be a violation on site.', 'مش آمن. ده يعتبر مخالفة في الموقع.', 'bad'];
     const card = h('div', { class: 'card ' + grade[2] }, h('h3', { text: T(['Result: ', 'النتيجة: ']) + s.total + ' / 100' }), h('p', {}, T(['Time: ', 'الزمن: ']), h('b', { class: 'ltr', text: EL.record.mmss(R.sec) })), h('p', { text: T(grade) }));
-    for (const r of s.rows) card.appendChild(h('div', { class: 'kv' }, h('span', {}, T(r.k), h('div', { class: 'mute', style: { fontSize: '12px' }, text: T(r.note) })), h('b', { text: r.got + ' / ' + r.max })));
+    for (const r of s.rows) card.appendChild(h('div', { class: 'kv' }, h('span', {}, T(r.k), h('div', { class: 'mute', style: { fontSize: '12px' }, text: T(r.note) })), h('b', { class: 'ltr', style: { whiteSpace: 'nowrap' }, text: r.got + ' / ' + r.max })));
     if (s.pen) card.appendChild(h('div', { class: 'kv' }, h('span', { text: T(['Penalties for mistakes', 'خصم الأخطاء']) }), h('b', { text: '-' + s.pen })));
     root.appendChild(card);
     if (R.mistakes.length) { const m = h('div', { class: 'card bad' }, h('h3', { text: T(['Mistakes', 'الأخطاء']) })); R.mistakes.forEach((x) => m.appendChild(h('div', { class: 'kv' }, h('span', { text: T(x.text) }), h('b', { text: '-' + x.pen })))); root.appendChild(m); }

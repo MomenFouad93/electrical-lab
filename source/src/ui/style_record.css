@@ -15,5 +15,5 @@
 .cert .prt-page{border:10px solid #242269;border-radius:0;max-width:980px}
 .ct-s{display:flex;justify-content:space-around;gap:20px;margin:52px 0 22px;text-align:center}.ct-s>div{flex:1}.ct-s i{display:block;border-bottom:1.5px solid #242269;height:22px}.ct-s b{display:block;height:22px;border-bottom:1.5px solid #242269}.ct-s span{font-size:13px}
 @media (max-width:600px){.prt{padding:8px}.prt-page{padding:20px 16px}.ct h1{font-size:27px}}
-@media print{body>*:not(.prt){display:none!important}html,body{background:#fff!important;height:auto;overflow:visible}.prt{position:static;padding:0;background:#fff;overflow:visible}.prt-bar{display:none}.prt-page{max-width:none;padding:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:8mm}}
+@media print{body.prting>*:not(.prt){display:none!important}body.prting{background:#fff!important;height:auto;overflow:visible;display:block}.prt{position:static;padding:0;background:#fff;overflow:visible}.prt-bar{display:none}.prt-page{max-width:none;padding:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:8mm}}
 .lo-clock{font-variant-numeric:tabular-nums;min-width:56px;text-align:center}

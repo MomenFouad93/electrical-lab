@@ -351,7 +351,7 @@ table.t td.n{font-family:var(--mono);text-align:end;white-space:nowrap}
 .ld-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
 @media (max-width:860px){.ld-grid{grid-template-columns:1fr}}
 .ld-stage{position:relative;border:1px solid var(--edge2);border-radius:12px;overflow:hidden;background:#0c1424;touch-action:none}
-.ld-svg{display:block;width:100%;height:auto;max-height:62vh;aspect-ratio:420/300;user-select:none;-webkit-user-select:none}
+.ld-stage .ld-svg{display:block;width:100%;height:auto;max-height:62vh;aspect-ratio:420/300;user-select:none;-webkit-user-select:none}
 .ld-zoom{position:absolute;top:6px;inset-inline-end:6px;display:flex;flex-direction:column;gap:4px}
 .ld-zoom .btn{width:34px;height:34px;padding:0;background:rgba(15,24,45,.85)}
 .ld-note{min-height:56px;margin-top:8px;padding:8px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--panel2);font-size:13px}

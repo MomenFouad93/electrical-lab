@@ -567,7 +567,7 @@
         const label = CNAME[t] ? T(CNAME[t]) : t + (OUTNAME[t] ? ' ' + T(OUTNAME[t]) : '');
         if (term && !label.toLowerCase().includes(term) && !t.toLowerCase().includes(term)) continue;
         const it = h('div', { class: 'pit', onclick: () => { LU.insert(t); const m = it.closest('.modal'); if (m) m.remove(); } });
-        it.innerHTML = `<svg viewBox="0 0 100 60">${iconFor(t)}</svg>`;
+        it.innerHTML = `<svg class="gp-ic" viewBox="0 0 100 60">${iconFor(t)}</svg>`;
         it.appendChild(h('span', { text: (CNAME[t] ? T(CNAME[t]) : t + (OUTNAME[t] ? ' ' + T(OUTNAME[t]) : '')) }));
         items.appendChild(it);
       }

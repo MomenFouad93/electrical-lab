@@ -39,7 +39,7 @@
       .filter(([k]) => (k === 'walk' ? t.journey.length : k === 'run' ? t.modes.length || t.sims && t.sims.length : k === 'ref' ? (t.tables || []).length : k === 'test' ? t.quiz.length : t.nodes.length));
     if (!tabs.some((x) => x[0] === st.tab)) st.tab = tabs[0][0];
     put(root, h('div', { class: 'ln-head' },
-      h('button', { class: 'btn', onclick: () => EL.hub.open(t.branch, 'learn'), text: back() + ' ' + T(LN.branches.find((b) => b.id === t.branch).t) }),
+      h('button', { class: 'btn', id: 'lnBack', onclick: () => EL.hub.open(t.branch), text: back() + ' ' + T(LN.branches.find((b) => b.id === t.branch).t) }),
       h('div', { class: 'grow' }, h('h2', { text: T(t.t) }), h('p', { class: 'mute', text: T(t.d) })), dots(t.id)));
     put(root, h('div', { class: 'seg ln-tabs', role: 'tablist' }, tabs.map(([k, n]) => h('button', { class: 'btn' + (st.tab === k ? ' on' : ''), 'data-k': k, role: 'tab', 'aria-selected': String(st.tab === k), onclick: () => { st.tab = k; quiz = null; if (k === 'map') st.item = null; if (k === 'run') st.mode = null; LU.render(); }, text: T(n) }))));
     if (st.tab === 'ref') { renderRef(t); return; }
@@ -69,12 +69,12 @@
       const list = x.v || [[true, ['With', 'فيها']], [false, ['Without', 'من غير']]];
       body.append(h('div', { class: 'ln-opt', 'data-o': x.id }, h('span', { text: T(x.t) }), h('div', { class: 'seg' }, list.map(([v, n]) => h('button', { class: 'btn sm' + (o[x.id] === v ? ' on' : ''), onclick: () => { o[x.id] = v; if (t.fixOpts) t.fixOpts(o, x.id); st.step = 0; st.ms = 0; if (st.item && !t.nodes.some((n) => n.item === st.item && LN.vis(n, o))) st.item = null; const y = root.parentElement.scrollTop; LU.render(); root.parentElement.scrollTop = y; const nt = LN.val(x.note, o); if (nt) ui.toast(nt, 'ok', 6000); }, text: T(n) }))), x.h ? h('small', { class: 'mute', text: T(x.h) }) : null));
     }
-    const d = h('details', { class: 'ln-opts', open: !phone() || LU._optOpen ? true : null }, h('summary', {}, h('b', { text: T(t.optName || ['Choose the configuration', 'اختار التكوين']) }), h('span', { class: 'mute', text: t.opts.map((x) => { const v = o[x.id]; if (!x.v) return v ? T(x.t) : null; const q = x.v.find((q) => q[0] === v); return q ? T(q[1]) : null; }).filter(Boolean).join('، ') })), body);
+    const d = h('details', { class: 'ln-opts', open: !phone() || LU._optOpen ? true : null }, h('summary', {}, h('b', { text: T(t.optName || ['Choose the configuration', 'اختار التكوين']) }), h('span', { class: 'mute', text: t.opts.map((x) => { const v = o[x.id]; if (!x.v) return v ? T(x.t) : null; const q = x.v.find((q) => q[0] === v); return q ? T(q[1]) : null; }).filter(Boolean).join(EL.isRtl() ? '، ' : ', ') })), body);
     d.addEventListener('toggle', () => { LU._optOpen = d.open; }); return d;
   }
 
   /* ---------- map ---------- */
-  function wrap(s, k) { const w = s.split(' '), L = ['']; for (const x of w) { if ((L[L.length - 1] + ' ' + x).trim().length > k && L[L.length - 1]) L.push(x); else L[L.length - 1] = (L[L.length - 1] + ' ' + x).trim(); } if (L.length > 2) { L.length = 2; L[1] = L[1].replace(/.{1}$/, '…'); } return L; }
+  function wrap(s, k) { const w = s.split(' '), L = ['']; for (const x of w) { if ((L[L.length - 1] + ' ' + x).trim().length > k && L[L.length - 1]) L.push(x); else L[L.length - 1] = (L[L.length - 1] + ' ' + x).trim(); } if (L.length > 3) { L.length = 3; L[2] = L[2].replace(/.{1}$/, '…'); } return L; }
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   function drawMap(host, t, o) {
     lay = LN.layout(t, o, phone());
@@ -82,10 +82,10 @@
     let s = `<svg class="ln-svg" viewBox="0 0 ${lay.W} ${lay.H}" style="max-width:${lay.W}px" direction="ltr">`;
     for (const p of lay.pipes) { const c = (LN.media[p.m] || ['#888'])[0], e = p.pts[p.pts.length - 1], q = p.pts[p.pts.length - 2], a = Math.atan2(e[1] - q[1], e[0] - q[0]) * 180 / Math.PI;
       s += `<g class="ln-pipe" data-p="${p.id}"><path d="${p.d}" class="pc"/><path d="${p.d}" class="pm" stroke="${c}"/><path d="${p.d}" class="pf"/><path d="M-13 -8L1 0L-13 8Z" transform="translate(${e[0]} ${e[1]}) rotate(${a})" style="fill:${c}" class="pa"/></g>`; }
-    for (const n of lay.nodes) { const b = lay.pos[n.id], it = t.items[n.item], art = n.art || (it && it.art), nm = T(n.t || it.t), L = wrap(nm, 18);
+    for (const n of lay.nodes) { const b = lay.pos[n.id], it = t.items[n.item], art = n.art || (it && it.art), nm = T(n.t || it.t), L = wrap(nm, 18), N3 = L.length === 3;
       s += `<g class="ln-node" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(nm)}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="12"/>` +
-        LN.artSvg(art, { on: false, lvl: 0.65 }).replace('<svg ', `<svg x="${b.x + 9}" y="${b.y + 9}" width="${b.w - 18}" height="${b.h - 57}" `) +
-        L.map((l, i) => `<text${EL.isRtl() ? ' direction="rtl"' : ''} x="${b.x + b.w / 2}" y="${b.y + b.h - (L.length === 2 ? 26 : 18) + i * 17}">${esc(l)}</text>`).join('') +
+        LN.artSvg(art, { on: false, lvl: 0.65 }).replace('<svg ', `<svg x="${b.x + 9}" y="${b.y + 9}" width="${b.w - 18}" height="${b.h - (N3 ? 66 : 57)}" `) +
+        L.map((l, i) => `<text${EL.isRtl() ? ' direction="rtl"' : ''} x="${b.x + b.w / 2}" y="${b.y + b.h - (N3 ? 37 : L.length === 2 ? 26 : 18) + i * (N3 ? 14.5 : 17)}"${N3 ? ' style="font-size:13.5px"' : ''}>${esc(l)}</text>`).join('') +
         (num[n.id] ? `<g class="nb"><circle cx="${b.x + 15}" cy="${b.y + 15}" r="11"/><text x="${b.x + 15}" y="${b.y + 19.5}">${num[n.id]}</text></g>` : '') +
         `<path class="nk${X.seen[n.item] ? ' on' : ''}" d="M${b.x + b.w - 24} ${b.y + 14}l5 6 9 -10"/></g>`; }
     host.innerHTML = s + '</svg>';
@@ -99,7 +99,7 @@
     for (const q of ui.$$('.ln-node', m)) { const a = !on || on.has(q.dataset.n); q.classList.toggle('off', !a); q.classList.toggle('cur', cur === q.dataset.n); const v = $('.la', q); if (v) v.classList.toggle('run', !!on && a || cur === q.dataset.n); }
     for (const q of ui.$$('.ln-pipe', m)) q.classList.toggle('off', !!pipes && !pipes.has(q.dataset.p));
   }
-  function focusNode(id) { const q = id && $(`#lnMap .ln-node[data-n="${id}"]`); if (!q) return; const r = q.getBoundingClientRect(), sc = root.parentElement, b = sc.getBoundingClientRect(), side = $('#lnSide'), cover = phone() && side ? Math.min(side.getBoundingClientRect().height, b.height * 0.6) : 0, mid = b.top + (b.height - cover) / 2; const calm = g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches; if (r.top < b.top + 8 || r.bottom > b.bottom - cover - 8) sc.scrollBy({ top: r.top + r.height / 2 - mid, behavior: calm ? 'auto' : 'smooth' }); }
+  function focusNode(id) { const q = id && $(`#lnMap .ln-node[data-n="${id}"]`); if (!q) return; const r = q.getBoundingClientRect(), sc = root.parentElement, b = sc.getBoundingClientRect(), side = $('#lnSide'), cover = phone() && side ? Math.min(side.getBoundingClientRect().height, b.height * 0.72) : 0, mid = b.top + (b.height - cover) / 2; const calm = g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches; if (r.top < b.top + 8 || r.bottom > b.bottom - cover - 8) sc.scrollBy({ top: r.top + r.height / 2 - mid, behavior: calm ? 'auto' : 'smooth' }); }
   function side(...a) { const s = $('#lnSide'); s.innerHTML = ''; s.append(...a.flat().filter(Boolean)); s.scrollTop = 0; return s; }
 
   function idle() {
@@ -124,7 +124,7 @@
   }
   const sec = (t, ...a) => h('section', { class: 'ln-s' }, h('h4', { text: T(t) }), ...a);
   const ul = (L) => h('ul', {}, val(L).map((x) => h('li', { text: T(x) })));
-  const td = (i, x) => (Array.isArray(x) ? h(i ? 'td' : 'th', { text: T(x) }) : h(i ? 'td' : 'th', {}, h('bdi', { dir: 'ltr', text: String(x) })));
+  const td = (i, x) => (Array.isArray(x) && /[\u0600-\u06FF]/.test(T(x)) === EL.isRtl() ? h(i ? 'td' : 'th', { text: T(x) }) : h(i ? 'td' : 'th', {}, h('bdi', { dir: 'ltr', text: Array.isArray(x) ? T(x) : String(x) })));
   const grid = (R, c) => h('table', { class: 'ln-tb' + (c ? ' ' + c : '') }, h('tbody', {}, val(R).map((r) => h('tr', {}, r.map((x, i) => td(i, x))))));
   function itemBody(id, short) {
     const t = topic(), it = t.items[id], out = [], P = it.art && picture(it.art);
@@ -149,7 +149,7 @@
     light(null, null, st.nid); root.classList.add('open');
     const L = lay.nodes.map((n) => n), i = L.findIndex((n) => n.id === st.nid), go = (d) => { const n = L[(i + d + L.length) % L.length]; openItem(n.item, n.id); };
     side(h('div', { class: 'ln-ih' }, h('button', { class: 'btn sm', 'aria-label': T(['Previous', 'السابق']), onclick: () => go(-1), text: back() }), h('h3', { text: T((t.nodes.find((n) => n.id === st.nid) || {}).t || it.t) }), h('button', { class: 'btn sm', 'aria-label': T(['Next', 'التالي']), onclick: () => go(1), text: fwd() }), h('button', { class: 'btn sm ln-x', 'aria-label': T(['Close', 'اقفل']), onclick: () => { st.item = null; idle(); }, text: '✕' })), itemBody(id));
-    if (!phone()) focusNode(st.nid);
+    focusNode(st.nid);
   }
   function peek(id) { const it = topic().items[id]; if (!it) return; LN.markSeen(st.id, id); ui.modal([h('h3', { text: T(it.t) }), h('div', { class: 'ln ln-peek' }, itemBody(id))]); }
 
@@ -236,7 +236,7 @@
 
   /* ---------- reference tables ---------- */
   function renderRef(t) {
-    for (const b of t.tables.filter((x) => LN.vis(x, optsOf(t)))) put(root, h('section', { class: 'ln-ref' }, h('h3', { text: T(b.t) }), b.d ? h('p', { class: 'mute', text: T(b.d) }) : null, h('div', { class: 'ln-tw' }, h('table', { class: 'ln-tb full' }, h('thead', {}, h('tr', {}, b.cols.map((c) => h('th', { text: T(c) })))), h('tbody', {}, val(b.rows).map((r) => h('tr', {}, r.map((x, i) => td(i, x))))))), b.note ? h('p', { class: 'mute', text: T(b.note) }) : null));
+    for (const b of t.tables.filter((x) => LN.vis(x, optsOf(t)))) put(root, h('section', { class: 'ln-ref' }, h('h3', { text: T(b.t) }), b.d ? h('p', { class: 'mute', text: T(b.d) }) : null, h('div', { class: 'ln-tw' }, h('table', { class: 'ln-tb full' }, h('thead', {}, h('tr', {}, b.cols.map((c) => td(0, c)))), h('tbody', {}, val(b.rows).map((r) => h('tr', {}, r.map((x, i) => td(i, x))))))), b.note ? h('p', { class: 'mute', text: T(b.note) }) : null));
     if (t.refs) put(root, h('section', { class: 'ln-ref' }, h('h3', { text: T(['Sources', 'المصادر']) }), h('ul', { class: 'ln-srcs' }, t.refs.map((r) => h('li', {}, r[1] ? h('a', { href: r[1], target: '_blank', rel: 'noopener noreferrer', text: r[0] }) : r[0]))), h('p', { class: 'mute', text: T(['Values in this topic are typical teaching values. On site follow your approved procedure and the current pharmacopoeia.', 'الأرقام هنا قيم تعليمية نموذجية. في الموقع امشي على الإجراء المعتمد والفارماكوبيا الحالية.']) })));
   }
 
@@ -249,13 +249,16 @@
   function startQuiz(lv) { const t = topic(); quiz = { lv, i: 0, ok: 0, L: LN.shuffle(LN.buildQuiz(t, lv, optsOf(t)), Math.random).slice(0, 10), miss: [] }; LU.render(); }
   function ask() {
     const t = topic(), Q = quiz, q = Q.L[Q.i], box = h('div', { class: 'ln-quiz', id: 'lnQuiz' }); put(root, box);
-    if (!q) { const s = Math.round(Q.ok / Q.L.length * 100), ok = s >= LN.PASS; if (!Q.saved) { LN.setScore(t.id, Q.lv, s); Q.saved = 1; }
+    if (!q) { const s = Math.min(100, Math.round(Q.ok / Q.L.length * 100)), ok = s >= LN.PASS; if (!Q.saved) { LN.setScore(t.id, Q.lv, s); Q.saved = 1; }
       put(box, h('div', { class: 'ln-score ' + (ok ? 'ok' : 'bad') }, h('b', { text: s + '%' }), h('span', { text: ok ? T(['Passed: ', 'نجحت: ']) + T(LN.levels[Q.lv - 1].t) : T(['Not yet. Look at these again, then retry.', 'لسه. راجع دول وجرّب تاني.']) })));
       for (const m of Q.miss) put(box, h('div', { class: 'ln-miss' }, h('b', { text: T(m.q) }), h('p', { text: '✔ ' + T(m.a.find((x) => x.ok).t) }), m.why ? h('p', { class: 'mute', text: T(m.why) }) : null));
       const nx = ok && t.quiz.some((x) => (x.lv || 1) === Q.lv + 1); put(box, h('div', { class: 'row wrap' }, nx ? h('button', { class: 'btn pri', onclick: () => startQuiz(Q.lv + 1), text: T(['Next level', 'المستوى اللي بعده']) }) : null, h('button', { class: 'btn', onclick: () => startQuiz(Q.lv), text: T(['Try again', 'جرّب تاني']) }), h('button', { class: 'btn', onclick: () => { quiz = null; LU.render(); }, text: T(['Levels', 'المستويات']) }))); return; }
     const fb = h('div', { class: 'ln-fb' }), as = h('div', { class: 'ln-as' });
     put(box, h('div', { class: 'ln-ih' }, h('span', { class: 'pill', text: Q.i + 1 + ' / ' + Q.L.length }), h('span', { class: 'mute', text: T(LN.levels[Q.lv - 1].t) })), h('h3', { text: T(q.q) }), q.art ? h('div', { class: 'ln-art', html: LN.artSvg(q.art, { on: true }) }) : null, as, fb);
-    q.a.forEach((a) => as.append(h('button', { class: 'ln-a', 'data-ok': a.ok ? 1 : 0, onclick: (e) => { if (as.dataset.done) return; as.dataset.done = 1; for (const b of as.children) if (b.dataset.ok === '1') b.classList.add('ok'); if (a.ok) Q.ok++; else { e.currentTarget.classList.add('bad'); Q.miss.push(q); }
-      put(fb, h('p', {}, h('b', { text: a.ok ? T(['Correct. ', 'صح. ']) : T(['Wrong. ', 'غلط. ']) }), q.why ? T(q.why) : ''), h('button', { class: 'btn pri', id: 'lnQn', onclick: () => { Q.i++; LU.render(); }, text: Q.i < Q.L.length - 1 ? T(['Next', 'التالي']) : T(['Result', 'النتيجة']) })); fb.scrollIntoView({ block: 'nearest' }); }, text: T(a.t) })));
+    /* the answer lives in the quiz, not on the screen: a language switch or a rotation redraws it locked */
+    const show = (k) => { as.dataset.done = 1; const a = q.a[k]; [...as.children].forEach((b, j) => { b.classList.toggle('ok', q.a[j].ok); b.classList.toggle('bad', j === k && !a.ok); if (q.a[j].ok || j === k) b.prepend(h('i', { class: 'mk', text: q.a[j].ok ? '✔ ' : '✖ ' })); });
+      put(fb, h('p', {}, h('b', { text: a.ok ? T(['Correct. ', 'صح. ']) : T(['Wrong. ', 'غلط. ']) }), q.why ? T(q.why) : ''), h('button', { class: 'btn pri', id: 'lnQn', onclick: () => { Q.i++; Q.ans = null; LU.render(); }, text: Q.i < Q.L.length - 1 ? T(['Next', 'التالي']) : T(['Result', 'النتيجة']) })); fb.scrollIntoView({ block: 'nearest' }); };
+    q.a.forEach((a, k) => as.append(h('button', { class: 'ln-a', 'data-ok': a.ok ? 1 : 0, onclick: () => { if (Q.ans != null) return; Q.ans = k; if (a.ok) Q.ok++; else Q.miss.push(q); show(k); }, text: T(a.t) })));
+    if (Q.ans != null) show(Q.ans);
   }
 })(typeof window !== 'undefined' ? window : globalThis);

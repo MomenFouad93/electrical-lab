@@ -30,7 +30,7 @@
 
   /* ---------- print: a sheet over the app, no pop-up window (works in the installed app too) ---------- */
   RC.sheet = function (cls, ...kids) {
-    const s = h('div', { class: 'prt ' + (cls || '') }, h('div', { class: 'prt-bar' }, h('button', { class: 'btn pri', onclick: () => g.print(), text: T(['Print or save as PDF', 'اطبع أو احفظ PDF']) }), h('button', { class: 'btn', 'data-close': 1, onclick: () => s.remove(), text: T(['Close', 'اقفل']) })), h('div', { class: 'prt-page' }, ...kids)); document.body.append(s); return s;
+    const s = h('div', { class: 'prt ' + (cls || '') }, h('div', { class: 'prt-bar' }, h('button', { class: 'btn pri', onclick: () => g.print(), text: T(['Print or save as PDF', 'اطبع أو احفظ PDF']) }), h('button', { class: 'btn', 'data-close': 1, onclick: () => { s.remove(); if (!document.querySelector('.prt')) document.body.classList.remove('prting'); }, text: T(['Close', 'اقفل']) })), h('div', { class: 'prt-page' }, ...kids)); document.body.classList.add('prting'); document.body.append(s); return s;
   };
   function cert() {
     const p = LN.load(); if (!p.who.trim()) { ui.toast(['Write your name first.', 'اكتب اسمك الأول.'], 'warn'); $('.rc-f input').focus(); return; }
@@ -46,7 +46,7 @@
   const head = (a) => a.map((x) => ({ v: Array.isArray(x) ? T(x) : x, s: 'h' }));
   const xl = (name, sheets) => ui.download(name, LN.xlsx(sheets), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   function myExcel() {
-    const r = LN.recordOf(), rows = [[{ v: (r.who || '-') + (r.job ? ', ' + r.job : ''), s: 't' }], [], head([['Branch', 'الفرع'], ['Topic', 'الموضوع'], ['Level reached', 'المستوى'], ...LN.levels.map((l) => l.t[0] + ' %'), ['Date', 'التاريخ']])];
+    const r = LN.recordOf(), rows = [[{ v: (r.who || '-') + (r.job ? ', ' + r.job : ''), s: 't' }], [], head([['Branch', 'الفرع'], ['Topic', 'الموضوع'], ['Level reached', 'المستوى'], ...LN.levels.map((l) => T(l.t) + ' %'), ['Date', 'التاريخ']])];
     for (const b of LN.branches) for (const t of LN.ofBranch(b.id)) { const x = r.topics[t.id] || { q: {} }, n = LN.levelOf(t.id); rows.push([T(b.t), T(t.t), lvName(n), ...[1, 2, 3].map((l) => mark(x.q[l] && x.q[l].s)), (n && x.q[n].at) || '']); }
     xl('lab_record_' + safe(r.who) + '.xlsx', [{ name: T(['Record', 'السجل']), rtl: EL.isRtl(), cols: [24, 44, 16, 12, 12, 12, 14], rows }, lotoSheet([r])]);
   }
@@ -55,19 +55,21 @@
   /* ---------- supervisor: skill matrix ---------- */
   function teamTab(box, draw) {
     const inp = h('input', { type: 'file', accept: '.json,application/json', multiple: true, id: 'rcOpen', class: 'rc-hid', onchange: async (e) => {
-      let ok = 0, bad = 0; for (const f of [...e.target.files].slice(0, 200)) { try { if (f.size > 400000) throw 0; const r = LN.cleanRecord(JSON.parse(await f.text())); if (!r) throw 0; const i = team.findIndex((x) => x.who === r.who); if (i >= 0) team[i] = r; else team.push(r); ok++; } catch (x) { bad++; } }
-      ui.toast(T(['Files opened: ', 'ملفات اتفتحت: ']) + ok + (bad ? T([', not readable: ', '، ملفات مش مقروءة: ']) + bad : ''), bad ? 'warn' : 'ok'); draw('team'); } });
+      let ok = 0, bad = 0, same = 0; for (const f of [...e.target.files].slice(0, 200)) { try { if (f.size > 400000) throw 0; const r = LN.cleanRecord(JSON.parse(await f.text())); if (!r) throw 0; if (r.who === '?') r.who = f.name.replace(/\.json$/i, '').replace(/[<>]/g, ' ').slice(0, 60); const i = team.findIndex((x) => (r.rid && x.rid ? x.rid === r.rid : x.who === r.who && x.job === r.job && !r.rid && !x.rid)); if (i >= 0) { r.who = team[i].who; team[i] = r; same++; } else { const base = r.who; for (let k = 2; team.some((x) => x.who === r.who); k++) r.who = base + ' (' + k + ')'; team.push(r); } ok++; } catch (x) { bad++; } }
+      ui.toast(T(['Files opened: ', 'ملفات اتفتحت: ']) + ok + (same ? T([', updated: ', '، منهم تحديث: ']) + same : '') + (bad ? T([', not readable: ', '، ملفات مش مقروءة: ']) + bad : ''), bad ? 'warn' : 'ok'); draw('team'); } });
     box.append(h('p', { class: 'mute', text: T(['Each trainee sends you the file from "My record". Open them together to see who is ready for what. The files stay on this device.', 'كل متدرب يبعتلك الملف من "سجلي". افتحهم مع بعض تشوف مين جاهز لإيه. الملفات بتفضل على الجهاز ده.']) }),
-      h('div', { class: 'row wrap rc-act' }, h('label', { class: 'btn pri', for: 'rcOpen', text: T(['Open trainees\' files', 'افتح ملفات المتدربين']) }), inp, team.length ? h('button', { class: 'btn', id: 'rcTeamXl', onclick: teamExcel, text: T(['Skill matrix to Excel', 'سكيل ماتريكس إكسل']) }) : null, team.length ? h('button', { class: 'btn', onclick: () => { team = []; draw('team'); }, text: T(['Clear list', 'فضّي القايمة']) }) : null));
+      h('div', { class: 'row wrap rc-act' }, h('label', { class: 'btn pri', for: 'rcOpen', text: T(['Open trainees\' files', 'افتح ملفات المتدربين']) }), inp, !team.length ? h('button', { class: 'btn', id: 'rcDemo', onclick: () => { team = demoTeam(); draw('team'); }, text: T(['Show an example', 'وريني مثال']) }) : null, team.length ? h('button', { class: 'btn', id: 'rcTeamXl', onclick: teamExcel, text: T(['Skill matrix to Excel', 'سكيل ماتريكس إكسل']) }) : null, team.length ? h('button', { class: 'btn', onclick: () => { team = []; draw('team'); }, text: T(['Clear list', 'فضّي القايمة']) }) : null));
     if (!team.length) return;
     const Tp = LN.branches.flatMap((b) => LN.ofBranch(b.id));
     box.append(h('div', { class: 'ln-tw' }, h('table', { class: 'ln-tb full rc-mx' }, h('thead', {}, h('tr', {}, h('th', { text: T(['Name', 'الاسم']) }), Tp.map((t) => h('th', { text: T(t.t) })))), h('tbody', {}, team.map((r) => h('tr', {}, h('th', {}, r.who, r.job ? h('small', { class: 'mute', text: ' ' + r.job }) : null), Tp.map((t) => { const n = LN.levelOf(t.id, r); return h('td', { class: 'lv' + n, title: lvName(n), text: n || '' }); })))))),
-      h('p', { class: 'mute', text: LN.levels.map((l) => l.n + ' = ' + T(l.t)).join('، ') }));
+      h('p', { class: 'mute', text: LN.levels.map((l) => l.n + ' = ' + T(l.t)).join(EL.isRtl() ? '، ' : ', ') }));
   }
+  /* worked example: invented people, only to show what the matrix looks like */
+  function demoTeam() { const L = [[3, 2, 0, 1, 2], [1, 1, 3, 2, 0], [2, 3, 1, 0, 1], [0, 1, 2, 3, 3]], day = today(); return [['Trainee A (example)', 'متدرب أ (مثال)'], ['Trainee B (example)', 'متدرب ب (مثال)'], ['Trainee C (example)', 'متدرب ج (مثال)'], ['Trainee D (example)', 'متدرب د (مثال)']].map((n, i) => { const topics = {}; LN.topics.forEach((t, k) => { const m = L[i][(k * 3 + i) % 5], q = {}; for (let l = 1; l <= m; l++) q[l] = { s: 80 + ((k * 7 + l * 5 + i * 3) % 4) * 5, at: day }; topics[t.id] = { seen: {}, modes: {}, q }; }); return { who: T(n), job: T([['Mechanical', 'ميكانيكا'], ['Electrical', 'كهرباء'], ['Utilities', 'يوتيليتيز'], ['Automation', 'أوتوميشن']][i]), at: day, rid: 'demo' + i, topics, loto: [{ m: T(['Example machine', 'ماكينة مثال']), s: 70 + i * 9, sec: 420 - i * 45, at: day }] }; }); }
   function teamExcel() {
     const Tp = LN.branches.flatMap((b) => LN.ofBranch(b.id)), need = (n) => (n ? { v: n, s: n === 3 ? 'ok' : n === 2 ? 'ok' : 'warn' } : { v: 0, s: 'bad' });
     const rows = [head([['Name', 'الاسم'], ['Job or team', 'الوظيفة أو الفريق'], ...Tp.map((t) => t.t), ['Average', 'المتوسط']]), ...team.map((r) => { const L = Tp.map((t) => LN.levelOf(t.id, r)); return [r.who, r.job, ...L.map(need), Math.round(L.reduce((a, b) => a + b, 0) / (L.length || 1) * 100) / 100]; }), [], [LN.levels.map((l) => l.n + ' = ' + T(l.t)).join(', ') + ', 0 = -']];
-    const det = [head([['Name', 'الاسم'], ['Topic', 'الموضوع'], ...LN.levels.map((l) => l.t[0] + ' %'), ['Date', 'التاريخ']]), ...team.flatMap((r) => Tp.filter((t) => r.topics[t.id] && Object.keys(r.topics[t.id].q).length).map((t) => { const q = r.topics[t.id].q; return [r.who, T(t.t), ...[1, 2, 3].map((l) => mark(q[l] && q[l].s)), Object.values(q).map((x) => x.at).sort().pop() || '']; }))];
+    const det = [head([['Name', 'الاسم'], ['Topic', 'الموضوع'], ...LN.levels.map((l) => T(l.t) + ' %'), ['Date', 'التاريخ']]), ...team.flatMap((r) => Tp.filter((t) => r.topics[t.id] && Object.keys(r.topics[t.id].q).length).map((t) => { const q = r.topics[t.id].q; return [r.who, T(t.t), ...[1, 2, 3].map((l) => mark(q[l] && q[l].s)), Object.values(q).map((x) => x.at).sort().pop() || '']; }))];
     xl('skill_matrix_' + today() + '.xlsx', [{ name: T(['Skill matrix', 'سكيل ماتريكس']), rtl: EL.isRtl(), cols: [26, 24, ...Tp.map(() => 15), 11], freeze: 1, rows }, { name: T(['Scores', 'النتايج']), rtl: EL.isRtl(), cols: [26, 44, 12, 12, 12, 14], freeze: 1, rows: det }, lotoSheet(team)]);
   }
 

@@ -71,8 +71,9 @@
 
   /* ---------- progress: localStorage "ellab.learn" ---------- */
   const KEY = 'ellab.learn';
-  const blank = () => ({ v: 1, who: '', job: '', topics: {}, loto: [], last: null });
-  LN.load = function () { if (LN._p) return LN._p; let p = null; try { p = JSON.parse(g.localStorage.getItem(KEY) || 'null'); } catch (e) {} if (!p || typeof p !== 'object' || !p.topics) p = blank(); if (!Array.isArray(p.loto)) p.loto = []; return (LN._p = p); };
+  const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const blank = () => ({ v: 1, rid: rid(), who: '', job: '', topics: {}, loto: [], last: null });
+  LN.load = function () { if (LN._p) return LN._p; let p = null; try { p = JSON.parse(g.localStorage.getItem(KEY) || 'null'); } catch (e) {} if (!p || typeof p !== 'object' || !p.topics) p = blank(); if (!Array.isArray(p.loto)) p.loto = []; if (!p.rid) p.rid = rid(); return (LN._p = p); };
   LN.save = function () { try { g.localStorage.setItem(KEY, JSON.stringify(LN._p)); } catch (e) {} };
   LN.prog = function (id) { const p = LN.load(); return (p.topics[id] = p.topics[id] || { seen: {}, modes: {}, q: {} }); };
   LN.markSeen = function (id, k) { const x = LN.prog(id); if (!x.seen[k]) { x.seen[k] = 1; LN.save(); } };
@@ -83,11 +84,11 @@
   LN.pct = function (t) { const x = LN.load().topics[t.id]; if (!x) return 0; const it = Object.keys(t.items).length || 1, md = t.modes.length;
     const a = Math.min(1, Object.keys(x.seen || {}).filter((k) => t.items[k]).length / it), b = md ? Math.min(1, Object.keys(x.modes || {}).length / md) : a, c = LN.levelOf(t.id) / 3; return Math.round((a * 0.3 + b * 0.2 + c * 0.5) * 100); };
   /* the file a trainee gives to the supervisor; cleaned on the way in */
-  LN.recordOf = function () { const p = LN.load(); return { app: 'emlab-record', v: 1, who: p.who, job: p.job, at: new Date().toISOString().slice(0, 10), topics: p.topics, loto: p.loto }; };
+  LN.recordOf = function () { const p = LN.load(); return { app: 'emlab-record', v: 1, rid: p.rid, who: p.who, job: p.job, at: new Date().toISOString().slice(0, 10), topics: p.topics, loto: p.loto }; };
   LN.cleanRecord = function (r) {
     if (!r || r.app !== 'emlab-record' || typeof r.topics !== 'object') return null;
     const s = (v, n) => String(v == null ? '' : v).replace(/[<>\u0000-\u001f]/g, ' ').trim().slice(0, n), num = (v) => Math.max(0, Math.min(100, Math.round(+v || 0)));
-    const o = { app: 'emlab-record', v: 1, who: s(r.who, 60) || '?', job: s(r.job, 60), at: s(r.at, 10), topics: {}, loto: [] };
+    const o = { app: 'emlab-record', v: 1, rid: s(r.rid, 24), who: s(r.who, 60) || '?', job: s(r.job, 60), at: s(r.at, 10), topics: {}, loto: [] };
     for (const t of LN.topics) { const x = r.topics[t.id]; if (!x) continue; const q = {}; for (const l of [1, 2, 3]) if (x.q && x.q[l]) q[l] = { s: num(x.q[l].s), at: s(x.q[l].at, 10) }; o.topics[t.id] = { seen: {}, modes: {}, q, nseen: Math.min(500, Object.keys(x.seen || {}).length) }; }
     if (Array.isArray(r.loto)) o.loto = r.loto.slice(0, 50).map((x) => ({ m: s(x && x.m, 80), s: num(x && x.s), sec: Math.max(0, Math.round(+(x && x.sec) || 0)), at: s(x && x.at, 10) }));
     return o;
