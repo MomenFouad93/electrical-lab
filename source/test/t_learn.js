@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path'), S = path.join(__dirname, '../s
 const EL = require('./load.js'), rq = (f) => require(S + f + '.js');
 rq('mech'); for (const f of fs.readdirSync(S).filter((f) => /^mech_.*\.js$/.test(f)).sort()) require(S + f);
 rq('learn'); rq('learn_map'); rq('learn_art'); for (const f of fs.readdirSync(S).filter((f) => /^learn_.*\.js$/.test(f) && !/_(map|art)\.js$/.test(f)).sort()) require(S + f);
+{ const seen = {}; for (const f of fs.readdirSync(S).filter((f) => /^learn_art_.*\.js$/.test(f))) for (const m of fs.readFileSync(S + f, 'utf8').matchAll(/^\s*(?:A|LN\.addArt)\('([a-z_0-9]+)'/gm)) { if (seen[m[1]]) { console.log('FAIL picture id twice:', m[1], seen[m[1]], f); process.exitCode = 1; } seen[m[1]] = f; } }
 const L = EL.learn, only = process.argv[2]; let bad = 0, warn = 0; const err = (t, m) => { bad++; console.log('FAIL', t + ':', m); }, wn = (t, m) => { warn++; console.log('note', t + ':', m); };
 /* targets of links, same rules as EL.canGo (hub.js needs a page) */
 const go = (s) => { const [k, a] = s.split(':'); return { proj: () => EL.projects.map[a], mech: () => EL.mech.byId[a], build: () => EL.mech.builds.some((b) => b.id === a), learn: () => L.map[a], mechtab: () => /^(lib|work|quiz)$/.test(a), loto: () => /^(practice|board|trainer|catalog|rules)$/.test(a), bench: () => 1, circuits: () => 1, prog: () => 1, pcb: () => 1, inspect: () => 1, guide: () => 1, projects: () => 1 }[k]; };
