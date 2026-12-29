@@ -54,7 +54,7 @@
   /* thermal time constant (s) from the adiabatic constant of a real cable (k = 115 for PVC: 40 K rise at Iz, 90 K in k²S²/Iz² seconds),
      52 s for 1.5 mm² (bare copper; insulation and conduit make a real one slower). Used: 95 s for every size, so a trainee still sees it
      in tens of seconds, and an MCB or fuse with In <= Iz clears every overload before the wire burns (IEC 60364-4-43 §433.1);
-     a class 10 overload / MPCB does too up to 4 x, and up to 7.2 x when Ir <= 0.9 Iz. Class 20 / 30 relays can let a wire sized only to Ir burn on a stalled motor, as in real life. */
+     a class 10 overload / MPCB with Ir <= Iz does too (EL.class10K). Class 20 / 30 relays can let a wire sized only to Ir burn on a stalled motor, as in real life. */
   WS.tau = () => 95;
   const PWR_T = /^(MOT3|MOT1|MOTDC|HTR|SRC3|SOCK|ISOL3|MCB3|MPCB|CAB3|CAB4|CAB5|RCD2|LAMPH|WSW1|WSW2|WSWX)$/;
   const CTL_T = /^(LAMP|SOL|BUZ|DC24|RES|DIO|POT|NETLBL)$/;

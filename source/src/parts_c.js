@@ -5,6 +5,7 @@
   const D = EL.defs;
   const T = EL.T, body = EL.body, pin = EL.mkpin;
   const KW_I = EL.KW_I;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* ---------------- motor nameplate (IEC 60034-1 rating plate) ----------------
      Efficiency = IE3 minimum of IEC 60034-30-1 at 50 Hz, power factor and slip = typical catalogue values,
@@ -61,8 +62,15 @@
       const st = p.state, ws = st.ws > 0.02 ? st.ws : 1;
       const slip = Math.min(1, Math.max(0, (ws - st.w) / ws));
       const k = 1 + 5 * Math.max(0, slip - 0.03) / 0.97;
-      const lf = typeof st.pl === 'number' ? Math.max(0.5, 0.4 + 0.6 * st.pl) : 1; // a linked pump sets the load: less flow, less active current
-      const rdc = Math.max(0.5, 0.04 * Zn), rac = Zn * 0.82 / k / lf, xl = (Zn * 0.572 / k) / (2 * Math.PI * 50);
+      /* running (slip < 3 %): the active current follows the shaft torque, the magnetising current stays (about 0.42 In), so
+         I / In = 1.00 at full load, 0.80 at 75 %, 0.62 at 50 %, 0.42 at no load, and cosφ falls with the load. Above 10 % slip: starting current. */
+      const gate = clamp(1 - (slip - 0.03) / 0.07, 0, 1), ld = clamp((typeof st.pl === 'number' ? st.pl : +p.props.load) * (0.1 + 0.9 * st.w * st.w), 0.04, 1.3);
+      const hi = typeof st.pl === 'number' && st.jog ? Math.max(0.5, 0.4 + 0.6 * st.pl) : 1; // jogged conveyor (BOTTLE): reduced starting current
+      /* one supply line lost: V1 = V2 = 0.5, constant impedances would draw 0.87 x; the same shaft power on two lines needs about √3 x, so the admittance doubles.
+         Only near speed: a stalled motor on two lines really draws 0.87 x its 3-phase starting current. */
+      const sp = 1 + (st.unb || 0) * clamp((0.3 - slip) / 0.2, 0, 1);
+      const yg = k * sp * ((1 - gate) * 0.82 * hi + gate * 0.82 * ld), yb = k * sp * ((1 - gate) * 0.572 * hi + gate * (0.42 + 0.152 * ld * ld)), y2 = yg * yg + yb * yb;
+      const rdc = Math.max(0.5, 0.04 * Zn), rac = Zn * (yg / y2) * (1 - gate + gate * clamp(ws, 0.1, 1)), xl = (Zn * (yb / y2)) / (2 * Math.PI * 50); // R follows V/f on a drive
       const out = [];
       [['U', 'U1', 'U2'], ['V', 'V1', 'V2'], ['W', 'W1', 'W2']].forEach(([ph, a, b]) => {
         if (ph === 'W' && p.fault === 'open_winding') return;
@@ -77,18 +85,21 @@
     },
     update(p, sim, dt) {
       const st = p.state;
-      const rd = (t) => { const e = sim.e(p.id, t); return e ? EL.cabs(e.r_.vac) : 0; };
-      const vU = rd('wU'), vV = rd('wV'), vW = rd('wW');
+      const rc = (t) => { const e = sim.e(p.id, t); return e ? e.r_.vac : [0, 0]; };
+      const cU = rc('wU'), cV = rc('wV'), cW = rc('wW'), vU = cabs(cU), vV = cabs(cV), vW = cabs(cW);
       const f = sim.freqAt(P(p, 'U1'));
-      const vavg = (vU + vV + vW) / 3, vmin = Math.min(vU, vV, p.fault === 'open_winding' ? vV : vW);
+      const vavg = (vU + vV + vW) / 3;
       st.ws = f / 50;
       let tq = 0;
       if (st.ws > 0.02 && vavg > 5) {
-        const vr = vavg / ((p.props.volt === '230D' ? 230 : 400) * Math.max(st.ws, 0.04));
-        const unb = vmin / Math.max(vavg, 1e-6);
-        tq = vr * vr * unb * unb;
-        if (p.fault === 'open_winding') tq *= 0.4;
-      }
+        // symmetrical components of the winding voltages: V1 turns the rotor, V2 (unbalance) works against it.
+        // one line lost or an open winding in star: V2 = V1 = 0.5 (no starting torque, about half the pull-out torque while it runs)
+        const seq = (s) => cabs([0, 1].map((i) => (cU[i] + EL.cmul(cV, EL.cpolar(1, 120 * s))[i] + EL.cmul(cW, EL.cpolar(1, -120 * s))[i]) / 3));
+        const s1 = seq(1), s2 = seq(-1), v1 = Math.max(s1, s2) / ((p.props.volt === '230D' ? 230 : 400) * Math.max(st.ws, 0.04));
+        st.unb = Math.min(s1, s2) / Math.max(s1, s2, 1e-6);
+        if (st.unb < 0.01) st.unb = 0;
+        tq = v1 * v1 * (1 + st.unb * st.unb);
+      } else st.unb = 0;
       // direction by phase sequence
       const Ua = sim.vacAt(P(p, 'U1')), Va = sim.vacAt(P(p, 'V1')), Wa = sim.vacAt(P(p, 'W1'));
       const mean = [(Ua[0] + Va[0] + Wa[0]) / 3, (Ua[1] + Va[1] + Wa[1]) / 3];
@@ -99,7 +110,7 @@
       const n = Math.max(1, Math.ceil(dt / 0.02)), h = dt / n;
       for (let i = 0; i < n; i++) {
         const s = st.ws > 0.02 ? (st.ws - st.w) / st.ws : 1;
-        const torque = st.ws > 0.02 ? tq * Tm(s) : 0;
+        const torque = st.ws > 0.02 ? tq * Tm(s) * (1 - st.unb * st.unb * s * s) : 0;
         const L = load * (0.1 + 0.9 * st.w * st.w);
         st.w += (h * (torque - L)) / 2.5;
         if (st.w < 0) st.w = 0;
@@ -305,7 +316,7 @@
     init(p) { p.state = { target: false, active: false, sup: false }; },
     elements(p, ctx) {
       const out = [Z(P(p, 'BN'), P(p, 'BU'), 4700, 0, { tag: 'sup', noAC: true })];
-      if (p.state.active && !ctx.dead) out.push(p.props.out === 'PNP' ? Z(P(p, 'BN'), P(p, 'BK'), 60, 0, { tag: 'o' }) : Z(P(p, 'BK'), P(p, 'BU'), 60, 0, { tag: 'o' }));
+      if (p.state.active && !ctx.dead) out.push(p.props.out === 'PNP' ? Z(P(p, 'BN'), P(p, 'BK'), 10, 0, { tag: 'o' }) : Z(P(p, 'BK'), P(p, 'BU'), 10, 0, { tag: 'o' })); // rated 200 mA with a voltage drop of 2 V at most
       return out;
     },
     update(p, sim, dt) {
@@ -331,7 +342,7 @@
     info: ['PLC digital input, sinking or sourcing depending on how you wire the common. Needs 15 V or more on I0 relative to 0V to read ON.', 'مدخل ديجيتال PLC. محتاج 15 فولت أو أكتر على I0 بالنسبة لـ0V عشان يقرا ON.'],
     pins: [pin('I0', 'I0', 45, 0, 'u'), pin('M', '0V', 45, 100, 'd')],
     props: [], electronic: true, init(p) { p.state = { on: false }; },
-    elements(p) { return [Z(P(p, 'I0'), P(p, 'M'), 3500, 0, { tag: 'in', noAC: true })]; },
+    elements(p) { return [Z(P(p, 'I0'), P(p, 'M'), 6000, 0, { tag: 'in', noAC: true })]; /* 4 mA at 24 V */ },
     update(p, sim) { const v = sim.vdc(P(p, 'I0'), P(p, 'M')); p.state.v = v; p.state.on = v >= 15; },
     draw(p) {
       const on = p.state.on;

@@ -236,7 +236,7 @@
       { id: 'clamps', name: ['Hose clamps', 'مشابك الخرطوم'], role: ['Hold the hose ends so the rollers cannot drag the hose round.', 'ماسكة أطراف الخرطوم عشان البكر ميسحبهوش معاه.'], mat: 'sst', ex: [0, 17, 0],
         s: [{ t: 'cyl', ri: 0.8, r: 1.2, h: 1.6, p: [0, 9.2, RH] }, { t: 'cyl', ri: 0.8, r: 1.2, h: 1.6, p: [0, 9.2, -RH] }, { t: 'box', w: 2.2, h: 0.6, d: 14, p: [0, 8.6, 0] }] },
       { id: 'cover', name: ['Clear front cover', 'الغطا الشفاف'], role: ['Guards the rotor and lets you watch the hose; an interlock may stop the pump when it is opened.', 'حماية للروتور وبتخليك تشوف الخرطوم؛ ممكن يكون عليه إنترلوك يوقف الطلمبة لما يتفتح.'], mat: 'glass', ex: [10, 0, 0],
-        s: [{ t: 'box', w: 0.4, h: 17.2, d: 17.2, p: [1.6, 0, 0] }] },
+        s: [{ t: 'box', w: 0.4, h: 17.2, d: 17.2, p: [1.505, 0, 0] }] }, // on the housing face (x 1.3)
     ],
     steps: ['back_plate', 'shaft', 'housing', 'rotor', 'rollers', 'hose', 'clamps', 'cover'],
     anim: { mode: 'spin', label: ['Run', 'شغّل'], parts: { shaft: { rot: [1, 0, 0], speed: 0.5 }, rotor: { rot: [1, 0, 0], speed: 0.5 }, rollers: { rot: [1, 0, 0], speed: 0.5 } } },

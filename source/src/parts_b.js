@@ -299,15 +299,15 @@
     update(p, sim, dt) {
       const st = p.state, Iset = +p.props.set;
       const cur = [0, 1, 2].map((i) => { const r = EL.eRead(sim, p.id, 'k' + i); return Math.max(r.iac, Math.abs(r.idc)); });
-      const I = Math.max(...cur), mn = Math.min(...cur);
+      const I = Math.max(...cur);
       st.amps = I;
       if (st.tripped) { st.heat = Math.max(0, st.heat - dt * st.heat / 100); return; }
       const x = I / Iset;
       if (x > 1.05) {
-        let K = 508 * (p.props.cls / 10);
-        if (I > 0.5 * Iset && mn < 0.5 * I) K /= 4; // single phasing
+        let K = EL.class10K(x) * (p.props.cls / 10);
+        if (EL.phaseLoss(cur, Iset)) K /= 4; // single phasing
         st.heat += dt * (x * x - 1) / K;
-      } else st.heat = Math.max(0, st.heat - dt * st.heat / 100);
+      } else st.heat = EL.warmHeat(st.heat, x, dt, 100);
       if (st.heat >= 1) { st.tripped = true; EL.emit('trip', p, 'overload'); }
     },
     press(p, ev) {

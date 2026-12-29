@@ -265,9 +265,10 @@
           if (!d) { flush(); L.push(todo(ni, o.t + ' OUT ' + (o.out || '?'), 'Network ' + (ni + 1) + ': ' + o.t + ' output "' + (o.out || '?') + '" must be MW or QW80 (TODO in the code).', 'نتورك ' + (ni + 1) + ': خرج ' + o.t + ' "' + (o.out || '?') + '" لازم يكون MW أو QW80 (TODO في الكود).')); return; }
           const xa = wordExpr(o.a, ni), xb = wordExpr(o.b, ni);
           if (o.t === 'DIV') {
-            const u = unify([xa, xb, { ty: 'REAL', e: '0.0' }]);
+            // the lab and the LAD DIV on Int both drop the fraction (7/2 = 3, -7/2 = -3): Int / Int in SCL does the same, a Real quotient is cut with TRUNC (REAL_TO_INT would round)
+            const u = unify([xa, xb]), q = u.e[0] + ' / ' + u.e[1];
             const bz = conv(xb, xb.ty);
-            gated.push('IF ' + bz + ' <> 0 THEN   // DIV: no result on a division by zero\n    ' + d + ' := REAL_TO_INT(' + u.e[0] + ' / ' + u.e[1] + ');\nEND_IF;');
+            gated.push('IF ' + bz + ' <> 0 THEN   // DIV: no result on a division by zero\n    ' + d + ' := ' + (u.ty === 'INT' ? q : u.ty === 'REAL' ? 'DINT_TO_INT(TRUNC(' + q + '))' : u.ty + '_TO_INT(' + q + ')') + ';\nEND_IF;');
           } else {
             const u = unify([xa, xb]), op = { ADD: '+', SUB: '-', MUL: '*' }[o.t];
             const ex = u.e[0] + ' ' + op + ' ' + u.e[1];

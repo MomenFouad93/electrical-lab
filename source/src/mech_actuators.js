@@ -219,7 +219,7 @@
 
   /* ---------- FRL unit: filter, regulator, lubricator (modular, G1/4) ---------- */
   const mBody = (cx, rects) => [bx(cx - 2, cx + 2, -2, 2, 1.397, 1.3015), bx(cx - 2, cx + 2, -2, 2, 1.397, -1.3015)].concat(rects.map((q) => bx(cx + q[0], cx + q[1], q[2], q[3], 1.2)));
-  const bowl = (cx) => ({ t: 'lathe', p: [cx, 0, 0], pts: [[1.5, -2.003], [1.7, -2.003], [1.7, -8.2], [1.4, -8.8], [0.5, -9.0], [0.3, -9.0], [0.3, -8.8], [1.2, -8.6], [1.5, -8.1], [1.5, -2.003]] });
+  const bowl = (cx) => ({ t: 'lathe', p: [cx, 0, 0], pts: [[1.5, -2.003], [1.7, -2.003], [1.7, -8.2], [1.4, -8.8], [0.5, -9.0], [0.3, -9.0], [0.3, -8.8], [1.2, -8.6], [1.5, -8.1], [1.5, -2.003]].reverse() }); // profile order sets which side is outside
   const frCon = onX(rr(-1.7, 1.7, -1.7, 1.7, 0.3));
   M.add({
     id: 'frl_unit', cat: 'actuators',

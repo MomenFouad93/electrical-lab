@@ -1,6 +1,8 @@
 /* Mechanical: valves (example component kept first: ball valve) */
 (function (g) {
   const EL = g.EL, M = EL.mech;
+  // drilled ball: sphere r 2.05 with a real through bore r 1.22 along X (revolved profile), so the section shows the open flow path
+  const BALL = (() => { const o = [], a0 = Math.asin(1.22 / 2.05), n = 24; for (let i = 0; i <= n; i++) { const a = Math.PI - a0 - ((Math.PI - 2 * a0) * i) / n; o.push([+(2.05 * Math.sin(a)).toFixed(3), +(2.05 * Math.cos(a)).toFixed(3)]); } o.push(o[0].slice()); return o; })();
   M.add({
     id: 'ball_valve', cat: 'valves',
     name: ['Ball valve (2-piece)', 'محبس كورة (قطعتين)'],
@@ -22,7 +24,7 @@
       { id: 'seat1', name: ['Seat (inlet)', 'سيت الدخول'], role: ['PTFE ring that seals against the ball.', 'حلقة تيفلون بتقفل على الكورة.'], mat: 'ptfe', ex: [-3.2, 0, 0],
         s: [{ t: 'cyl', r: 2.1, ri: 1.3, h: 0.45, ax: 'x', p: [-1.75, 0, 0] }] },
       { id: 'ball', name: ['Ball', 'الكورة'], role: ['Drilled ball: bore in line = flow, turned 90° = shut.', 'كورة مخرومة: الخرم على الخط يعدّي، تلفها 90 درجة تقفل.'], mat: 'chrome', ex: [0, 0, 7],
-        s: [{ t: 'sph', r: 2.05 }, { t: 'cyl', r: 1.22, h: 3.3, ax: 'x', m: 'black' }, { t: 'box', w: 0.55, h: 0.5, d: 0.9, p: [0, 1.95, 0], m: 'black' }] },
+        s: [{ t: 'lathe', ax: 'x', pts: BALL }, { t: 'box', w: 0.55, h: 0.5, d: 0.9, p: [0, 1.95, 0], m: 'black' }] },
       { id: 'seat2', name: ['Seat (outlet)', 'سيت الخروج'], role: ['Second PTFE seat, clamped by the end cap.', 'السيت التاني، بيتزنق بغطا الطرف.'], mat: 'ptfe', ex: [3.4, 0, 0],
         s: [{ t: 'cyl', r: 2.1, ri: 1.3, h: 0.45, ax: 'x', p: [1.75, 0, 0] }] },
       { id: 'endcap', name: ['End cap (2nd piece)', 'غطا الطرف (القطعة التانية)'], role: ['Screws into the body, holds the seats and gives the second pipe end.', 'بيتربط في الجسم وماسك السيتات وفيه طرف الماسورة التاني.'], mat: 'sst', ex: [6.5, 0, 0],

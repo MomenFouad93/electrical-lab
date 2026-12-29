@@ -146,8 +146,8 @@
         s: P.flatMap((x) => [{ t: 'box', w: 6, h: 1.2, d: 14, p: [x, 31, -37] }, { t: 'box', w: 6, h: 1.2, d: 14, p: [x, 10, -37] },
           { t: 'hex', r: 0.9, h: 0.6, p: [x, 31.9, -40], m: 'steel' }, { t: 'hex', r: 0.9, h: 0.6, p: [x, 10.9, -40], m: 'steel' }]) },
       { id: 'shutters', name: ['Safety shutters', 'الشترات (أبواب الأمان)'], role: ['Steel shutters in front of the clusters. They open when the breaker is racked in and close by themselves when it is racked out, so live clusters cannot be touched; they can be padlocked shut.', 'ألواح حديد قدام الكلسترات. بتتفتح لما القاطع يدخل وبتقفل لوحدها لما يتسحب، عشان محدش يلمس الكلسترات المكهربة؛ وينفع تتقفل بقفل.'], mat: 'steel', ex: [0, 0, -12],
-        s: [{ t: 'box', w: 46, h: 6, d: 0.4, p: [BX, 38, -27.5] }, { t: 'box', w: 46, h: 6, d: 0.4, p: [BX, 4, -27.5] },
-          { t: 'box', w: 3, h: 2, d: 0.6, p: [-12, 42, -27.5], m: 'yellow' }] },
+        s: [{ t: 'box', w: 46, h: 6, d: 0.4, p: [BX, 38, -24.5] }, { t: 'box', w: 46, h: 6, d: 0.4, p: [BX, 17, -24.5] }, // parked above their clusters (y 31 and 10), both drop 7 cm in front of them
+          { t: 'box', w: 3, h: 2, d: 0.6, p: [-12, 42, -24.5], m: 'yellow' }] },
       { id: 'rails', name: ['Drawout rails', 'سكك السحب'], role: ['Telescopic rails on both side plates; the breaker rides on them when it is pulled out for maintenance.', 'سكك تلسكوبية على الجنبين؛ القاطع بيمشي عليها لما يتسحب للصيانة.'], mat: 'chrome', ex: [0, 0, 22],
         s: [{ t: 'box', w: 0.9, h: 2.5, d: 40, p: [-18.05, 20, -6] }, { t: 'box', w: 0.9, h: 2.5, d: 40, p: [29.05, 20, -6] }] },
       { id: 'body', name: ['Breaker body (moulded case)', 'جسم القاطع (الكيسنج)'], role: ['Insulating housing with phase barriers; rear stubs plug into the clusters, the top strip mates with the secondary terminals.', 'جسم عازل فيه فواصل بين الفازات؛ الأطراف الخلفية بتدخل في الكلسترات، والشريحة اللي فوق بتلمس أطراف الكنترول.'], mat: BODY, ex: [-55, 0, 30],
@@ -192,7 +192,7 @@
     anim: { mode: 'toggle', label: ['Open and rack out', 'افصل واسحب'], parts: {
       moving_contacts: { rot: [1, 0, 0], a: [0, 22], slide: OUT },
       body: { slide: OUT }, conductors: { slide: OUT }, arc_chutes: { slide: OUT }, mechanism: { slide: OUT }, front_cover: { slide: OUT }, charge_handle: { slide: OUT }, trip_unit: { slide: OUT },
-      rails: { slide: [0, 0, 12] }, racking_handle: { rot: [0, 0, 1], a: [0, 1800] } } },
+      shutters: { slide: [0, -7, 0] }, rails: { slide: [0, 0, 12] }, racking_handle: { rot: [0, 0, 1], a: [0, 1800] } } },
     quiz: [
       { q: ['In which racking position can you test ON/OFF and the control wiring while the main circuit is isolated?', 'في أنهي وضع سحب تقدر تجرب ON/OFF وأسلاك الكنترول والدايرة الرئيسية معزولة؟'], a: ['TEST', 'TEST'], w: [['CONNECTED', 'CONNECTED'], ['DISCONNECTED', 'DISCONNECTED'], ['Removed from the chassis', 'متشال من الشاسيه']] },
       { q: ['A big motor starts and the incomer ACB trips instantly. Which setting is most likely too low?', 'موتور كبير قام والـACB الرئيسي فصل على طول. أنهي ضبط غالباً واطي؟'], a: ['Ii (instantaneous) or Isd (short time)', 'Ii (اللحظي) أو Isd (التأخير القصير)'], w: [['Ir (long time)', 'Ir (التأخير الطويل)'], ['The spring charge', 'شحن السوستة'], ['The operation counter', 'عداد العمليات']] },

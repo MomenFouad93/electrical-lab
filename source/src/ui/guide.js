@@ -4,6 +4,13 @@
   const G = (EL.guide = {});
   const S = (en, ar) => [en, ar];
   const SECTIONS = [
+    { id: 'hub', title: S('Lab Hub and learning mode', 'اللاب هاب ووضع التعلّم'), body: [
+      S('Home: choose Learn, Practise or Test yourself, then the room. The number on a room is how many things are inside for that choice.', 'الرئيسية: اختار اتعلّم أو عملي أو اختبر نفسك، وبعدين الأوضة. الرقم على الأوضة هو عدد الحاجات اللي جواها للاختيار ده.'),
+      S('In a topic: choose the configuration, tap any equipment on the map, follow the flow step by step, then operate it. Move the sliders to see what a change does.', 'جوه الموضوع: اختار التكوين، دوس على أي معدة في الخريطة، امشي مع المسار خطوة بخطوة، وبعدين شغّلها. حرّك المؤشرات تشوف التغيير بيعمل إيه.'),
+      S('Tests have three levels, pass mark 80 %. Fault cases: pick the checks, read what you found, name the cause. Isolate before you open anything.', 'الاختبارات 3 مستويات والنجاح من 80 %. حالات الأعطال: اختار الفحوصات، اقرا اللي لقيته، وقول السبب. اعزل قبل ما تفتح أي حاجة.'),
+      S('My record (Home, at the bottom): certificate, Excel, and a file for your supervisor. The supervisor opens all the files together in Team and gets the skill matrix.', 'سجلي (الرئيسية، تحت): شهادة وإكسل وملف للمشرف. المشرف بيفتح كل الملفات مع بعض في "الفريق" وتطلعله السكيل ماتريكس.'),
+      S('Real photos come live from Wikimedia Commons with the author and licence, so they need the internet. The drawings work offline.', 'الصور الحقيقية بتيجي مباشرة من ويكيميديا كومنز باسم صاحبها ورخصتها، فمحتاجة إنترنت. والرسومات شغالة أوفلاين.'),
+    ] },
     { id: 'start', title: S('Start here', 'ابدأ من هنا'), body: [
       S('Bench tab: drag a part from the left list into the drawing, or tap it to add it in the middle. Tap one terminal and then another to draw a wire. Drag from a terminal also works.', 'تبويب المعمل: اسحب أي قطعة من القايمة اللي على الشمال للرسم، أو اضغط عليها تتضاف في النص. اضغط على طرف وبعدين طرف تاني ترسم سلك. وسحب من الطرف بيشتغل برضه.'),
       S('Build mode edits the circuit. Test mode runs it: press buttons, turn selectors, put meter probes on terminals.', 'وضع البناء بيعدل الدائرة. وضع الاختبار بيشغلها: دوس الزراير، لف السلكتور، وحط بروبات الأجهزة على الأطراف.'),

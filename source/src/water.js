@@ -374,7 +374,7 @@
         st.cond = w ? cond : null;
         st.hot = (+pr.tmax > 0 && T > +pr.tmax) || (+pr.tmax > 0 && W.sanit(pl)); // hot water or a sanitisation running: never to the storage tank
         st.hold = W.divHold(pl) ? 1 : 0; // an RO flush: product back to the break tank
-        const flowing = Math.abs(st.q || 0) > 1e-4;
+        const flowing = Math.abs(st.q || 0) > 0.01; // 36 L/h: a trickle does not rinse
         st.idle = flowing ? 0 : (st.idle || 0) + DT; // production stopped: the next start rinses to the break tank again
         if (cond > +pr.lim || !w || st.hot || st.hold || st.idle > 10) { st.div = 1; st.ok = 0; } else if (flowing) { st.ok = (st.ok || 0) + DT; if (st.ok >= 120) st.div = 0; }
         void T;

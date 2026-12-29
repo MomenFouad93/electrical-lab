@@ -72,15 +72,17 @@
     done: (x) => ts.every((t) => x.T(t) < 60), est: () => 0 });
   const stopProd = () => ({ n: E('Stop production (the loop keeps running from the PW tank)', 'وقّف الإنتاج (اللوب يفضل شغال من تانك الـPW)'),
     go(x) { x.btn('prod', false); }, done: (x) => pumpsIdle(x, 'prod') && x.st.cyTs >= 3, est: () => 5 });
+  /* pass 2 has its own reject restrictor: opened with the pass 1 reject valve, or most of its feed would pass the membrane instead of sweeping it */
+  const pass2 = (x) => x.one('RO', (k) => +k.props.pass === 2);
   function roFlush(x) {
-    const hp1 = x.by(x.pr.hp1), hp2 = x.by(x.pr.hp2), fv = x.by(x.pr.ffv);
+    const hp1 = x.by(x.pr.hp1), hp2 = x.by(x.pr.hp2), fv = x.by(x.pr.ffv), r2 = pass2(x);
     return [
       { n: E('Production on, product diverted to the break tank ' + tag(x.by(x.pr.stank)), 'الإنتاج شغال، والمية الخارجة متحوّلة لتانك الكسر ' + tag(x.by(x.pr.stank))),
         go(x) { x.btn('prod', true); x.st.cyDiv = 1; }, done: (x) => x.st.cyTs >= 5, est: () => 5 },
       { n: E('Fast flush 5 min: ' + tag(hp1) + ' and ' + tag(hp2) + ' down to 35 %, reject valve ' + tag(fv) + ' wide open. High cross-flow at low pressure sweeps both passes.', 'شطف سريع 5 دقايق: ' + tag(hp1) + ' و' + tag(hp2) + ' ينزلوا 35٪، ومحبس الريجكت ' + tag(fv) + ' مفتوح على الآخر. سرعة عالية على سطح الممبرين وضغط واطي بيكسح المرحلتين.'),
-        go(x) { x.st.cyFF = 1; x.st.cyDiv = 1; if (hp1) x.set(hp1, 'spd', 35); if (hp2) x.set(hp2, 'spd', 35); if (fv) { x.set(fv, 'kv', 4); x.set(fv, 'open', true); } }, done: (x) => x.st.cyTs >= 300, est: () => 300 },
+        go(x) { x.st.cyFF = 1; x.st.cyDiv = 1; if (hp1) x.set(hp1, 'spd', 35); if (hp2) x.set(hp2, 'spd', 35); if (fv) { x.set(fv, 'kv', 4); x.set(fv, 'open', true); } x.set(r2, 'rej', 8); }, done: (x) => x.st.cyTs >= 300, est: () => 300 },
       { n: E('Back to normal pressure: product diverted until it is in spec for 2 min', 'رجوع للضغط العادي: المية بتتحوّل لحد ما تفضل جوه المواصفات دقيقتين'),
-        go(x) { restore(x, [hp1, hp2, fv]); x.st.cyFF = 0; x.st.cyDiv = 0; }, done: (x) => x.st.cyTs >= 10 && divOk(x), est: () => 150 },
+        go(x) { restore(x, [hp1, hp2, fv, r2]); x.st.cyFF = 0; x.st.cyDiv = 0; }, done: (x) => x.st.cyTs >= 10 && divOk(x), est: () => 150 },
     ];
   }
   function loopFlush(x) {
@@ -91,10 +93,10 @@
   }
   function roSanit(x) {
     const st = x.by(x.pr.stank), hx = x.roHx(), kg = () => (st ? st.state.v || 0 : 0), Ts = W.sanT(x.pl);
-    const hp = [x.by(x.pr.hp1), x.by(x.pr.hp2)].filter(Boolean), fv = x.by(x.pr.ffv), aux = x.pl.units.filter((k) => (k.type === 'DOSE' && k.props.chem !== 'smbs') || k.type === 'DEG'); // SMBS stays on: the break tank water carries chlorine
+    const hp = [x.by(x.pr.hp1), x.by(x.pr.hp2)].filter(Boolean), fv = x.by(x.pr.ffv), r2 = pass2(x), aux = x.pl.units.filter((k) => (k.type === 'DOSE' && k.props.chem !== 'smbs') || k.type === 'DEG'); // SMBS stays on: the break tank water carries chlorine
     return [
       { n: E('Start: ' + (x.pr.dclose || '-') + ' to drain closes, ' + (x.pr.dopen || '-') + ' recycle opens, ' + hp.map((k) => k.tag).join(' and ') + ' slowed down (30 % / 45 %) and reject valve ' + tag(fv) + ' wide open (high cross-flow, about 2-3 bar on hot membranes), NaOH and degasser off (SMBS stays on), steam on ' + tag(hx), 'البداية: ' + (x.pr.dclose || '-') + ' اللي على الصرف بيقفل، و' + (x.pr.dopen || '-') + ' بتاع الرجوع بيفتح، و' + hp.map((k) => k.tag).join(' و') + ' يهدوا (30٪ / 45٪) ومحبس الريجكت ' + tag(fv) + ' يتفتح على الآخر (فلو عالي على الممبرين وحوالي 2-3 بار وهو سخن)، والصودا والديجاسر يقفلوا (الـSMBS يفضل شغال)، والبخار يفتح على ' + tag(hx)),
-        go(x) { x.btn('prod', true); x.btn('sanit', true); hp.forEach((k, i) => x.set(k, 'spd', i ? 45 : 30)); if (fv) { x.set(fv, 'kv', 4); x.set(fv, 'open', true); } for (const k of aux) x.set(k, 'on', false); }, done: (x) => x.st.cyTs >= 5, est: () => 5 },
+        go(x) { x.btn('prod', true); x.btn('sanit', true); hp.forEach((k, i) => x.set(k, 'spd', i ? 45 : 30)); if (fv) { x.set(fv, 'kv', 4); x.set(fv, 'open', true); } x.set(r2, 'rej', 8); for (const k of aux) x.set(k, 'on', false); }, done: (x) => x.st.cyTs >= 5, est: () => 5 },
       { n: E('Heat ' + tag(st) + ' and the RO loop to ' + (Ts - 3) + ' °C (' + (hx ? hx.props.kwh : '-') + ' kW steam)', 'سخّن ' + tag(st) + ' ولوب الـRO لـ' + (Ts - 3) + ' درجة (بخار ' + (hx ? hx.props.kwh : '-') + ' ك.و)'),
         done: (x) => x.T(st) >= Ts - 3 || (x.st.held || 0) > 0 || !x.pr.sanit, est: (x) => hxT(kg(), x.T(st), Ts - 3, Ts, hx ? +hx.props.kwh : 0, hxQ(hx, 0.4)) },
       { n: E('Hold ' + (x.pr.hold || 30) + ' min at ' + (Ts - 3) + ' °C or more (break tank)', 'ثبّت ' + (x.pr.hold || 30) + ' دقيقة على ' + (Ts - 3) + ' درجة أو أكتر (تانك الكسر)'),
@@ -102,7 +104,7 @@
       { n: E('Cool ' + tag(st) + ' below 40 °C, pumps still slow, NaOH and degasser back on (' + (hx ? hx.props.kwc : '-') + ' kW chilled water, and fresh soft water replaces the reject sent to drain)', 'برّد ' + tag(st) + ' لتحت 40 درجة والطلمبات لسه بطيئة، والصودا والديجاسر يرجعوا (مية متلجة ' + (hx ? hx.props.kwc : '-') + ' ك.و، ومية سوفت جديدة بتعوّض الريجكت اللي رايح الصرف)'),
         go(x) { x.btn('prod', true); restore(x, aux); }, done: (x) => x.T(st) < 40, est: (x) => { const kw = (hx ? +hx.props.kwc : 0) + (Math.max(0, (+x.pr.qsoft || 0) - (+x.pr.qpw || 0)) / 3600) * CP * (58 - 20); return hxT(kg(), Math.max(x.T(st), Ts - 3), 40, hx ? +hx.props.set || 16 : 16, hx ? +hx.props.kwc : 0, hxQ(hx, 0.4), kw - (hx ? +hx.props.kwc : 0)); } },
       { n: E('Back to production: pumps and reject valve back to normal, product diverted until it is in spec for 2 min', 'رجوع للإنتاج: الطلمبات ومحبس الريجكت يرجعوا عادي، والمية بتتحوّل لحد ما تفضل جوه المواصفات دقيقتين'),
-        go(x) { restore(x, hp.concat(aux, [fv])); }, done: (x) => x.st.cyTs >= 10 && divOk(x), est: () => 150 },
+        go(x) { restore(x, hp.concat(aux, [fv, r2])); }, done: (x) => x.st.cyTs >= 10 && divOk(x), est: () => 150 },
     ];
   }
   function loopSanit(x) {

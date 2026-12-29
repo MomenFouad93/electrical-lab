@@ -67,7 +67,7 @@
   };
   U.RO = {
     pre: 'RO', name: E('RO membrane', 'ممبرين RO'), w: 220, h: 80,
-    info: E('Reverse osmosis. Water passes the membrane only above the osmotic pressure (about 2 bar). Permeate rises with feed pressure and temperature. The reject valve sets the recovery.', 'تناضح عكسي. المية بتعدي الممبرين بس فوق الضغط الأسموزي (حوالي 2 بار). المية النقية بتزيد مع ضغط الدخول والحرارة. محبس الريجكت بيظبط نسبة الاسترجاع.'),
+    info: E('Reverse osmosis. Water passes the membrane only above the osmotic pressure: about 0.2-0.4 bar for tap water, about 27 bar for sea water. Permeate rises with feed pressure and temperature. The reject valve sets the recovery.', 'تناضح عكسي. المية بتعدي الممبرين بس فوق الضغط الأسموزي: حوالي 0.2-0.4 بار لمية البلد، وحوالي 27 بار لمية البحر. المية النقية بتزيد مع ضغط الدخول والحرارة. محبس الريجكت بيظبط نسبة الاسترجاع.'),
     ports: [['in', 0, 40, 'l'], ['perm', 220, 18, 'r'], ['rej', 220, 62, 'r']],
     props: { rej: 35, us: 600 },
   };
@@ -196,6 +196,7 @@
       if (u.type === 'SUPPLY' && !['main', 'ibc'].includes(u.props.style)) u.props.style = 'main';
       if (u.type === 'SUPPLY') u.props.stock = clamp(+u.props.stock || 0, 0, 1e6);
       if (u.type === 'TANK' && !['open', 'cone', 'ibc', 'vessel'].includes(u.props.style)) u.props.style = 'open';
+      if (u.type === 'RO' && u.props.area === 5 && u.props.mrej === 97) u.props.area = 2; // pass 2 of the pharma water project saved before the osmotic pressure was corrected
       if (q.state && typeof q.state === 'object') for (const k of Object.keys(q.state)) if (typeof q.state[k] === 'number' && isFinite(q.state[k])) u.state[k] = q.state[k];
       const n = +String(u.id).slice(1); if (n > (PL._uid || 0)) PL._uid = n;
       pl.units.push(u);
@@ -300,8 +301,11 @@
           const tcf = Math.exp(2640 * (1 / 298 - 1 / (273 + (st.Tf == null ? 20 : st.Tf))));
           B(p('in'), p('rej'), 0.25 * clamp(+pr.rej, 1, 100) / 100, { u, k: 'rej' });
           st._rs = st._rs == null ? st.rec || 0 : 0.7 * st._rs + 0.3 * (st.rec || 0); // smoothed, so a membrane near its osmotic limit does not flip on and off each step
-          const r = clamp(st._rs / 100, 0, 0.95); // the brine gets saltier with recovery, so the osmotic back-pressure rises
-          B(p('in'), p('perm'), 0.06 * tcf * clamp(+pr.area || 1, 0.1, 20) * (1 - clamp(st.scale || 0, 0, 0.8)), { u, k: 'perm', H: -2.0 * (1 + 1 / (1 - r)) / 2, one: true });
+          /* osmotic pressure: 0.65 mg/L per µS/cm x 0.7 bar per 1000 mg/L, on the mean brine (feed x ln(CF) / R): tap water 0.2 bar at the inlet, 0.4 bar at 75 % recovery.
+             area 1 = 0.0384 L/s per bar at 25 °C, about 40 m² of membrane at 3.5 L/m²·h·bar */
+          const r = clamp(st._rs / 100, 0.001, 0.95), wf = pl._W && pl._W[p('in')], cond = wf ? wf[0] : +pr.us || 600;
+          st.osm = 0.000455 * cond * Math.log(1 / (1 - r)) / r;
+          B(p('in'), p('perm'), 0.0384 * tcf * clamp(+pr.area || 1, 0.1, 20) * (1 - clamp(st.scale || 0, 0, 0.8)), { u, k: 'perm', H: -st.osm, one: true });
           break;
         }
         case 'HX': B(p('hin'), p('hout'), 1.2, { u, k: 'hxh' }); B(p('cin'), p('cout'), 1.2, { u, k: 'hxc' }); break;
@@ -424,7 +428,7 @@
       } else B.forEach((b, i) => { b.x = nx[i]; });
     }
     st.v = v;
-    if (m && m.state && powered) m.state.pl = st.jam ? 1.15 : 0.45;
+    if (m && m.state && powered) { m.state.pl = st.jam ? 1.15 : 0.45; m.state.jog = 1; }
     // infeed: one bottle every 60/rate s when there is room (a queue on an infeed table);
     // screw: an infeed timing screw driven by the belt gives one bottle per speed/rate metres of belt travel (fixed pitch)
     const vn = clamp(+pr.speed || 12, 0.1, 120) / 60;
@@ -456,7 +460,7 @@
   PL.step = function (c, dt) {
     const pl = c.plant;
     if (!pl || !pl.units.length) return;
-    for (const m of c.parts) if (m.state && 'pl' in m.state) delete m.state.pl;
+    for (const m of c.parts) if (m.state && 'pl' in m.state) { delete m.state.pl; delete m.state.jog; }
     const net = solveNet(buildNet(c, pl));
     const P = {}, Q = {}, key = [];
     for (const [k, i] of net.nodes) { P[k] = net.P[i]; key[i] = k; }
@@ -490,7 +494,8 @@
             else if (ht) ht.state.dry = 0;
             st.T += (st.heatW * dt) / (4186 * m);
           }
-          st.T += -(pr.ins ? 0.000004 : 0.0004) * Math.cbrt(300 / vol) * (st.T - 20) * dt; // bare tanks: sped up about 25x for training (a hot tank cools in minutes); insulated tanks about real (under 1 °C/h at 80 °C), so heat-up matches m·cp·ΔT / kW; bigger tanks have less wall per litre
+          // heat loss to a 20 °C room, real speed: 1000 L at 80 °C loses 2 °C/h bare, 0.35 °C/h insulated; bigger tanks have less wall per litre
+          st.T += -(pr.ins ? 2.4e-6 : 1.38e-5) * Math.cbrt(300 / vol) * (st.T - 20) * dt;
           if (+pr.jkt > 0 && st.v > 0.1 * vol && st.T < +pr.jkt) st.T = Math.min(+pr.jkt, st.T + 0.08 * dt); // steam jacket holds the set temperature
           st.T = clamp(st.T, 0, 99);
           st.lvl = 100 * st.v / vol;
@@ -593,7 +598,8 @@
       }
       if (u.type === 'FILTER' && (st.dp || 0) > (pr.kind === 'cart' ? 0.6 : 0.8)) out.push(['warn', u.tag, E('Filter is getting blocked (high pressure drop). Backwash or change it.', 'الفلتر بيتسد (فرق ضغط عالي). اعمل باك واش أو غيّره.')]);
       if (u.type === 'RO' && running && (st.qp || 0) + (st.qr || 0) > 0.001) {
-        if ((st.pin || 0) < 2.5) out.push(['warn', u.tag, E('Feed pressure below about 2.5 bar: almost no permeate.', 'ضغط الدخول أقل من 2.5 بار تقريبا: مفيش مية نقية تقريبا.')]);
+        const lowOk = EL.water && ((EL.water.sanit && EL.water.sanit(pl)) || (EL.water.cycFlag && EL.water.cycFlag(pl, 'FF'))); // a hot sanitisation or a fast flush runs at low pressure on purpose
+        if ((st.pin || 0) < 2.5 && !lowOk) out.push(['warn', u.tag, E('Feed pressure below about 2.5 bar: very little permeate. An RO on tap water normally works at 8-15 bar.', 'ضغط الدخول أقل من 2.5 بار تقريبا: المية النقية قليلة جدا. الـRO على مية البلد بيشتغل عادة على 8-15 بار.')]);
         if ((st.rec || 0) > (st.wf ? 90 : 80) && !(EL.water && EL.water.sanit && EL.water.sanit(pl))) out.push(['bad', u.tag, E('Recovery too high: salts scale the membrane. Open the reject valve.', 'الاسترجاع عالي قوي: الأملاح بتترسب على الممبرين. افتح محبس الريجكت.')]);
         else if ((st.qr || 0) > 0.001 && (st.rec || 0) < 10 && !(EL.water && EL.water.cycFlag && EL.water.cycFlag(pl, 'FF'))) out.push(['warn', u.tag, E('Recovery below 10 %: most of the water goes to drain.', 'الاسترجاع أقل من 10%: معظم المية رايحة للصرف.')]);
         if (pr.hot && (st.Tf || 20) > 88) out.push(['bad', u.tag, E('Feed water above 88 °C: even a hot-water sanitisable membrane is damaged.', 'مية الدخول فوق 88 درجة: حتى الممبرين اللي بيستحمل التعقيم السخن بيتلف.')]);

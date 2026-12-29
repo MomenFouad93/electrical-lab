@@ -79,11 +79,11 @@
     cut: 'z',
     parts: [
       { id: 'base', name: ['Aluminium base', 'قاعدة ألومنيوم'], role: ['Soft part with a tapped hole sized for the insert.', 'قطعة طرية فيها خرم مقلوظ على مقاس السلك.'], mat: 'alu', ex: [0, 0, 0],
-        s: [{ t: 'ext', d: 2.5, p: [0, -1.25, 0], pts: rect(-4, -3, 4, 3), holes: [hole(0, 0, 0.52)] }, { t: 'box', w: 8, h: 1.5, d: 6, p: [0, -3.25, 0] }] },
+        s: [{ t: 'ext', d: 3.98, p: [0, -2.01, 0], pts: rect(-4, -3, 4, 3), holes: [hole(0, 0, 0.52)] }, { t: 'cyl', r: 0.525, h: 1.5, p: [0, -3.25, 0], seg: 28 }] }, // one block with a blind hole (plug below 2.5 cm)
       { id: 'insert', name: ['Helical thread insert', 'سلك قلاووظ (إنسرت سلك)'], role: ['Diamond-section stainless coil: inside it is a standard M8 thread.', 'سلك استانلس حلزوني، من جوه بيدي سن M8 عادي.'], mat: 'sst', ex: [0, 2.2, 0], cut: false,
         s: [{ t: 'spring', R: 0.46, r: 0.06, turns: 13, len: 1.6, p: [0, -1.0, 0] }] },
       { id: 'plate', name: ['Clamped plate with counterbore', 'اللوح المربوط وفيه النُقرة'], role: ['Through hole 9 mm and a 14 mm counterbore for the head.', 'خرم نافذ 9 مم ونُقرة 14 مم للراس.'], mat: 'steel', ex: [0, 2.5, 0],
-        s: [{ t: 'ext', d: 1.1, p: [0, 0.55, 0], pts: rect(-4, -3, 4, 3), holes: [hole(0, 0, 0.45)] }, { t: 'ext', d: 0.9, p: [0, 1.55, 0], pts: rect(-4, -3, 4, 3), holes: [hole(0, 0, 0.7)] }] },
+        s: [{ t: 'ext', d: 2, p: [0, 1.0, 0], pts: rect(-4, -3, 4, 3), holes: [hole(0, 0, 0.7)] }, { t: 'cyl', r: 0.705, ri: 0.45, h: 1.1, p: [0, 0.55, 0], seg: 28 }] }, // counterbore floor at 1.1 cm
       { id: 'screw', name: ['Socket head cap screw M8 × 30, 12.9', 'مسمار ألن M8 × 30 رتبة 12.9'], role: ['High-strength screw driven by a 6 mm hex key.', 'مسمار عالي المقاومة بيتلف بمفتاح ألن 6.'], mat: 'black', ex: [0, 7, 0],
         s: capScrew(0, 1.95, 3.05) },
       { id: 'key', name: ['Hex key 6 mm', 'مفتاح ألن 6'], role: ['Short arm in the socket, long arm for torque.', 'الدراع القصير في المسمار والطويل للعزم.'], mat: 'chrome', ex: [0, 10, 0], cut: false,
@@ -161,7 +161,7 @@
       cut: 'z',
       parts: [
         { id: 'base', name: ['Base part', 'القطعة الأساسية'], role: ['Has two reamed dowel holes and two tapped holes.', 'فيها خرمين مبرغلين للدوِل وخرمين مقلوظين.'], mat: 'castg', ex: [0, 0, 0],
-          s: [{ t: 'ext', d: 3, p: [0, -1.5, 0], pts: rect(-6.5, -3, 6.5, 3), holes: [hole(-5, 0, 0.4), hole(5, 0, 0.4), hole(-2, 0, 0.34), hole(2, 0, 0.34)] }] },
+          s: [{ t: 'ext', d: 2.98, p: [0, -1.51, 0], pts: rect(-6.5, -3, 6.5, 3), holes: [hole(-5, 0, 0.4), hole(5, 0, 0.4), hole(-2, 0, 0.34), hole(2, 0, 0.34)] }] },
         { id: 'dowel_a', name: ['Dowel pin 1 (Ø8 m6)', 'صباع تسنتر 1 (Ø8 m6)'], role: ['Hardened and ground; chamfered ends help it start.', 'مقسّى ومجلّخ، وأطرافه مشطوفة عشان يدخل.'], mat: 'chrome', ex: [0, 2.5, 0], s: [dowel(-5)] },
         { id: 'dowel_b', name: ['Dowel pin 2 (Ø8 m6)', 'صباع تسنتر 2 (Ø8 m6)'], role: ['Second pin far from the first: stops rotation.', 'الصباع التاني بعيد عن الأول: بيمنع اللف.'], mat: 'chrome', ex: [0, 2.5, 0], s: [dowel(5)] },
         { id: 'top', name: ['Located part', 'القطعة المتسنترة'], role: ['Reamed holes for the dowels and clearance holes for the screws.', 'خروم مبرغلة للدوِل وخروم خلوص للمسامير.'], mat: 'steel', ex: [0, 5, 0],
@@ -197,7 +197,7 @@
         { id: 'shaft', name: ['Shaft with shoulder and groove', 'العمود والكتف والمجرى'], role: ['Shoulder on one side of the bearing, circlip groove on the other.', 'كتف على ناحية من البلية ومجرى السيكلبس على الناحية التانية.'], mat: 'steel', ex: [0, 0, 0],
           s: [{ t: 'lathe', ax: 'x', pts: sharp([[0, -6], [1.3, -6], [1.3, -1.2], [1.0, -1.2], [1.0, 0.22], [0.93, 0.22], [0.93, 0.42], [1.0, 0.42], [1.0, 6], [0, 6]], 0.01) }] },
         { id: 'bearing', name: ['Ball bearing 6204', 'بلية 6204'], role: ['Held on the shaft by shoulder + external circlip, in the housing by shoulder + internal circlip.', 'ماسكها على العمود الكتف والسيكلبس الخارجي، وفي الكرسي الكتف والسيكلبس الداخلي.'], mat: 'steel', ex: [4, 0, 0],
-          s: [{ t: 'cyl', r: 2.35, ri: 2.03, h: 1.4, ax: 'x', p: [-0.5, 0, 0] }, { t: 'cyl', r: 1.32, ri: 1.0, h: 1.4, ax: 'x', p: [-0.5, 0, 0] }, { t: 'balls', n: 8, R: 1.67, r: 0.34, ax: 'x', p: [-0.5, 0, 0], m: 'chrome' }] },
+          s: [{ t: 'cyl', r: 2.35, ri: 2.03, h: 1.4, ax: 'x', p: [-0.5, 0, 0] }, { t: 'cyl', r: 1.32, ri: 1.02, h: 1.4, ax: 'x', p: [-0.5, 0, 0] }, { t: 'balls', n: 8, R: 1.67, r: 0.34, ax: 'x', p: [-0.5, 0, 0], m: 'chrome' }] },
         { id: 'ext_circlip', name: ['External circlip (DIN 471)', 'سيكلبس خارجي (DIN 471)'], role: ['Ring smaller than the shaft: opened with pliers, springs into the shaft groove.', 'حلقة أصغر من العمود، بتتفتح بالزرادية وتنط في مجرى العمود.'], mat: 'black', ex: [7.5, 0, 0], cut: false,
           s: [{ t: 'ext', ax: 'x', d: 0.12, p: [0.32, 0, 0], pts: ring(0.94, 1.2, 22) }, { ...ear(1.32, 112, 0.22, 0.08), p: [0.32, 0, 0] }, { ...ear(1.32, 68, 0.22, 0.08), p: [0.32, 0, 0] }] },
         { id: 'housing', name: ['Housing with bore groove', 'الكرسي ومجرى الخرم'], role: ['Bore with a shoulder on one side and a circlip groove on the other.', 'خرم فيه كتف من ناحية ومجرى سيكلبس من الناحية التانية.'], mat: 'cast', ex: [-9.5, 0, 0],

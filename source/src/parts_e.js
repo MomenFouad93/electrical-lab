@@ -19,6 +19,7 @@
     return c.prog;
   }
   EL.progOf = progOf;
+  EL.AI_MAX = 11.852; // V: a 0-10 V input keeps counting above 10 V (27648) up to 11.76 V (32511), beyond that it reads 32767 = overflow
   function zeros(n) { return new Array(n).fill(0); }
   function mkEnv(st, circuit, nQ) {
     return {
@@ -61,7 +62,7 @@
         const st = p.state, out = [];
         if (st.burnt) return out;
         out.push(Z(P(p, 'LP'), P(p, 'M'), 24 / 0.12, 0, { tag: 'sup', noAC: true }));
-        for (let i = 0; i < nI; i++) out.push(Z(P(p, 'I' + i), P(p, 'M'), 3500, 0, { tag: 'i' + i, noAC: true }));
+        for (let i = 0; i < nI; i++) out.push(Z(P(p, 'I' + i), P(p, 'M'), 6000, 0, { tag: 'i' + i, noAC: true })); // 4 mA at 24 V, like a real 24 V DC input
         out.push(Z(P(p, 'AI0'), P(p, 'M'), 100000, 0, { tag: 'ai0', noAC: true }), Z(P(p, 'AI1'), P(p, 'M'), 100000, 0, { tag: 'ai1', noAC: true }));
         for (let i = 0; i < nQ; i++) {
           const on = st.sup && st.run && st.q[i] && !st.ovl[i] && !(i === 0 && p.fault === 'out0');
@@ -79,18 +80,22 @@
         st.v = v;
         if (!st.burnt && (r.vac > 60 || v > 36)) { st.burnt = true; EL.emit('burn', p, 'overvoltage on the 24 V supply'); }
         st.sup = !st.burnt && p.fault !== 'dead' && v >= 19.2 && v <= 30;
-        if (!st.sup) { st.q = zeros(nQ); st.i = zeros(nI); st.ao = zeros(1); if (typeof st.ldT === 'number') st.ldOff = 1; return; } // ldOff: it was off (kept in saved files, see LD.run)
+        if (!st.sup) { st.q = zeros(nQ); st.i = zeros(nI); st.ao = zeros(1); st.txOff = 1; if (typeof st.ldT === 'number') st.ldOff = 1; return; } // ldOff: it was off (kept in saved files, see LD.run)
         for (let i = 0; i < nI; i++) {
           const vi = i === 0 && p.fault === 'in0' ? 0 : sim.vdc(P(p, 'I' + i), P(p, 'M'));
           if (vi >= 15) st.i[i] = 1; else if (vi <= 5) st.i[i] = 0;
         }
-        for (let k = 0; k < 2; k++) st.ai[k] = Math.max(0, Math.min(10, sim.vdc(P(p, 'AI' + k), P(p, 'M'))));
+        for (let k = 0; k < 2; k++) st.ai[k] = Math.max(0, Math.min(EL.AI_MAX, sim.vdc(P(p, 'AI' + k), P(p, 'M'))));
         if (p.props.mode === 'ladder' && EL.ladder) {
           if (st.run) EL.ladder.run(p, st, dt, circuit, nQ); else { st.q = zeros(nQ); st.err = 0; if (typeof st.ldT === 'number') st.ldOff = 1; }
         } else {
           const prog = progOf(p);
           st.err = prog.errors.length;
-          if (st.run) EL.logic.run(prog, mkEnv(st, circuit, nQ), dt); else st.q = zeros(nQ);
+          if (st.run) {
+            // warm restart after a power cut or STOP -> RUN, same as the ladder: M bits, timers, latches and edges start from zero (nothing is retentive in the text mode)
+            if (st.txOff) { st.m = zeros(16); EL.logic.reset(prog); st.txOff = 0; }
+            EL.logic.run(prog, mkEnv(st, circuit, nQ), dt);
+          } else { st.q = zeros(nQ); st.txOff = 1; }
         }
         for (let i = 0; i < nQ; i++) {
           if (st.ovl[i] > 0) st.ovl[i] = Math.max(0, st.ovl[i] - dt);
@@ -210,7 +215,8 @@
       const prog = progOf(p);
       st.err = prog.errors.length;
       for (let i = 0; i < 6; i++) st.out[i] = prog.refs.write.has('Q' + i) ? 1 : 0;
-      if (!st.sup) { st.q = zeros(6); return; }
+      if (!st.sup) { st.q = zeros(6); st.txOff = 1; return; }
+      if (st.txOff) { st.m = zeros(8); EL.logic.reset(prog); st.txOff = 0; } // RAM is lost without supply
       for (let i = 0; i < 6; i++) { const vi = sim.vdc(P(p, 'D' + i), P(p, 'GND')); if (!st.out[i] || st.dmg[i]) { if (vi >= 3) st.i[i] = 1; else if (vi <= 1.5) st.i[i] = 0; } }
       for (let k = 0; k < 2; k++) st.ai[k] = Math.max(0, Math.min(5, sim.vdc(P(p, 'A' + k), P(p, 'GND'))));
       EL.logic.run(prog, mkEnv(st, circuit, 6), dt);

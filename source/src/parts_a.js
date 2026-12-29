@@ -132,6 +132,14 @@
   };
 
   /* ---------------- breakers ---------------- */
+  /* class 10 thermal curve of the MPCB and the overload relay: t = K / (x² - 1), x = I / Ir.
+     K = 508 up to 4.5 x (6.8 min at 1.5 x, 98 s at 2.5 x), then down to 455 from 6 x (9 s at 7.2 x; IEC 60947-4-1 class 10: 4-10 s).
+     A wire with Iz = Ir burns from cold after 95·ln(x² / (x² - 5)) s, so the relay is faster at every multiple.
+     Both have phase-loss sensitivity: with one pole dead they trip in a quarter of the time. */
+  EL.class10K = (x) => 508 - 53 * Math.max(0, Math.min(1, (x - 4.5) / 1.5));
+  EL.phaseLoss = (cur, Ir) => { const I = Math.max(...cur); return I > 0.5 * Ir && Math.min(...cur) < 0.5 * I; };
+  /* the bimetal stays warm while the motor runs: 30 % of the way to the trip at I = Ir, so a warm relay trips faster on a warm cable */
+  EL.warmHeat = (heat, x, dt, tau) => { const h = x > 0.5 ? 0.3 * Math.min(1, x * x) : 0; return heat + (h - heat) * Math.min(1, dt / tau); };
   function breaker(kind, poles) {
     const ids = poles === 1 ? [['1', '2']] : [['1', '2'], ['3', '4'], ['5', '6']];
     const w = poles === 1 ? 40 : 100, h = 100;
@@ -160,8 +168,7 @@
       update(p, sim, dt) {
         const st = p.state;
         if (!st.on || st.tripped) { st.heat = Math.max(0, st.heat - dt / 120 * st.heat); st.amps = 0; return; }
-        let I = 0;
-        ids.forEach((x, i) => { const r = EL.eRead(sim, p.id, 'k' + i); I = Math.max(I, r.iac, Math.abs(r.idc)); });
+        const cur = ids.map((x, i) => { const r = EL.eRead(sim, p.id, 'k' + i); return Math.max(r.iac, Math.abs(r.idc)); }), I = Math.max(...cur);
         st.amps = I;
         if (kind === 'ISOL') return;
         const In = d.rated(p);
@@ -169,9 +176,9 @@
         if (I > mag * In) { st.tripped = true; st.on = false; st.cause = 'short'; EL.emit('trip', p, 'magnetic'); return; }
         const r = I / In;
         // MCB: typical IEC 60898 thermal curve (no trip at 1.13 x, about 7 min at 1.45 x, 24 s at 2.55 x, 4 s at 4 x).
-        // MPCB: class 10 (10 s at 7.2 x Ir, about 7 min at 1.5 x).
-        const tTrip = kind === 'MPCB' ? 508 / (r * r - 1) : 60 / (r * r - 1) + 900 * Math.exp(-3 * (r - 1.13));
-        if (r > 1.13) st.heat += dt / tTrip; else st.heat = Math.max(0, st.heat - dt * st.heat / 120);
+        // MPCB: class 10, see EL.class10K.
+        const tTrip = kind === 'MPCB' ? EL.class10K(r) / (EL.phaseLoss(cur, In) ? 4 : 1) / (r * r - 1) : 60 / (r * r - 1) + 900 * Math.exp(-3 * (r - 1.13));
+        if (r > (kind === 'MPCB' ? 1.05 : 1.13)) st.heat += dt / tTrip; else if (kind === 'MPCB') st.heat = EL.warmHeat(st.heat, r, dt, 120); else st.heat = Math.max(0, st.heat - dt * st.heat / 120);
         if (st.heat >= 1) { st.tripped = true; st.on = false; st.cause = 'overload'; EL.emit('trip', p, 'thermal'); }
       },
       press(p, ev) {

@@ -104,4 +104,12 @@
   };
   X.set = function (on) { X.on = !!on; close(); const b = document.getElementById('btnExplain'); if (b) b.classList.toggle('on', X.on); document.body.classList.toggle('xp-mode', X.on); if (X.on) ui.toast(['Explain mode: tap any device or terminal. Tap ? again to go back to work.', 'وضع الشرح: اضغط على أي جهاز أو طرف. اضغط ؟ تاني عشان ترجع تشتغل.'], 'info', 4500); };
   X.close = close;
+  /* leaving the bench drawing ends the mode: another tab, another project or circuit (every one goes through ed.setCircuit) */
+  g.addEventListener('load', () => {
+    const off = () => { if (X.on) X.set(false); else close(); };
+    const show = ui.show;
+    if (show) ui.show = function (v) { if (ui.view && ui.view() !== v) off(); return show.apply(this, arguments); };
+    const ed = EL.bench && EL.bench.ed;
+    if (ed && ed.setCircuit) { const set = ed.setCircuit; ed.setCircuit = function () { off(); return set.apply(this, arguments); }; }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);

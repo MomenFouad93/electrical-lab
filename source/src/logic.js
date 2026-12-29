@@ -125,6 +125,8 @@
     });
     return prog;
   };
+  /* clears the memory of TON / TOF / TP / RISE / FALL / SR (a power-up or STOP -> RUN) */
+  L.reset = function (prog) { for (const n of prog.nodes) { n.t = 0; n.out = 0; n.prev = 0; n.on = false; } };
   /* env: {get(name), set(name, value), time}. Runs every line once. */
   L.run = function (prog, env, dt) {
     for (const ln of prog.lines) {

@@ -56,12 +56,14 @@
     if (lv === 1 && ids.length >= 4) for (const k of shuffle(ids, rnd).slice(0, 3)) {
       const nm = new Set([t.items[k].t[0]]), w = [];
       for (const x of shuffle(ids, rnd)) { const n = t.items[x].t; if (!nm.has(n[0]) && t.items[x].art !== t.items[k].art) { nm.add(n[0]); w.push(n); } if (w.length === 3) break; }
-      if (w.length === 3) out.push({ q: ['What is this?', 'ده إيه؟'], art: t.items[k].art, why: t.items[k].what, a: shuffle([{ t: t.items[k].t, ok: true }].concat(w.map((n) => ({ t: n, ok: false }))), rnd) });
+      if (w.length === 3) out.push({ q: ['What is this?', 'ده إيه؟'], art: t.items[k].art, why: LN.val(t.items[k].what, o), a: shuffle([{ t: t.items[k].t, ok: true }].concat(w.map((n) => ({ t: n, ok: false }))), rnd) });
     }
-    const J = t.journey.filter((s) => LN.vis(s, o) && t.items[s.n]);
+    const on = {}; for (const n of t.nodes) if (LN.vis(n, o)) on[n.id] = t.items[n.item];
+    /* only cards that are on the map with these options, by the name shown on the card */
+    const J = t.journey.filter((s) => LN.vis(s, o) && on[s.n]).map((s) => ({ t: t.nodes.find((n) => n.id === s.n).t || on[s.n].t }));
     if (lv === 2 && J.length >= 6 && !t.noNext) for (const i of shuffle(J.slice(0, -1).map((_, i) => i), rnd).slice(0, 2)) {
-      const cur = t.items[J[i].n], nx = t.items[J[i + 1].n]; if (cur.t[0] === nx.t[0]) continue;
-      const w = shuffle(J.filter((_, j) => Math.abs(j - i) > 1).map((s) => t.items[s.n].t).filter((n, j, A) => n[0] !== nx.t[0] && n[0] !== cur.t[0] && A.findIndex((m) => m[0] === n[0]) === j), rnd).slice(0, 3);
+      const cur = J[i], nx = J[i + 1]; if (cur.t[0] === nx.t[0]) continue;
+      const w = shuffle(J.filter((_, j) => Math.abs(j - i) > 1).map((s) => s.t).filter((n, j, A) => n[0] !== nx.t[0] && n[0] !== cur.t[0] && A.findIndex((m) => m[0] === n[0]) === j), rnd).slice(0, 3);
       if (w.length === 3) out.push({ q: ['What comes right after this stage: ' + cur.t[0] + '?', 'إيه اللي بييجي على طول بعد: ' + cur.t[1] + '؟'], a: shuffle([{ t: nx.t, ok: true }].concat(w.map((n) => ({ t: n, ok: false }))), rnd) });
     }
     return out;

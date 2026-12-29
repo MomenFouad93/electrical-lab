@@ -658,7 +658,7 @@
     }
     // always on
     const nOps = rec.ops.start.length + rec.ops.latched.length + rec.ops.breakers.length;
-    if (nOps) for (const p of real) { const L = rec.loads[p.id]; if (!L || !L.ever || !meta(p).hazard && !['load', 'led'].includes(kindOf(p))) continue; if (L.steps.length > 3 && L.steps.every(Boolean) && p.type !== 'PLC24' && kindOf(p) !== 'ic') { add('info', 'always_on', A(p.tag + ' is energised in every test: no switch in the circuit controls it.', p.tag + ' شغال في كل اختبار: مفيش مفتاح في الدايرة بيتحكم فيه.'), { refs: [p.id] }); mark(p.id, 'w', A('always on', 'شغال دايما')); } }
+    if (nOps) for (const p of real) { const L = rec.loads[p.id]; if (!L || !L.ever || !meta(p).hazard && !['load', 'led'].includes(kindOf(p))) continue; if (L.steps.length > 3 && L.steps.every(Boolean) && rec.steps.every((s0) => s0.parts[p.id].lv) /* supply, not speed: a motor still coasts after Stop */ && p.type !== 'PLC24' && kindOf(p) !== 'ic') { add('info', 'always_on', A(p.tag + ' is energised in every test: no switch in the circuit controls it.', p.tag + ' شغال في كل اختبار: مفيش مفتاح في الدايرة بيتحكم فيه.'), { refs: [p.id] }); mark(p.id, 'w', A('always on', 'شغال دايما')); } }
     // sort findings
     const order = { error: 0, warn: 1, info: 2, ok: 3 };
     F.sort((a, b) => order[a.sev] - order[b.sev]);

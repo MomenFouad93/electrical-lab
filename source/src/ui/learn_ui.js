@@ -222,7 +222,7 @@
   }
   function runStep(m, i) {
     const t = topic(), S = m.steps.filter((s) => LN.vis(s, optsOf(t))); i = Math.max(0, Math.min(S.length - 1, i)); st.ms = i; const s = S[i];
-    const on = new Set(val(s.on) || []), P = new Set(lay.pipes.filter((p) => on.has(p.a) && on.has(p.b) && !(s.no || []).includes(p.id)).map((p) => p.id)); light(on, P, s.at || null); root.classList.add('open');
+    const on = new Set(val(s.on) || []), P = new Set(lay.pipes.filter((p) => on.has(p.a) && on.has(p.b) && !(s.no || []).includes(p.id)).map((p) => p.id)); const at = val(s.at) && lay.pos[val(s.at)] ? val(s.at) : [...on].find((x) => lay.pos[x]) || null; light(on, P, at); root.classList.add('open');
     if (i === S.length - 1) LN.markMode(t.id, m.id);
     const tot = S.reduce((a, x) => a + (val(x.min) || 0), 0), el = S.slice(0, i).reduce((a, x) => a + (val(x.min) || 0), 0), tx = (x) => (x >= 60 ? fmt(x / 60) + ' ' + T(['h', 'س']) : fmt(x) + ' ' + T(['min', 'د']));
     const play = h('button', { class: 'btn pri', id: 'lnPlay', onclick: () => { if (tm) { stop(); runStep(m, st.ms); } else { tm = setInterval(() => { if (st.ms >= S.length - 1) { stop(); runStep(m, st.ms); } else runStep(m, st.ms + 1); }, 6000); runStep(m, st.ms >= S.length - 1 ? 0 : st.ms); } }, text: tm ? '⏸ ' + T(['Pause', 'وقّف']) : '▶ ' + T(['Run', 'شغّل']) });
@@ -231,7 +231,7 @@
       h('div', { class: 'ln-now' }, h('b', { text: i + 1 + '. ' + TV(s.t) }), h('p', { text: TV(s.d) }), s.v ? grid(s.v, 'kv2') : null, s.warn ? h('p', { class: 'ln-warn', text: TV(s.warn) }) : null),
       m.use ? sec(['Used in this mode', 'بيستخدم في الوضع ده'], ul(m.use)) : null,
       h('ol', { class: 'ln-line' }, S.map((x, k) => h('li', { class: k === i ? 'on' : k < i ? 'ok' : '', onclick: () => { stop(); runStep(m, k); } }, h('span', { text: TV(x.t) }), val(x.min) ? h('small', { text: tx(val(x.min)) }) : null))));
-    focusNode(s.at || [...on][0]);
+    focusNode(at);
   }
 
   /* ---------- reference tables ---------- */

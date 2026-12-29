@@ -19,7 +19,7 @@ git add -A -- . ':!source/dist' ':!source/pwa' ':!source/private' ':!source/test
 git -c user.name="Momen Fouad" -c user.email="MomenFouad93@users.noreply.github.com" commit -q -F - <<MSG
 ${MSG:-Update}
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: ${SESSION:-https://claude.ai/code/session_01JTXrCgRszfXidh41fugtWm}
 MSG
 git -c push.negotiate=true push -q origin main

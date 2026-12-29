@@ -131,7 +131,7 @@
         if (!w) return 0;
         if (w.area === 'K') return w.v;
         if (w.area === 'MW') return st.mw[w.k] || 0;
-        if (w.area === 'IW') return Math.round(Math.max(0, Math.min(10, st.ai[w.i] || 0)) / 10 * FULL);
+        if (w.area === 'IW') { const n = Math.round(Math.max(0, st.ai[w.i] || 0) / 10 * FULL); return n > 32511 ? 32767 : n; } // over-range to 32511 (11.76 V), then overflow
         if (w.area === 'QW') return Math.round(((st.ao && st.ao[0]) || 0) / 10 * FULL);
         if (w.area === 'TV') return st.tm[w.k] ? Math.round(st.tm[w.k].et * 10) / 10 : 0;
         if (w.area === 'CV') return st.ct[w.k] ? st.ct[w.k].cv : 0;
@@ -232,7 +232,7 @@
           case 'MOVE': if (rung) M.setWord(o.out, M.word(o.in)); val = [M.word(o.in), M.word(o.out)]; break;
           default: {
             const x = M.word(o.a), y = M.word(o.b);
-            if (rung) { let r = 0; if (o.t === 'ADD') r = x + y; else if (o.t === 'SUB') r = x - y; else if (o.t === 'MUL') r = x * y; else { if (y === 0) { eno = false; errs++; } else r = x / y; } if (eno && (r > 32767 || r < -32768)) eno = false; /* Int overflow: ENO = 0 like the CPU */ if (eno || o.t !== 'DIV') M.setWord(o.out, r); }
+            if (rung) { let r = 0; if (o.t === 'ADD') r = x + y; else if (o.t === 'SUB') r = x - y; else if (o.t === 'MUL') r = x * y; else { if (y === 0) { eno = false; errs++; } else r = Math.trunc(x / y); /* Int / Int drops the fraction like the S7-1200 LAD DIV: 7/2 = 3, -7/2 = -3 */ } if (eno && (r > 32767 || r < -32768)) eno = false; /* Int overflow: ENO = 0 like the CPU */ if (eno || o.t !== 'DIV') M.setWord(o.out, r); }
             val = [x, y, M.word(o.out)];
           }
         }
