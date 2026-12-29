@@ -64,7 +64,7 @@
   /* rooms of the plant, top floor first; the second picture gives the room its depth */
   const ROOMS = [['hvac', ['ahu', 'cleanroom']], ['util', ['firetube', 'chiller']], ['water', ['ro', 'pwtank']], ['elec', ['oiltx', 'panel']], ['prod', ['press', 'fill']], ['mech', ['cpump', 'hxshell']], ['auto', ['plc', 'qa']], ['safe', ['padlock', 'camera']]];
 
-  HB.init = function () { root = $('#hubRoot'); ui.onRefresh(() => { if (ui.view() === 'hub') HB.render(); }); };
+  HB.init = function () { root = $('#hubRoot'); if (g.ResizeObserver) new ResizeObserver(() => fit()).observe(root.parentElement); else g.addEventListener('resize', fit); ui.onRefresh(() => { if (ui.view() === 'hub') HB.render(); }); };
   /* coming back from a card: the list stands where it was left */
   const scroller = () => root.parentElement, note = (k) => { keep[k] = scroller().scrollTop; };
   HB.onShow = () => { HB.render(); if (st.box && !st.branch && !st.case && !st.tool) scroller().scrollTop = keep[st.box] || 0; };
@@ -91,16 +91,29 @@
   function home() {
     const p = LN.load(), last = p.last && LN.map[p.last.id], first = !seen; seen = true;
     const tip = h('span', { class: 'hx-tip' }), sw = h('button', { class: 'hx-sw', id: 'hxPower', type: 'button', html: EL.hubArt.plant() }, tip), top = h('div', { class: 'hx-top' });
-    const set = () => { top.classList.toggle('hx-run', power); if (power) top.classList.remove('hx-dry'); sw.setAttribute('aria-pressed', String(power)); tip.textContent = power ? T(['Tap the plant to stop it', 'اضغط على المصنع عشان يقف']) : T(['Stopped. Tap to start', 'واقف. اضغط عشان يشتغل']); };
+    const set = () => { top.classList.toggle('hx-run', power); if (power) top.classList.remove('hx-dry'); sw.setAttribute('aria-pressed', String(power)); tip.textContent = power ? T(['Tap the plant to stop it', 'اضغط هنا يقف']) : T(['Stopped. Tap to start', 'واقف. اضغط عشان يشتغل']); };
     sw.addEventListener('click', () => { power = !power; set(); }); sw.setAttribute('aria-label', T(['Main switch of the small plant', 'المفتاح الرئيسي للمصنع الصغير']));
     top.append(h('div', { class: 'hx-hi' }, h('h1', {}, h('span', { text: T(['Welcome to the', 'أهلًا بيك في']) }), ' ', h('span', { text: T(['Engineering Hub', 'هاب الهندسة']) })), h('p', { text: hello() }), last ? h('button', { class: 'btn', id: 'hbLast', onclick: () => EL.learnUI.open(last.id, p.last.tab), text: T(['Continue', 'كمّل']) + ': ' + T(last.t) }) : null), sw);
     set(); if (first && power) { top.classList.remove('hx-run'); top.classList.add('hx-dry'); setTimeout(() => { if (power) set(); }, 380); }
-    root.append(h('div', { class: 'hx' + (first ? ' hx-new' : '') }, top, h('div', { class: 'hx-boxes' }, BOXES.map(([k, t, d]) => h('button', { class: 'hx-box b-' + k, type: 'button', 'data-box': k, onclick: (e) => openFrom(k, e.currentTarget) }, h('span', { class: 'hx-bob' }, h('span', { class: 'hx-in' }, h('span', { class: 'hx-pic', html: EL.hubArt[k]() }), h('span', { class: 'hx-tx' }, h('b', { text: T(t) }), h('small', { text: T(d) })))))))));
+    const page = h('div', { class: 'hx hx-home' + (first ? ' hx-new' : '') + (last ? ' hx-last' : '') }, top, h('div', { class: 'hx-boxes' }, BOXES.map(([k, t, d]) => h('button', { class: 'hx-box b-' + k, type: 'button', 'data-box': k, onclick: (e) => openFrom(k, e.currentTarget) }, h('span', { class: 'hx-bob' }, h('span', { class: 'hx-in' }, h('span', { class: 'hx-pic', html: EL.hubArt[k]() }), h('span', { class: 'hx-tx' }, h('b', { text: T(t) }), h('small', { text: T(d) }))))))));
+    root.append(page);
     const foot = h('div', { class: 'hx-foot' }, h('button', { class: 'btn', id: 'hbRec', onclick: () => EL.record.open(), text: T(['My record', 'سجلي']) }), h('button', { class: 'btn', onclick: () => EL.go('guide'), text: T(['Guide', 'الدليل']) }));
     const th = h('button', { class: 'btn', id: 'hbTheme' }), lab = () => { th.textContent = EL.theme.get() === 'dark' ? '☀ ' + T(['Light', 'فاتح']) : '☾ ' + T(['Dark', 'داكن']); }; th.addEventListener('click', () => { EL.theme.set(EL.theme.get() === 'dark' ? 'light' : 'dark'); lab(); }); lab(); foot.append(th);
     const start = HB.startOn(); foot.append(h('label', { class: 'hb-start' }, h('span', { text: T(['Open the app on', 'افتح التطبيق على']) }), h('select', { id: 'hbStart', onchange: (e) => { try { localStorage.setItem('ellab.start', e.target.value); } catch (x) {} } }, [['hub', ['Home', 'الرئيسية']], ['bench', ['My bench', 'المعمل بتاعي']]].map(([v, n]) => h('option', { value: v, selected: start === v ? true : null, text: T(n) })))));
-    root.append(foot);
+    page.append(foot); fit();
   }
+  /* the home screen measures the room it has and shares it out, so that the welcome panel and all five boxes are seen at once:
+     4 + 1 on a wide screen, 2 + 2 + 1 on a phone or an upright tablet, 5 in a row on a phone on its side. Very small screens scroll. */
+  function fit() {
+    const p = root && root.querySelector('.hx-home'); if (!p) return; const sc = scroller(), cs = getComputedStyle(sc), W = sc.clientWidth, H = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); if (H < 50) return;
+    const c = H < 430 && W >= 560 ? 'c5' : W > 1000 ? 'c4' : 'c2', ph = W <= 600, foot = p.querySelector('.hx-foot'), top = p.querySelector('.hx-top');
+    for (const k of ['c2', 'c4', 'c5']) p.classList.toggle(k, k === c); p.classList.toggle('ph', ph); p.classList.toggle('short', c === 'c4' && H < 660); p.classList.remove('tight', 'low');
+    const gap = ph || c === 'c5' ? 8 : 14, own = c === 'c5' ? 0 : ph ? 78 : 116, rows = c === 'c2' ? 2 : 1, below = ph || c === 'c5', room = () => (H - top.offsetHeight - gap - (own ? own + gap : 0) - (rows - 1) * gap - (below ? 0 : foot.offsetHeight + 16)) / rows;
+    if (room() < 138) p.classList.add('tight'); if (room() < 96) p.classList.add('low'); // tight: no small texts in the boxes; low: no greeting line
+    const r = Math.max(p.classList.contains('low') ? 78 : p.classList.contains('tight') ? 92 : 120, Math.min(room(), c === 'c4' ? 400 : c === 'c5' ? 220 : ph ? 260 : 330));
+    p.style.setProperty('--row', Math.floor(r) + 'px'); p.style.setProperty('--own', own + 'px'); p.style.setProperty('--gap', gap + 'px');
+  }
+  HB.fit = fit;
   /* the box grows until it covers the screen, the new screen is drawn behind it, then the colour fades */
   let moving = false; const head = () => { const t = root.querySelector('.hx-band h2'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } };
   function openFrom(k, el) {

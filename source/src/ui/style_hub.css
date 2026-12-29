@@ -131,3 +131,27 @@ html[data-theme=dark] .hx-box:focus-visible{outline-color:#fff}
 .mt-views{display:grid;gap:12px}.mt>.mt-note{grid-column:1/-1}
 @media (max-width:900px){.mt-views{grid-template-columns:1fr 1fr;gap:8px}.mt-views .mt-res{gap:4px 14px;padding:7px 9px}.mt-views .mt-res b{font-size:15px}.mt-views .mt-res em{margin:0;font-size:13px}.mt-views h3{font-size:15px}.mt{grid-template-columns:1fr}.mt[data-tool=align]>div:nth-child(2){order:-1}}
 .hx-site{margin:12px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+/* ---- the home screen fits the screen it is on (sizes come from fit() in hub.js) ---- */
+.hx-home .hx-boxes{margin-top:var(--gap,14px);gap:var(--gap,14px);grid-auto-rows:var(--row,250px)}
+.hx-home.c4 .hx-boxes{grid-template-columns:repeat(4,1fr);grid-template-rows:var(--row,250px) var(--own,116px)}
+.hx-home.c2 .hx-boxes{grid-template-columns:repeat(2,1fr);grid-template-rows:var(--row,250px) var(--row,250px) var(--own,116px)}
+.hx-home.c5 .hx-boxes{grid-template-columns:repeat(5,1fr);grid-template-rows:var(--row,170px)}
+.hx-home .hx-box{min-width:0;min-height:0;height:100%}.hx-home .hx-box .hx-in{min-height:0}
+.hx-home .hx-box .hx-pic{min-height:0;overflow:visible}.hx-home .hx-box .hx-pic svg{height:100%;max-height:200px}
+.hx-home .hx-tx{flex:0 0 auto}.hx-home .hx-foot{margin-top:16px}
+.hx-home.c5 .hx-box.b-safe{grid-column:auto}.hx-home.c5 .b-safe .hx-in,[dir=rtl] .hx-home.c5 .b-safe .hx-in{flex-direction:column;align-items:stretch;padding:0;gap:0}.hx-home.c5 .b-safe .hx-in .hx-pic{flex:1;padding:8px 8px 0}.hx-home.c5 .b-safe .hx-in .hx-tx,[dir=rtl] .hx-home.c5 .b-safe .hx-in .hx-tx{flex:0 0 auto;padding:2px 10px 11px}
+.hx-home.c5 .hx-tx{padding:2px 10px 11px}.hx-home.c5 .hx-tx b{font-size:16px}.hx-home.c5 .hx-tx small{font-size:11.5px;line-height:1.3;min-height:2.6em}
+.hx-home.c5 .hx-top{grid-template-columns:1fr 1.1fr;padding:8px 16px 0}.hx-home.c5 .hx-hi{padding-bottom:8px}.hx-home.c5 .hx-hi h1{font-size:20px}.hx-home.c5 .hx-hi h1 span{display:inline}.hx-home.c5 .hx-sw svg{max-height:78px}
+.hx-home.tight .hx-box:not(.b-safe) .hx-tx small,.hx-home.tight.c5 .hx-tx small{display:none}.hx-home.low .hx-hi p{display:none}
+.hx-home.c4 .hx-top{padding-top:16px}.hx-home.c4 .hx-sw svg{max-height:min(25vh,240px)}
+.hx-home.c2:not(.ph) .hx-sw svg{max-height:22vh}.hx-home.c2 .hx-tip{position:absolute;inset-inline:auto;left:14px;right:auto;top:2px;padding:0;text-align:left}
+.hx-home.ph .hx-top{padding:12px 14px 0;border-radius:16px}.hx-home.ph .hx-hi h1{font-size:clamp(18px,5.6vw,27px);letter-spacing:-.4px}.hx-home.ph .hx-hi h1 span{display:inline}.hx-home.ph .hx-hi p{margin-top:3px;font-size:14px}
+.hx-home.ph.hx-last .hx-hi p{display:none}#hubRoot .hx-home.ph .hx-hi .btn{margin-top:7px;min-height:36px;padding:5px 12px;font-size:14px}
+.hx-home.ph .hx-sw{margin-top:0}.hx-home.ph .hx-tip{font-size:11.5px;top:5px}
+.hx-home.ph .hx-pic{padding:9px 8px 0}.hx-home.ph .hx-tx{padding:2px 12px 12px}.hx-home.ph .hx-tx b{font-size:19px}.hx-home.ph .hx-tx small{font-size:12px;line-height:1.3;min-height:2.6em;margin-top:1px}
+.hx-home.ph .b-safe .hx-in .hx-pic{padding:5px 0 10px}.hx-home.ph .b-safe .hx-in .hx-tx{padding-bottom:6px}.hx-home.ph .b-safe .hx-tx small{min-height:0}
+.hx-home.short .hx-top{padding:10px 22px 0}.hx-home.short .hx-hi{padding-bottom:12px}.hx-home.short .hx-hi h1{font-size:30px}.hx-home.short .hx-hi p{margin-top:5px;font-size:15px}.hx-home.short .hx-hi .btn{margin-top:8px}.hx-home.short.hx-last .hx-hi p{display:none}.hx-home.short .hx-sw svg{max-height:138px}.hx-home.short .hx-pic{padding:12px 14px 0}.hx-home.short .hx-tx{padding:4px 18px 14px}.hx-home.short .hx-tx b{font-size:22px}.hx-home.short .hx-tx small{min-height:0}
+.hx-home:not(.ph):not(.c5) .b-safe .hx-in .hx-pic svg{max-height:92px}
+/* long languages: the hint never runs over the pipe */
+.hx-home.ph .hx-tip{max-width:41%;line-height:1.15}
+.hx-home.ph .b-safe .hx-tx small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.hx-home.ph.low .b-safe .hx-tx small{display:none}

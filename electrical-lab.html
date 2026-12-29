@@ -1028,6 +1028,30 @@ html[data-theme=dark] .hx-box:focus-visible{outline-color:#fff}
 .mt-views{display:grid;gap:12px}.mt>.mt-note{grid-column:1/-1}
 @media (max-width:900px){.mt-views{grid-template-columns:1fr 1fr;gap:8px}.mt-views .mt-res{gap:4px 14px;padding:7px 9px}.mt-views .mt-res b{font-size:15px}.mt-views .mt-res em{margin:0;font-size:13px}.mt-views h3{font-size:15px}.mt{grid-template-columns:1fr}.mt[data-tool=align]>div:nth-child(2){order:-1}}
 .hx-site{margin:12px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+/* ---- the home screen fits the screen it is on (sizes come from fit() in hub.js) ---- */
+.hx-home .hx-boxes{margin-top:var(--gap,14px);gap:var(--gap,14px);grid-auto-rows:var(--row,250px)}
+.hx-home.c4 .hx-boxes{grid-template-columns:repeat(4,1fr);grid-template-rows:var(--row,250px) var(--own,116px)}
+.hx-home.c2 .hx-boxes{grid-template-columns:repeat(2,1fr);grid-template-rows:var(--row,250px) var(--row,250px) var(--own,116px)}
+.hx-home.c5 .hx-boxes{grid-template-columns:repeat(5,1fr);grid-template-rows:var(--row,170px)}
+.hx-home .hx-box{min-width:0;min-height:0;height:100%}.hx-home .hx-box .hx-in{min-height:0}
+.hx-home .hx-box .hx-pic{min-height:0;overflow:visible}.hx-home .hx-box .hx-pic svg{height:100%;max-height:200px}
+.hx-home .hx-tx{flex:0 0 auto}.hx-home .hx-foot{margin-top:16px}
+.hx-home.c5 .hx-box.b-safe{grid-column:auto}.hx-home.c5 .b-safe .hx-in,[dir=rtl] .hx-home.c5 .b-safe .hx-in{flex-direction:column;align-items:stretch;padding:0;gap:0}.hx-home.c5 .b-safe .hx-in .hx-pic{flex:1;padding:8px 8px 0}.hx-home.c5 .b-safe .hx-in .hx-tx,[dir=rtl] .hx-home.c5 .b-safe .hx-in .hx-tx{flex:0 0 auto;padding:2px 10px 11px}
+.hx-home.c5 .hx-tx{padding:2px 10px 11px}.hx-home.c5 .hx-tx b{font-size:16px}.hx-home.c5 .hx-tx small{font-size:11.5px;line-height:1.3;min-height:2.6em}
+.hx-home.c5 .hx-top{grid-template-columns:1fr 1.1fr;padding:8px 16px 0}.hx-home.c5 .hx-hi{padding-bottom:8px}.hx-home.c5 .hx-hi h1{font-size:20px}.hx-home.c5 .hx-hi h1 span{display:inline}.hx-home.c5 .hx-sw svg{max-height:78px}
+.hx-home.tight .hx-box:not(.b-safe) .hx-tx small,.hx-home.tight.c5 .hx-tx small{display:none}.hx-home.low .hx-hi p{display:none}
+.hx-home.c4 .hx-top{padding-top:16px}.hx-home.c4 .hx-sw svg{max-height:min(25vh,240px)}
+.hx-home.c2:not(.ph) .hx-sw svg{max-height:22vh}.hx-home.c2 .hx-tip{position:absolute;inset-inline:auto;left:14px;right:auto;top:2px;padding:0;text-align:left}
+.hx-home.ph .hx-top{padding:12px 14px 0;border-radius:16px}.hx-home.ph .hx-hi h1{font-size:clamp(18px,5.6vw,27px);letter-spacing:-.4px}.hx-home.ph .hx-hi h1 span{display:inline}.hx-home.ph .hx-hi p{margin-top:3px;font-size:14px}
+.hx-home.ph.hx-last .hx-hi p{display:none}#hubRoot .hx-home.ph .hx-hi .btn{margin-top:7px;min-height:36px;padding:5px 12px;font-size:14px}
+.hx-home.ph .hx-sw{margin-top:0}.hx-home.ph .hx-tip{font-size:11.5px;top:5px}
+.hx-home.ph .hx-pic{padding:9px 8px 0}.hx-home.ph .hx-tx{padding:2px 12px 12px}.hx-home.ph .hx-tx b{font-size:19px}.hx-home.ph .hx-tx small{font-size:12px;line-height:1.3;min-height:2.6em;margin-top:1px}
+.hx-home.ph .b-safe .hx-in .hx-pic{padding:5px 0 10px}.hx-home.ph .b-safe .hx-in .hx-tx{padding-bottom:6px}.hx-home.ph .b-safe .hx-tx small{min-height:0}
+.hx-home.short .hx-top{padding:10px 22px 0}.hx-home.short .hx-hi{padding-bottom:12px}.hx-home.short .hx-hi h1{font-size:30px}.hx-home.short .hx-hi p{margin-top:5px;font-size:15px}.hx-home.short .hx-hi .btn{margin-top:8px}.hx-home.short.hx-last .hx-hi p{display:none}.hx-home.short .hx-sw svg{max-height:138px}.hx-home.short .hx-pic{padding:12px 14px 0}.hx-home.short .hx-tx{padding:4px 18px 14px}.hx-home.short .hx-tx b{font-size:22px}.hx-home.short .hx-tx small{min-height:0}
+.hx-home:not(.ph):not(.c5) .b-safe .hx-in .hx-pic svg{max-height:92px}
+/* long languages: the hint never runs over the pipe */
+.hx-home.ph .hx-tip{max-width:41%;line-height:1.15}
+.hx-home.ph .b-safe .hx-tx small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.hx-home.ph.low .b-safe .hx-tx small{display:none}
 
 /* Draw from a picture or PDF (src/ui/import_ai.js) */
 .modal .box.aim-box{max-width:760px}
@@ -1514,7 +1538,7 @@ html[data-theme=light] .gp-ic{background:#141f33;border-radius:7px}
   <section class="view" id="v-guide"><div class="scroll"><div class="wrapc guide" id="guideRoot"></div></div></section>
 </main>
 <div class="gtoasts" id="appToasts"></div>
-<script>window.EL = window.EL || {}; window.EL.BUILD = "20261229.1930";
+<script>window.EL = window.EL || {}; window.EL.BUILD = "20261229.2014";
 /* src/core.js */
 /* Core: namespace, language helper, circuit solver (complex MNA, per island, DC + AC superposition) */
 (function (g) {
@@ -35212,7 +35236,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
   /* rooms of the plant, top floor first; the second picture gives the room its depth */
   const ROOMS = [['hvac', ['ahu', 'cleanroom']], ['util', ['firetube', 'chiller']], ['water', ['ro', 'pwtank']], ['elec', ['oiltx', 'panel']], ['prod', ['press', 'fill']], ['mech', ['cpump', 'hxshell']], ['auto', ['plc', 'qa']], ['safe', ['padlock', 'camera']]];
 
-  HB.init = function () { root = $('#hubRoot'); ui.onRefresh(() => { if (ui.view() === 'hub') HB.render(); }); };
+  HB.init = function () { root = $('#hubRoot'); if (g.ResizeObserver) new ResizeObserver(() => fit()).observe(root.parentElement); else g.addEventListener('resize', fit); ui.onRefresh(() => { if (ui.view() === 'hub') HB.render(); }); };
   /* coming back from a card: the list stands where it was left */
   const scroller = () => root.parentElement, note = (k) => { keep[k] = scroller().scrollTop; };
   HB.onShow = () => { HB.render(); if (st.box && !st.branch && !st.case && !st.tool) scroller().scrollTop = keep[st.box] || 0; };
@@ -35239,16 +35263,29 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
   function home() {
     const p = LN.load(), last = p.last && LN.map[p.last.id], first = !seen; seen = true;
     const tip = h('span', { class: 'hx-tip' }), sw = h('button', { class: 'hx-sw', id: 'hxPower', type: 'button', html: EL.hubArt.plant() }, tip), top = h('div', { class: 'hx-top' });
-    const set = () => { top.classList.toggle('hx-run', power); if (power) top.classList.remove('hx-dry'); sw.setAttribute('aria-pressed', String(power)); tip.textContent = power ? T(['Tap the plant to stop it', 'اضغط على المصنع عشان يقف']) : T(['Stopped. Tap to start', 'واقف. اضغط عشان يشتغل']); };
+    const set = () => { top.classList.toggle('hx-run', power); if (power) top.classList.remove('hx-dry'); sw.setAttribute('aria-pressed', String(power)); tip.textContent = power ? T(['Tap the plant to stop it', 'اضغط هنا يقف']) : T(['Stopped. Tap to start', 'واقف. اضغط عشان يشتغل']); };
     sw.addEventListener('click', () => { power = !power; set(); }); sw.setAttribute('aria-label', T(['Main switch of the small plant', 'المفتاح الرئيسي للمصنع الصغير']));
     top.append(h('div', { class: 'hx-hi' }, h('h1', {}, h('span', { text: T(['Welcome to the', 'أهلًا بيك في']) }), ' ', h('span', { text: T(['Engineering Hub', 'هاب الهندسة']) })), h('p', { text: hello() }), last ? h('button', { class: 'btn', id: 'hbLast', onclick: () => EL.learnUI.open(last.id, p.last.tab), text: T(['Continue', 'كمّل']) + ': ' + T(last.t) }) : null), sw);
     set(); if (first && power) { top.classList.remove('hx-run'); top.classList.add('hx-dry'); setTimeout(() => { if (power) set(); }, 380); }
-    root.append(h('div', { class: 'hx' + (first ? ' hx-new' : '') }, top, h('div', { class: 'hx-boxes' }, BOXES.map(([k, t, d]) => h('button', { class: 'hx-box b-' + k, type: 'button', 'data-box': k, onclick: (e) => openFrom(k, e.currentTarget) }, h('span', { class: 'hx-bob' }, h('span', { class: 'hx-in' }, h('span', { class: 'hx-pic', html: EL.hubArt[k]() }), h('span', { class: 'hx-tx' }, h('b', { text: T(t) }), h('small', { text: T(d) })))))))));
+    const page = h('div', { class: 'hx hx-home' + (first ? ' hx-new' : '') + (last ? ' hx-last' : '') }, top, h('div', { class: 'hx-boxes' }, BOXES.map(([k, t, d]) => h('button', { class: 'hx-box b-' + k, type: 'button', 'data-box': k, onclick: (e) => openFrom(k, e.currentTarget) }, h('span', { class: 'hx-bob' }, h('span', { class: 'hx-in' }, h('span', { class: 'hx-pic', html: EL.hubArt[k]() }), h('span', { class: 'hx-tx' }, h('b', { text: T(t) }), h('small', { text: T(d) }))))))));
+    root.append(page);
     const foot = h('div', { class: 'hx-foot' }, h('button', { class: 'btn', id: 'hbRec', onclick: () => EL.record.open(), text: T(['My record', 'سجلي']) }), h('button', { class: 'btn', onclick: () => EL.go('guide'), text: T(['Guide', 'الدليل']) }));
     const th = h('button', { class: 'btn', id: 'hbTheme' }), lab = () => { th.textContent = EL.theme.get() === 'dark' ? '☀ ' + T(['Light', 'فاتح']) : '☾ ' + T(['Dark', 'داكن']); }; th.addEventListener('click', () => { EL.theme.set(EL.theme.get() === 'dark' ? 'light' : 'dark'); lab(); }); lab(); foot.append(th);
     const start = HB.startOn(); foot.append(h('label', { class: 'hb-start' }, h('span', { text: T(['Open the app on', 'افتح التطبيق على']) }), h('select', { id: 'hbStart', onchange: (e) => { try { localStorage.setItem('ellab.start', e.target.value); } catch (x) {} } }, [['hub', ['Home', 'الرئيسية']], ['bench', ['My bench', 'المعمل بتاعي']]].map(([v, n]) => h('option', { value: v, selected: start === v ? true : null, text: T(n) })))));
-    root.append(foot);
+    page.append(foot); fit();
   }
+  /* the home screen measures the room it has and shares it out, so that the welcome panel and all five boxes are seen at once:
+     4 + 1 on a wide screen, 2 + 2 + 1 on a phone or an upright tablet, 5 in a row on a phone on its side. Very small screens scroll. */
+  function fit() {
+    const p = root && root.querySelector('.hx-home'); if (!p) return; const sc = scroller(), cs = getComputedStyle(sc), W = sc.clientWidth, H = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); if (H < 50) return;
+    const c = H < 430 && W >= 560 ? 'c5' : W > 1000 ? 'c4' : 'c2', ph = W <= 600, foot = p.querySelector('.hx-foot'), top = p.querySelector('.hx-top');
+    for (const k of ['c2', 'c4', 'c5']) p.classList.toggle(k, k === c); p.classList.toggle('ph', ph); p.classList.toggle('short', c === 'c4' && H < 660); p.classList.remove('tight', 'low');
+    const gap = ph || c === 'c5' ? 8 : 14, own = c === 'c5' ? 0 : ph ? 78 : 116, rows = c === 'c2' ? 2 : 1, below = ph || c === 'c5', room = () => (H - top.offsetHeight - gap - (own ? own + gap : 0) - (rows - 1) * gap - (below ? 0 : foot.offsetHeight + 16)) / rows;
+    if (room() < 138) p.classList.add('tight'); if (room() < 96) p.classList.add('low'); // tight: no small texts in the boxes; low: no greeting line
+    const r = Math.max(p.classList.contains('low') ? 78 : p.classList.contains('tight') ? 92 : 120, Math.min(room(), c === 'c4' ? 400 : c === 'c5' ? 220 : ph ? 260 : 330));
+    p.style.setProperty('--row', Math.floor(r) + 'px'); p.style.setProperty('--own', own + 'px'); p.style.setProperty('--gap', gap + 'px');
+  }
+  HB.fit = fit;
   /* the box grows until it covers the screen, the new screen is drawn behind it, then the colour fades */
   let moving = false; const head = () => { const t = root.querySelector('.hx-band h2'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } };
   function openFrom(k, el) {
