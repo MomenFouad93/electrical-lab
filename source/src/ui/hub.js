@@ -68,7 +68,7 @@
     if (st.case) { EL.cases.render(root, st.case); top.scrollTop = 0; return; }
     if (st.branch) { branch(st.branch); top.scrollTop = 0; return; }
     const p = LN.load(), last = p.last && LN.map[p.last.id];
-    root.append(h('div', { class: 'hb-head' }, h('h1', { text: T(['Lab Hub', 'لاب هاب']) }), h('p', { text: T(['Choose how you want to work, then the room.', 'اختار عايز تشتغل إزاي، وبعدين اختار الأوضة.']) }),
+    root.append(h('div', { class: 'hb-head' }, h('h1', { text: T(['Electrical & Mechanical Hub', 'هاب الكهرباء والميكانيكا']) }), h('p', { text: T(['Choose how you want to work, then the room.', 'اختار عايز تشتغل إزاي، وبعدين اختار الأوضة.']) }),
       h('div', { class: 'hb-me' }, last ? h('button', { class: 'btn pri', id: 'hbLast', onclick: () => EL.learnUI.open(last.id, p.last.tab), text: T(['Continue: ', 'كمّل: ']) + T(last.t) }) : null, h('button', { class: 'btn', id: 'hbRec', onclick: () => EL.record.open(), text: T(['My record', 'سجلي']) }))), modeSeg());
     const plant = h('div', { class: 'hb-plant' });
     for (const [id, arts] of ROOMS) { const b = LN.branches.find((x) => x.id === id), n = HB.list(id, st.mode).length; if (!n) continue;
@@ -77,14 +77,14 @@
     const foot = h('div', { class: 'hb-foot' });
     foot.append(h('button', { class: 'btn', onclick: () => EL.go('bench'), text: T(['My bench', 'المعمل بتاعي']) }), h('button', { class: 'btn', onclick: () => EL.go('projects'), text: T(['My projects', 'مشاريعي']) }));
     const th = h('button', { class: 'btn', id: 'hbTheme' }), lab = () => { th.textContent = EL.theme.get() === 'dark' ? '☀ ' + T(['Light', 'فاتح']) : '☾ ' + T(['Dark', 'داكن']); }; th.addEventListener('click', () => { EL.theme.set(EL.theme.get() === 'dark' ? 'light' : 'dark'); lab(); }); lab(); foot.append(th);
-    const start = HB.startOn(); foot.append(h('label', { class: 'hb-start' }, h('span', { text: T(['Open the app on', 'افتح التطبيق على']) }), h('select', { id: 'hbStart', onchange: (e) => { try { localStorage.setItem('ellab.start', e.target.value); } catch (x) {} } }, [['hub', ['Lab Hub', 'لاب هاب']], ['bench', ['My bench', 'المعمل بتاعي']]].map(([v, n]) => h('option', { value: v, selected: start === v ? true : null, text: T(n) })))));
+    const start = HB.startOn(); foot.append(h('label', { class: 'hb-start' }, h('span', { text: T(['Open the app on', 'افتح التطبيق على']) }), h('select', { id: 'hbStart', onchange: (e) => { try { localStorage.setItem('ellab.start', e.target.value); } catch (x) {} } }, [['hub', ['Home', 'الرئيسية']], ['bench', ['My bench', 'المعمل بتاعي']]].map(([v, n]) => h('option', { value: v, selected: start === v ? true : null, text: T(n) })))));
     root.append(foot);
   }
   HB.startOn = () => { try { return localStorage.getItem('ellab.start') === 'bench' ? 'bench' : 'hub'; } catch (e) { return 'hub'; } };
   function branch(id) {
     const b = LN.branches.find((x) => x.id === id); if (!b) { st.branch = null; HB.render(); return; }
     const av = MODES.map((m) => m[0]).filter((k) => HB.list(id, k).length); if (!av.includes(st.mode)) st.mode = av[0];
-    root.append(h('div', { class: 'ln-head' }, h('button', { class: 'btn', id: 'hbBack', onclick: () => HB.open(null), text: (EL.isRtl() ? '→ ' : '← ') + T(['Lab Hub', 'لاب هاب']) }), h('div', { class: 'grow' }, h('h2', { text: T(b.t) }), h('p', { class: 'mute', text: T(b.d) }))), modeSeg(id));
+    root.append(h('div', { class: 'ln-head' }, h('button', { class: 'btn', id: 'hbBack', onclick: () => HB.open(null), text: (EL.isRtl() ? '→ ' : '← ') + T(['Home', 'الرئيسية']) }), h('div', { class: 'grow' }, h('h2', { text: T(b.t) }), h('p', { class: 'mute', text: T(b.d) }))), modeSeg(id));
     const box = h('div', { class: 'ln-cards' }); root.append(box);
     for (const x of HB.list(id, st.mode)) {
       if (x.topic && !x.test) { const c = EL.learnUI.topicCard(x.topic); c.dataset.go = x.go; box.append(c); continue; }

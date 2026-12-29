@@ -1,11 +1,11 @@
 #7399
-Laboratoire électrique et mécanique
-Laboratório elétrico e mecânico
-电气与机械实验室
-Электро-механическая лаборатория
-Laboratorium elektryczno-mechaniczne
-Elektromos és gépészeti labor
-Laboratorio eléctrico y mecánico
+Hub électrique et mécanique
+Hub elétrico e mecânico
+电气与机械中心
+Электромеханический хаб
+Hub elektryczno-mechaniczny
+Elektromos és gépészeti hub
+Hub eléctrico y mecánico
 
 #7400
 Changer la disposition du tableau : Auto, Large (ordinateur) ou Haut (téléphone)

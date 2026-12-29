@@ -1,4 +1,4 @@
-# Electrical & Mechanical Lab
+# Electrical & Mechanical Hub
 
 Offline training app for maintenance teams: electrical bench with meters, 3D mechanical library, projects (panel + process plant + PLC ladder), LOTO practice board, PCB repair and inspection.
 

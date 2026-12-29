@@ -1,0 +1,11 @@
+Copyright (c) 2026 Momen Fouad. All rights reserved.
+
+This repository is public only so that the app can be hosted. No licence is granted
+to copy, modify, republish, sell or build on this code, its drawings or its texts
+without written permission. Opening and using the published app for training is allowed.
+
+Third-party parts keep their own licences: three.js (MIT, see source/src/vendor).
+Photos are loaded live from Wikimedia Commons under the licence shown with each photo.
+
+The app is a training simulation. It does not replace site procedures, equipment
+manuals or authorised isolation, and comes without warranty.

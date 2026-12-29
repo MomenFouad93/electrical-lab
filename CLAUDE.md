@@ -1,4 +1,6 @@
-# Electrical training lab: handoff for the next session
+# Electrical & Mechanical Hub: handoff for the next session
+
+Display name since 2026-12-29: "Electrical & Mechanical Hub" / "هاب الكهرباء والميكانيكا" (short E&M Hub). Repo, URL, folder and `ellab.*` keys keep the old name.
 
 Read this first. Continue from the current state; do not restart or re-scan the project from scratch.
 
@@ -56,8 +58,8 @@ i18n: strings are `[English, Arabic]` pairs; other languages come from `i18n/key
 - Mechanical category `power` (`src/mech_power.js`): diesel_genset, acb.
 - Ready project 'filling' (first in Projects, opens in Whole plant): IBC -> YV1 -> 1000 L tank (PNP LSH1/LSL1) -> transfer pump -> 150 L hopper (LSH2/LSL2) -> fill valve YV2 -> BOTTLE conveyor with capper (YV3, BG3 down, BG4 up), S7CPU ladder with dry-run protection, fault latch, counter C1. End-to-end test test/t_filling.js.
 
-## Lab Hub, Learning mode, record (2026-12-29)
-- The app opens on **Lab Hub** (`src/ui/hub.js`, view `hub`): mode (learn / practise / test) x branch (rooms of a plant). User setting `ellab.start` = hub | bench. `EL.go('kind:arg')` opens any place, `EL.canGo` hides what does not exist: never draw a cell without a target. Practical and test entries per branch: `PRACTICE`, `TEST` in hub.js; topics add their own.
+## Home (hub), Learning mode, record (2026-12-29)
+- The app opens on the hub (home screen) (`src/ui/hub.js`, view `hub`): mode (learn / practise / test) x branch (rooms of a plant). User setting `ellab.start` = hub | bench. `EL.go('kind:arg')` opens any place, `EL.canGo` hides what does not exist: never draw a cell without a target. Practical and test entries per branch: `PRACTICE`, `TEST` in hub.js; topics add their own.
 - **Learning** (view `learn`): engine `src/learn.js` (registry, progress `ellab.learn`, quiz, photos, xlsx writer), `learn_map.js` (cards on a grid + automatic pipe routing), `learn_art.js` (drawing kit), `ui/learn_ui.js`. A topic = `src/learn_<id>.js` + `src/learn_art_<id>.js`, picked up by build.js. Format: `tools/LEARN_FORMAT.md`. Check: `node test/t_learn.js [id]`; pictures: `node tools/art_sheet.js learn_art_<id>.js`.
 - Water limits are read from `water.js` tables; do not type them again.
 - Photos: only file names in `learn_photos.js`; author, licence and address come live from the Commons API and only open licences are shown (`LN.openLicence`). CSP in tools/pwa.js allows commons.wikimedia.org (connect) and upload.wikimedia.org (img). The sandbox cannot reach them: names were chosen from search results, never seen.
@@ -93,3 +95,4 @@ i18n: strings are `[English, Arabic]` pairs; other languages come from `i18n/key
 - 2026-12-16 (2): LOTO practice board labels never covered (test/ui_loto_labels.js): Q1 wire, screws, gauge readings beside the dial, valve texts, plug labels hide when plugged. Whole-plant splitter tooltip translated on language switch.
 - 2026-12-25: Cairo Digital Plant suite bar on top (shared `src/vendor/suite-bar.js`, bundled in the build so the hash CSP stays valid; config `src/ui/suite.js`): Servier mark + portal link, app name, language menu (all 9 languages, same `ellab.lang`) and version pill (= version.json build). The header language button and name are hidden (`src/ui/style_suite.css`); the version label is now the bar pill, not the language menu. Modals start under the bar; LOTO tall board sizes subtract `--suite-h`. Theme colour navy. Language tests click `#suite-bar .lb` then `#suite-bar .menu button[data-l=xx]`.
 - 2026-12-29: Lab Hub start screen, Learning mode, fault cases, record / certificate / skill matrix, timed LOTO exam with report, light theme, phone menu for all sections; LOTO exam mode crash fixed (steps after step 1 were missing without hints).
+- 2026-12-29 (2): App renamed "Electrical & Mechanical Hub" (Arabic, 7 other languages, icon name "E&M Hub"); same link, repo and storage keys. LICENSE added (all rights reserved). No behaviour change.

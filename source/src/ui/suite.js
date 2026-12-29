@@ -3,7 +3,7 @@
 (function (g) {
   const EL = g.EL, ui = EL.ui;
   const app = {};
-  for (const l of EL.langs) app[l.c] = l.c === 'ar' ? 'معمل الكهرباء والميكانيكا' : EL.tx('Electrical & Mechanical Lab', l.c);
+  for (const l of EL.langs) app[l.c] = l.c === 'ar' ? 'هاب الكهرباء والميكانيكا' : EL.tx('Electrical & Mechanical Hub', l.c);
   g.SUITE = {
     app,
     version: () => EL.BUILD || 'dev',

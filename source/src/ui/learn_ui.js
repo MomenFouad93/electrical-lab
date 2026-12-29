@@ -58,7 +58,7 @@
     return h('button', { class: 'ln-card', 'data-topic': t.id, onclick: () => LU.open(t.id) }, h('span', { class: 'ln-pic', html: LN.artSvg(t.art, { on: false }) }), h('span', { class: 'grow' }, h('b', { text: T(t.t) }), h('small', { text: T(t.d) }), bar(t)), dots(t.id));
   };
   function renderList() {
-    put(root, h('div', { class: 'ln-head' }, h('button', { class: 'btn', onclick: () => ui.show('hub'), text: back() + ' ' + T(['Lab Hub', 'لاب هاب']) }), h('div', { class: 'grow' }, h('h2', { text: T(['Learning mode', 'وضع التعلّم']) }), h('p', { class: 'mute', text: T(['Pick a system: see it, walk through it, run it, then test yourself.', 'اختار نظام: شوفه، امشي جواه، شغّله، وبعدين اختبر نفسك.']) }))));
+    put(root, h('div', { class: 'ln-head' }, h('button', { class: 'btn', onclick: () => ui.show('hub'), text: back() + ' ' + T(['Home', 'الرئيسية']) }), h('div', { class: 'grow' }, h('h2', { text: T(['Learning mode', 'وضع التعلّم']) }), h('p', { class: 'mute', text: T(['Pick a system: see it, walk through it, run it, then test yourself.', 'اختار نظام: شوفه، امشي جواه، شغّله، وبعدين اختبر نفسك.']) }))));
     for (const b of LN.branches) { const L = LN.ofBranch(b.id); if (L.length) put(root, h('h3', { class: 'ln-sec', text: T(b.t) }), h('div', { class: 'ln-cards' }, L.map(LU.topicCard))); }
   }
 

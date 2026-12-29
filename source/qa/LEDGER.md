@@ -21,7 +21,7 @@ Assistant mic (src/ui/assistant.js, 2026-12-08): keeps listening through pauses 
 | Packaging line, bottle conveyor | 4f0392f / 20261128.2134 | t_line t_bottle | qa/eng_line.md | engineer round 1 + QA 2026-11-28 |
 | Mechanical 3D, LOTO, PCB, Inspect, Guide | LOTO board tablets/rotation 2026-12-16 / 20261216; rest 4f0392f / 20261128.2134 | tools/mech_shot.js --check, t_loto_det t_pcb*, ui_loto_rot, ui_loto_ipad | qa/eng_mech.md | engineer round 1 + QA 2026-11-28 |
 | AI drawing import | 28b6954 / 20261128.1531 | t_ai_import ui_ai_import | - | mock-tested only (sandbox cannot reach the API) |
-| Lab Hub, learning mode (16 topics), fault cases, record, LOTO exam, light theme, Back button | 2026-12-29 | t_learn (data, all option mixes, sims), ui_hub d\|m en\|ar (every cell, card, step; photos mocked) | two engineering reviews + independent QA 2026-12-29 | pass; real photos and real phones not tested |
+| Home (hub), learning mode (16 topics), fault cases, record, LOTO exam, light theme, Back button | 2026-12-29 | t_learn (data, all option mixes, sims), ui_hub d\|m en\|ar (every cell, card, step; photos mocked) | two engineering reviews + independent QA 2026-12-29 | pass; real photos and real phones not tested |
 | PWA, security, languages, suite bar | 2026-12-25 / 20261225 (suite bar; update flow proven again: busy bar, idle auto-reload, no loop, offline; 9 languages switched from the bar) | e2e_pwa_security qa_lang qa_mobile lang_all | - | pass |
 
 ## Engineer examples kept (src/ex_*.js, Projects > "Engineer examples")

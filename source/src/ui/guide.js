@@ -4,7 +4,7 @@
   const G = (EL.guide = {});
   const S = (en, ar) => [en, ar];
   const SECTIONS = [
-    { id: 'hub', title: S('Lab Hub and learning mode', 'اللاب هاب ووضع التعلّم'), body: [
+    { id: 'hub', title: S('Home screen and learning mode', 'الشاشة الرئيسية ووضع التعلّم'), body: [
       S('Home: choose Learn, Practise or Test yourself, then the room. The number on a room is how many things are inside for that choice.', 'الرئيسية: اختار اتعلّم أو عملي أو اختبر نفسك، وبعدين الأوضة. الرقم على الأوضة هو عدد الحاجات اللي جواها للاختيار ده.'),
       S('In a topic: choose the configuration, tap any equipment on the map, follow the flow step by step, then operate it. Move the sliders to see what a change does.', 'جوه الموضوع: اختار التكوين، دوس على أي معدة في الخريطة، امشي مع المسار خطوة بخطوة، وبعدين شغّلها. حرّك المؤشرات تشوف التغيير بيعمل إيه.'),
       S('Tests have three levels, pass mark 80 %. Fault cases: pick the checks, read what you found, name the cause. Isolate before you open anything.', 'الاختبارات 3 مستويات والنجاح من 80 %. حالات الأعطال: اختار الفحوصات، اقرا اللي لقيته، وقول السبب. اعزل قبل ما تفتح أي حاجة.'),

@@ -35,7 +35,7 @@
   function cert() {
     const p = LN.load(); if (!p.who.trim()) { ui.toast(['Write your name first.', 'اكتب اسمك الأول.'], 'warn'); $('.rc-f input').focus(); return; }
     const R = LN.topics.map((t) => [t, LN.levelOf(t.id)]).filter((x) => x[1]), d = (t, n) => (p.topics[t.id].q[n] || {});
-    RC.sheet('cert', h('div', { class: 'ct' }, h('p', { class: 'ct-a', text: T(['Training certificate', 'شهادة تدريب']) }), h('h1', { text: p.who }), p.job ? h('p', { class: 'ct-j', text: p.job }) : null, h('p', { text: T(['passed these levels in Lab Hub, Electrical and Mechanical Lab', 'نجح في المستويات دي في لاب هاب، معمل الكهرباء والميكانيكا']) }),
+    RC.sheet('cert', h('div', { class: 'ct' }, h('p', { class: 'ct-a', text: T(['Training certificate', 'شهادة تدريب']) }), h('h1', { text: p.who }), p.job ? h('p', { class: 'ct-j', text: p.job }) : null, h('p', { text: T(['passed these levels in Electrical & Mechanical Hub', 'نجح في المستويات دي في هاب الكهرباء والميكانيكا']) }),
       h('table', {}, h('tbody', {}, R.map(([t, n]) => h('tr', {}, h('th', { text: T(t.t) }), h('td', { text: lvName(n) }), h('td', { class: 'ltr', text: d(t, n).s + '%' }), h('td', { class: 'ltr', text: d(t, n).at }))))),
       h('div', { class: 'ct-s' }, h('div', {}, h('i', {}), h('span', { text: T(['Trainee', 'المتدرب']) })), h('div', {}, h('i', {}), h('span', { text: T(['Supervisor', 'المشرف']) })), h('div', {}, h('b', { class: 'ltr', text: today() }), h('span', { text: T(['Date', 'التاريخ']) }))),
       h('small', { text: T(['Self-study practice record from the app. It does not replace the company training and qualification procedure.', 'سجل تدريب ذاتي من التطبيق. مش بديل عن إجراء التدريب والتأهيل في الشركة.']) })));
