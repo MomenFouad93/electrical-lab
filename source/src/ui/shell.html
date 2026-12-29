@@ -14,7 +14,10 @@
 </defs></svg>
 <header class="top">
   <div class="brand"><i></i><span data-t="Electrical &amp; Mechanical Lab|معمل الكهرباء والميكانيكا">Electrical &amp; Mechanical Lab</span></div>
+  <button class="btn" id="btnMenu" type="button" data-ti="All sections|كل الأقسام" title="All sections" aria-label="All sections">☰</button>
   <nav class="tabs" id="tabs">
+    <button class="tab" data-v="hub" data-t="Home|الرئيسية">Home</button>
+    <button class="tab" data-v="learn" data-t="Learn|اتعلّم">Learn</button>
     <button class="tab on" data-v="bench" data-t="Bench|المعمل">Bench</button>
     <button class="tab" data-v="projects" data-t="Projects|المشاريع">Projects</button>
     <button class="tab" data-v="prog" data-t="Programming|البرمجة">Programming</button>
@@ -27,6 +30,9 @@
   <button class="chip lang" id="btnLang" type="button" aria-haspopup="listbox" aria-expanded="false" data-ti="Language|اللغة" title="Language"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lc">EN</span></button>
 </header>
 <main>
+  <!-- LAB HUB (start screen) and LEARNING -->
+  <section class="view" id="v-hub"><div class="scroll"><div id="hubRoot"></div></div></section>
+  <section class="view" id="v-learn"><div class="scroll"><div class="ln" id="learnRoot"></div></div></section>
   <!-- BENCH -->
   <section class="view on" id="v-bench" data-mode="build">
     <div class="bench">
@@ -128,6 +134,7 @@
   <!-- GUIDE -->
   <section class="view" id="v-guide"><div class="scroll"><div class="wrapc guide" id="guideRoot"></div></div></section>
 </main>
+<div class="gtoasts" id="appToasts"></div>
 <script>/*JS*/</script>
 </body>
 </html>

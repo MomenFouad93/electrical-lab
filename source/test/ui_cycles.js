@@ -1,5 +1,5 @@
 // Cycles panel on the Stilmas project: list, details, start at 300x, live timer, report (desktop d / phone m)
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 (async () => {
   const mode = process.argv[2] || 'd';
   const b = await chromium.launch(); const ctx = await b.newContext(mode === 'm' ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });

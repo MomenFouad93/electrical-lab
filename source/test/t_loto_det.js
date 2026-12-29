@@ -1,5 +1,5 @@
 // structural check of every LOTO detail inside the built page
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));

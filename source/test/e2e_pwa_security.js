@@ -1,5 +1,5 @@
 /* Serve pwa/ over http, check: no CSP violations, features work under CSP, offline reload, update banner, hostile files. */
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'pwa');
 let version = null;

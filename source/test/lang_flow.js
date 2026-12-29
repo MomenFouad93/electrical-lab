@@ -1,4 +1,4 @@
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 const langs = process.argv.slice(2).length ? process.argv.slice(2) : ['fr', 'zh', 'ru'];
 const SH = '/tmp/claude-0/shots/';
 const collect = () => {

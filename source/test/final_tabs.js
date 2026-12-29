@@ -1,4 +1,4 @@
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 (async () => {
   const b = await chromium.launch(); const errs = []; const out = [];
   for (const [name, opts] of [['d', { viewport: { width: 1360, height: 860 } }], ['m', { viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {

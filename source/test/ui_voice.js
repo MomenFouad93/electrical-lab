@@ -1,5 +1,5 @@
 /* Assistant mic: keeps listening through pauses, shows words, runs after a quiet gap or second tap, hold to talk, friendly errors. Fake SpeechRecognition. */
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 const http = require('http'), fs = require('fs'), path = require('path');
 const srv = http.createServer((q, r) => { r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(fs.readFileSync(path.join(__dirname, '../dist/electrical-lab.html'))); });
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };

@@ -1,4 +1,4 @@
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 (async () => {
   const b = await chromium.launch(); const errs = [];
   for (const lang of ['ar', 'fr', 'zh', 'ru', 'hu']) {

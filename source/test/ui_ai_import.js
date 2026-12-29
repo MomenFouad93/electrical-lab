@@ -1,5 +1,5 @@
 // Draw from a picture or PDF: the dialog with the AI service mocked (no real API call). node test/ui_ai_import.js d|m
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 const fs = require('fs');
 (async () => {
   const mode = process.argv[2] || 'd';

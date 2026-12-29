@@ -1,5 +1,5 @@
 /* QA harness shared by qa_*.js */
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 const SHOT = '/tmp/claude-0/qa/';
 require('fs').mkdirSync(SHOT, { recursive: true });
 const results = [];

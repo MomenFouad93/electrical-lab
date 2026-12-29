@@ -63,7 +63,7 @@
 
   /* toasts */
   ui.toast = function (msg, kind, ms) {
-    const host = ui.$(ui.view && ui.view() === 'pcb' ? '#ptoasts' : ui.view && ui.view() === 'prog' ? '#gtoasts' : '#toasts');
+    const host = ui.$(ui.view && ui.view() === 'pcb' ? '#ptoasts' : ui.view && ui.view() === 'prog' ? '#gtoasts' : ui.view && ui.view() !== 'bench' ? '#appToasts' : '#toasts');
     if (!host) return;
     const t = h('div', { class: 'toast ' + (kind || ''), text: Array.isArray(msg) ? T(msg) : msg });
     host.appendChild(t);

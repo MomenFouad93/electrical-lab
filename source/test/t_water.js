@@ -46,8 +46,13 @@ ok(probs(c).some((x) => /Dead leg/.test(x[2][0])), 'long POU branch: dead leg fl
 c = load(); EL.runSeconds(c, 20, {}); const l0 = by(c, 'T2').state.lvl;
 by(c, 'POU1').props.open = true; by(c, 'POU2').props.open = true; EL.runSeconds(c, 120, {});
 ok(by(c, 'POU1').state.q > 0.1 && by(c, 'T2').state.lvl < l0, 'open POUs draw water, PW tank level falls ' + l0.toFixed(1) + ' -> ' + by(c, 'T2').state.lvl.toFixed(1));
-c = load(); by(c, 'T3').props.jkt = 0; by(c, 'WS1').props.steam = false; EL.runSeconds(c, 900, {});
-ok(by(c, 'T3').state.T < 70 && has(c, 'AIT3', /below 70/), 'WFI without the steam jacket falls below 70 °C and fails (' + by(c, 'T3').state.T.toFixed(1) + ' °C)');
+c = load(); by(c, 'T3').props.jkt = 0; by(c, 'WS1').props.steam = false; EL.runSeconds(c, 120, {}, 1); by(c, 'T3').state.T = 82; EL.runSeconds(c, 3600, {}, 1);
+{ // bare 600 L tank: loss 1.38e-5 · (300 / 600)^(1/3) per second -> 82 °C falls 2.4 °C in the first hour and passes 70 °C after 5.5 h
+  const k = 1.38e-5 * Math.cbrt(300 / 600), h1 = 20 + 62 * Math.exp(-k * 3600), tt = Math.log(62 / 50) / k / 3600, T1 = by(c, 'T3').state.T;
+  ok(Math.abs(T1 - h1) < 0.4 && !has(c, 'AIT3', /below 70/), 'WFI without the steam jacket: ' + T1.toFixed(1) + ' °C after 1 h (hand ' + h1.toFixed(1) + '), still in limits');
+  by(c, 'T3').state.T = 70.3; EL.runSeconds(c, 1200, {}, 1); // jump to the end of the 5.4 h cool-down
+  ok(tt > 5 && tt < 6 && by(c, 'T3').state.T < 70 && has(c, 'AIT3', /below 70/), 'it passes 70 °C after about ' + tt.toFixed(1) + ' h and fails (' + by(c, 'T3').state.T.toFixed(1) + ' °C)');
+}
 
 // 6. softener exhausts; save / load keeps pipe sizes
 c = load(); by(c, 'SF1').props.cap = 0.01; EL.runSeconds(c, 60, {});

@@ -37,14 +37,16 @@ const bad = (r) => r.findings.filter((f) => /warn|error/.test(f.sev || f.lvl || 
   ok(x.P('KM1').state.closed && x.P('KM2').state.closed && !x.P('KM3').state.closed, 'star: KM1 + KM2 closed');
   ok(near(pk, 40, 4) && near(pk / (5.8 * 20.44), 1 / 3, 0.04), 'star inrush in U1 ' + pk.toFixed(1) + ' A ≈ 1/3 of 5.8 x In (' + (pk / (5.8 * 20.44)).toFixed(3) + ')');
   x.run(9.5); const iS = x.I('FR1.2', 'M1.U1');
-  ok(near(iS, 7, 1.5) && x.P('M1').state.w > 0.9, 'end of star: ' + iS.toFixed(2) + ' A, speed ' + x.P('M1').state.w.toFixed(2));
+  ok(near(iS, 5.2, 0.5) && x.P('M1').state.w > 0.9, 'end of star: ' + iS.toFixed(2) + ' A, speed ' + x.P('M1').state.w.toFixed(2));
   x.run(3, () => { pkT = Math.max(pkT, x.I('QM1.2', 'KM1.1')); });
-  ok(pkT < 30, 'change to delta after 12 s: peak ' + pkT.toFixed(1) + ' A (about 24 A)');
+  ok(near(pkT, 19, 1.5), 'change to delta after 12 s: peak ' + pkT.toFixed(1) + ' A (about 19 A)');
   x.run(5);
   const iL = x.I('QM1.2', 'KM1.1'), iU = x.I('FR1.2', 'M1.U1');
   ok(x.P('KM3').state.closed && !x.P('KM2').state.closed && x.P('HL2').state.b > 0.5, 'delta: KM3 closed, KM2 open, HL2 on');
-  ok(near(iL, 20.4, 1), 'delta line current ' + iL.toFixed(2) + ' A ≈ In 20.4 A');
-  ok(near(iU, 11.8, 0.6) && near(iL / iU, Math.sqrt(3), 0.05), 'winding current U1 ' + iU.toFixed(2) + ' A = line / √3');
+  // hand: torque = 0.6 (0.1 + 0.9 · 0.988²) = 0.587; active 0.82 · 0.587 = 0.481, magnetising 0.42 + 0.152 · 0.587² = 0.472 -> 0.674 In
+  const hL = 20.44 * Math.hypot(0.82 * 0.587, 0.42 + 0.152 * 0.587 * 0.587);
+  ok(near(iL, hL, 0.3), 'delta line current ' + iL.toFixed(2) + ' A = hand ' + hL.toFixed(2) + ' A (0.67 In, pump at 60 % load)');
+  ok(near(iU, hL / Math.sqrt(3), 0.3) && near(iL / iU, Math.sqrt(3), 0.05), 'winding current U1 ' + iU.toFixed(2) + ' A = line / √3');
   ok(!x.ev.some((e) => /alarm|burn|trip|blow/.test(e.type)), 'normal start: no wire alarm, trip or burn (' + x.ev.filter((e) => /alarm|burn|trip|blow/.test(e.type)).map((e) => e.type + ' ' + e.tag).join(',') + ')');
   const pr = EL.eRead(x.sim(), x.P('TC1').id, 'pri').iac, se = EL.eRead(x.sim(), x.P('TC1').id, 'sz').iac;
   ok(near(se, 0.7, 0.1) && near(pr, (8 + se * 24 / 0.9) / 400, 0.008) && near(pr, 0.065, 0.01), 'TC1: secondary ' + se.toFixed(3) + ' A, primary ' + pr.toFixed(3) + ' A');

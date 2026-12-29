@@ -1,5 +1,5 @@
 /* LOTO practice board: layout option Auto / Wide / Tall (button + floating button), persisted, no page overflow, no errors. */
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 const http = require('http'), fs = require('fs'), path = require('path');
 /* served over http: localStorage on file:// is not reliable across reloads in headless Chromium */
 const srv = http.createServer((q, r) => { r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(fs.readFileSync(path.join(__dirname, '../dist/electrical-lab.html'))); });

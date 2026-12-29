@@ -1,4 +1,4 @@
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 (async () => {
   const [,, out = 'bench', w = '1280', h = '800', actions = ''] = process.argv;
   const b = await chromium.launch();

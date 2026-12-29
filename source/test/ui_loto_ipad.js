@@ -1,6 +1,6 @@
 /* LOTO practice board on tablets: 6 rotations (setViewportSize + orientationchange) with touch; after each: tall/wide layout, no overflow, no zoom, board fits, tap a switch, touch-drag a tag from the kit; rotation in the middle of a drag.
    node test/ui_loto_ipad.js ["iPad Pro 11"] [en|ar|...]   (2026-12-16) */
-const { chromium, devices } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium, devices } = require('./pw');
 const http = require('http'), fs = require('fs'), path = require('path');
 const srv = http.createServer((q, r) => { if (q.url.split('?')[0] !== '/') { r.statusCode = 404; return r.end(); } r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(fs.readFileSync(path.join(__dirname, '../dist/electrical-lab.html'))); });
 const OUT = '/tmp/claude-0/shots/loto_ipad'; fs.mkdirSync(OUT, { recursive: true });

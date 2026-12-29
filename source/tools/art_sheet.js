@@ -1,0 +1,9 @@
+/* Contact sheet of the learning pictures: node tools/art_sheet.js [file.js ...] -> /tmp/art/sheet.png (light + dark). Shows callout numbers. */
+const fs = require('fs'), path = require('path'), S = path.join(__dirname, '../src/');
+global.window = globalThis; require(S + 'learn.js'); require(S + 'learn_art.js');
+const files = process.argv.slice(2); for (const f of (files.length ? files : fs.readdirSync(S).filter((f) => /^learn_art_.*\.js$/.test(f)))) require(S + path.basename(f));
+const L = EL.learn, ids = Object.keys(L.art), css = '.la{width:100%;display:block}body{margin:0;font:12px sans-serif}.g{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:8px}.c{border:1px solid #8884;border-radius:8px;padding:6px}.d{background:#0c1423;color:#e7edf8}.w{background:#f4f6fa;color:#242269}b{display:block;text-align:center}';
+const cell = (id) => { const a = L.art[id]; return `<div class="c">${L.artSvg(id, { big: true }).replace('</svg>', (a.pts || []).map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#F55B41" stroke="#fff"/><text x="${q[0]}" y="${q[1] + 3}" font-size="8" fill="#fff" text-anchor="middle">${i + 1}</text>`).join('') + '</svg>')}<b>${id}</b></div>`; };
+fs.mkdirSync('/tmp/art', { recursive: true });
+fs.writeFileSync('/tmp/art/sheet.html', `<meta charset=utf8><style>${css}</style><svg width=0 height=0 style="position:absolute">${L.kit.defs()}</svg><div class="d"><div class="g">${ids.map(cell).join('')}</div></div>`);
+(async () => { const { chromium } = require('/opt/npm-tools/node_modules/playwright'); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1500, height: 900 }, deviceScaleFactor: 1.2 }); const er = []; p.on('console', (m) => m.type() === 'error' && er.push(m.text())); await p.goto('file:///tmp/art/sheet.html'); await p.screenshot({ path: '/tmp/art/sheet.png', fullPage: true }); console.log(ids.length, 'pictures', er.slice(0, 5)); await b.close(); })();

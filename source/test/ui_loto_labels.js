@@ -1,5 +1,5 @@
 /* LOTO practice board: no label is covered or crossed by another graphic (wide and tall layouts, power off and on). 2026-12-16 */
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 const http = require('http'), fs = require('fs'), path = require('path');
 const srv = http.createServer((q, r) => { if (q.url.split('?')[0] !== '/') { r.statusCode = 404; return r.end(); } r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(fs.readFileSync(path.join(__dirname, '../dist/electrical-lab.html'))); });
 (async () => {

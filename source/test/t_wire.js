@@ -150,11 +150,14 @@ function heater(w, mm2, rating) {
   const q = EL.newPart('MOT1', 0, 0); q.props.kw = 0.75; const p1 = EL.motorPlate(q);
   ok(p1.ph === 1 && near(p1.inom, 4.9, 0.4), 'MOT1 0.75 kW 230 V: ' + p1.inom + ' A');
 }
-{ // the simulated motor draws its nameplate current at the normal load
+{ // the simulated motor draws its nameplate current at full load, less at part load
   const c = EL.loadTemplate('dol'); for (const p of c.parts) if (/MCB|MPCB/.test(p.type)) p.state.on = true;
   EL.runSeconds(c, 0.5, { mains: true }); tag(c, 'SB2').state.act = true; EL.runSeconds(c, 0.5, { mains: true }); tag(c, 'SB2').state.act = false;
   EL.runSeconds(c, 4, { mains: true }); const m = tag(c, 'M1');
-  ok(near(m.state.amps, EL.motorPlate(m).i400, 0.15), 'running current ' + m.state.amps.toFixed(2) + ' A ~ nameplate ' + EL.motorPlate(m).i400 + ' A');
+  const In = EL.motorPlate(m).i400, a6 = m.state.amps;
+  ok(m.props.load === 0.6 && a6 > 0.62 * In && a6 < 0.72 * In, 'running current at 60 % load ' + a6.toFixed(2) + ' A = ' + (a6 / In).toFixed(2) + ' In');
+  m.props.load = 1; EL.runSeconds(c, 2, { mains: true });
+  ok(near(m.state.amps, In, 0.15), 'running current at full load ' + m.state.amps.toFixed(2) + ' A ~ nameplate ' + In + ' A');
 }
 { // 230/400 V winding: star on 400 V runs normally, delta on 400 V is flagged
   const c = EL.loadTemplate('dol'); const m = tag(c, 'M1'); m.props.volt = '230D'; m.props.conn = 'star';

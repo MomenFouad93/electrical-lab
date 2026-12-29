@@ -1,5 +1,5 @@
 // The bench opens on the own electrical work; ready projects are visits (Continue / My bench)
-const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { chromium } = require('./pw');
 (async () => {
   const mode = process.argv[2] || 'd';
   const b = await chromium.launch(); let fail = 0; const ok = (c, m) => { if (!c) fail++; console.log(c ? 'ok  ' : 'FAIL', m); };
