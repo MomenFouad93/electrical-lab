@@ -409,6 +409,7 @@
     if (ui.mpanels) ui.mpanels.sync();
   };
   MC.openBuild = function (bid) { st.build = bid; save(); if (ui.show && ui.view && ui.view() !== 'mech') ui.show('mech'); if (!inited) MC.onShow(); setMode('work'); };
+  MC.openCat = function (c) { st.cat = c; st.q = ''; save(); if (ui.view() !== 'mech') ui.show('mech'); if (!inited) MC.onShow(); setMode('lib'); root.classList.remove('m-open'); };
   MC.viewer = () => V;
   MC.state = () => ({ mode: st.mode, id: st.id, ws, qz, game });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,110 @@
+/* Home screen: welcome panel with a running plant, four boxes, and the screen behind each box */
+.hx{--n:#242269;color:var(--n)}
+.hx-top{position:relative;display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.5fr);gap:8px 28px;align-items:center;background:var(--n);color:#fff;border-radius:18px;padding:20px 24px 0;overflow:hidden}
+.hx-hi{padding-bottom:20px}
+.hx-hi h1{margin:0;font-size:clamp(29px,3.4vw,46px);line-height:1.08;letter-spacing:-.6px;font-weight:700}
+.hx-hi h1 span{display:block}
+.hx-hi p{margin:10px 0 0;font-size:16px;line-height:1.45;color:#d6dcf3}
+.hx-hi .btn{margin-top:12px;background:#fff;color:var(--n);border-color:#fff;font-weight:700;max-width:100%;white-space:normal;text-align:start}
+.hx-sw{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:#fff;cursor:pointer;align-self:end;direction:ltr;-webkit-tap-highlight-color:transparent}
+.hx-sw svg{display:block;width:100%;height:auto;margin-bottom:-2px}
+.hx-sw:focus-visible{outline:3px solid #FDC300;outline-offset:-3px;border-radius:12px}
+.hx-tip{position:absolute;inset-inline-end:2px;top:2px;font-size:12.5px;line-height:1.3;color:#c3cbea}
+.hx-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.hx-box{padding:0;border:0;background:none;text-align:start;color:var(--n);cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:18px}
+.hx-in{display:flex;flex-direction:column;height:100%;min-height:304px;border-radius:18px;background:var(--c);overflow:hidden;box-shadow:inset 0 -7px 0 rgba(36,34,105,.2)}
+.b-bench{--c:#FFCB1F}.b-projects{--c:#5CCBE3}.b-learn{--c:#9FD070}.b-mech{--c:#FF7D66}
+.hx-pic{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 14px 2px;min-height:0;direction:ltr}
+.hx-pic svg{overflow:visible;width:100%;max-width:290px;max-height:200px;display:block}
+.hx-tx{display:block;padding:6px 18px 16px}
+.hx-tx b{display:block;font-size:25px;line-height:1.15;letter-spacing:-.3px}
+.hx-tx small{display:block;font-size:14px;line-height:1.4;margin-top:3px;min-height:2.8em}
+.hx-box:focus-visible{outline:4px solid var(--n);outline-offset:3px}
+html[data-theme=dark] .hx-box:focus-visible{outline-color:#fff}
+.hx-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;color:var(--ink)}
+/* ---- behind a box ---- */
+.hx-cover{position:fixed;inset:0;z-index:60;background:var(--c)}
+.hx-band h2:focus{outline:none}
+.hx-d{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.hx-band{display:flex;align-items:center;gap:16px;background:var(--c);color:var(--n);border-radius:18px;padding:12px 18px;overflow:hidden}
+.hx-band .grow{min-width:0;flex:1}
+#hubRoot .hx-band h2{font-size:28px;letter-spacing:-.3px}
+.hx-band p{margin:3px 0 0;font-size:14.5px;line-height:1.4}
+.hx-band .btn{background:#fff;color:var(--n);border-color:#fff;font-weight:700;flex:0 0 auto}
+.hx-band .hx-pic{flex:0 0 176px;padding:0}
+.hx-sec{margin:20px 0 9px;font-size:17px;color:var(--ink)}
+.hx-sec+.ln-cards .ln-card,.hx-band~.hb-modes{color:var(--ink)}
+.hx-band~.hb-modes{margin-top:16px}
+/* ---- motion ---- */
+@media (prefers-reduced-motion:no-preference){
+  .hx-spin{animation:hxTurn 1.5s linear infinite}.hx-spin.fast{animation-duration:1.1s;animation-direction:reverse}
+  .hx-ra{animation:hxRa 2s linear infinite}.hx-rb{animation:hxRb 2.2s cubic-bezier(.45,0,.4,1) infinite}.hx-cap{animation:hxCap 2s steps(1) infinite}.hx-capper{animation:hxCapper 2s ease-in-out infinite}
+  .hx-shaft{animation:hxShaft .5s linear infinite}
+  .hx-pulse{stroke-dasharray:7 13;animation:hxDash .7s linear infinite}
+  .hx-flow{stroke-dasharray:11 7;animation:hxFlow .6s linear infinite}.hx-flow.slow{stroke-dasharray:5 5;animation:hxFlow2 .6s linear infinite}
+  .hx-wave{animation:hxWave 2.6s linear infinite}.hx-wave.back{animation-duration:3.9s;animation-direction:reverse}
+  .hx-needle{animation:hxNeedle 1.7s ease-in-out infinite alternate}
+  .hx-belt{animation:hxBelt 2s linear infinite}.hx-stream{animation:hxStream 2s linear infinite}.hx-fill{animation:hxFill 2s linear infinite}
+  .hx-swing{animation:hxSwing 3.6s cubic-bezier(.4,0,.3,1) infinite}
+  .hx-dial{animation:hxDial 7.2s steps(1) infinite}
+  .hx-lamp{animation:hxL0 3.6s steps(1) infinite}.hx-lamp.l1{animation-name:hxL1}.hx-lamp.l2{animation-name:hxL2}
+  .hx-coil{animation:hxCoil 3.6s linear infinite}
+  .hx-tog{animation:hxTog 3.6s cubic-bezier(.4,0,.2,1) infinite}
+  .hx-line{animation:hxLine 2.2s cubic-bezier(.45,0,.4,1) infinite}.hx-ram{animation:hxRam 2.2s ease-in infinite}.hx-mark{animation:hxMark 2.2s steps(1) infinite}
+  .hx-g1{animation:hxTurn 12s linear infinite}.hx-g2{animation:hxTurn 7.2s linear infinite reverse}.hx-g3{animation:hxTurn 9s linear infinite}
+  .hx-in{transition:transform .22s cubic-bezier(.2,.8,.3,1.2)}
+  .hx-bob{display:block;height:100%;animation:hxBob 5.6s ease-in-out infinite}
+  .hx-box:nth-child(2) .hx-bob{animation-delay:-1.4s}.hx-box:nth-child(3) .hx-bob{animation-delay:-2.8s}.hx-box:nth-child(4) .hx-bob{animation-delay:-4.2s}
+  .hx-box:active .hx-in{transform:scale(.965)}
+  /* first opening: the switch closes, then the boxes arrive one after the other */
+  .hx-new .hx-hi h1 span{animation:hxUp .55s cubic-bezier(.2,.8,.2,1) both}.hx-new .hx-hi h1 span+span{animation-delay:.1s}.hx-new .hx-hi p{animation:hxUp .55s .2s cubic-bezier(.2,.8,.2,1) both}
+  .hx-new .hx-in{animation:hxPop .55s cubic-bezier(.2,.9,.3,1.25) both}
+  .hx-new .hx-box:nth-child(1) .hx-in{animation-delay:.3s}.hx-new .hx-box:nth-child(2) .hx-in{animation-delay:.4s}.hx-new .hx-box:nth-child(3) .hx-in{animation-delay:.5s}.hx-new .hx-box:nth-child(4) .hx-in{animation-delay:.6s}
+  .hx-lever{transition:transform .28s cubic-bezier(.3,0,.2,1.4)}
+  .hx-level{transition:transform 4.5s cubic-bezier(.2,.6,.3,1)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){.hx-box:hover .hx-in{transform:translateY(-6px)}}
+.hx-bob{display:block;height:100%}
+.hx-top:not(.hx-run) .hx-sw *{animation-play-state:paused}
+.hx-top:not(.hx-run) :is(.hx-pulse,.hx-lit,.hx-stream){opacity:0}
+.hx-top.hx-run .hx-off{opacity:0}
+.hx-lever{transform:rotate(90deg)}.hx-run .hx-lever{transform:none}
+.hx-dry .hx-level{transform:translateY(42px)}
+.hx-top:not(.hx-run) .hx-needle{animation:none}.hx-mark{opacity:0}
+@keyframes hxTurn{to{transform:rotate(360deg)}}
+@keyframes hxShaft{to{transform:translateY(9px)}}
+@keyframes hxDash{to{stroke-dashoffset:-20}}
+@keyframes hxFlow{to{stroke-dashoffset:-18}}
+@keyframes hxFlow2{to{stroke-dashoffset:-10}}
+@keyframes hxWave{to{transform:translateX(46px)}}
+@keyframes hxNeedle{from{transform:rotate(60deg)}to{transform:rotate(84deg)}}
+@keyframes hxBelt{0%{transform:none}40%,100%{transform:translateX(48px)}}
+@keyframes hxStream{0%,42%{opacity:0}45%,92%{opacity:1}95%,100%{opacity:0}}
+@keyframes hxFill{0%,44%{transform:scaleY(0)}94%,100%{transform:scaleY(1)}}
+@keyframes hxSwing{0%,8%{transform:rotate(-46deg)}22%{transform:rotate(24deg)}30%{transform:rotate(14deg)}36%,82%{transform:rotate(18deg)}100%{transform:rotate(-46deg)}}
+@keyframes hxDial{0%{transform:rotate(-40deg)}50%{transform:rotate(35deg)}}
+@keyframes hxL0{0%{opacity:.2}14%{opacity:1}38%,100%{opacity:.2}}
+@keyframes hxL1{0%{opacity:.2}38%{opacity:1}61%,100%{opacity:.2}}
+@keyframes hxL2{0%{opacity:.2}61%{opacity:1}84%,100%{opacity:.2}}
+@keyframes hxRa{40%,100%{transform:rotate(360deg)}}
+@keyframes hxRb{50%,100%{transform:rotate(540deg)}}
+@keyframes hxCap{0%{opacity:0}66%{opacity:1}}
+@keyframes hxCapper{0%,48%{transform:none}66%{transform:translateY(6px)}84%,100%{transform:none}}
+@keyframes hxCoil{0%,10%{opacity:0}14%,84%{opacity:1}88%,100%{opacity:0}}
+@keyframes hxTog{0%,8%{transform:translateY(10px)}14%,84%{transform:none}92%,100%{transform:translateY(10px)}}
+@keyframes hxLine{0%{transform:none}50%,100%{transform:translateX(60px)}}
+@keyframes hxRam{0%,56%{transform:none}70%,76%{transform:translateY(16px)}92%,100%{transform:none}}
+@keyframes hxMark{0%{opacity:0}74%{opacity:1}}
+@keyframes hxBob{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+@keyframes hxUp{from{opacity:0;transform:translateY(18px)}}
+@keyframes hxPop{from{opacity:0;transform:translateY(46px) scale(.9)}}
+@media (max-width:1000px){.hx-boxes{grid-template-columns:repeat(2,1fr)}.hx-in{min-height:250px}.hx-top{grid-template-columns:1fr;padding:18px 18px 0;gap:4px}.hx-hi{padding-bottom:0}}
+@media (max-width:600px){
+  .hx-top{border-radius:16px;padding:15px 14px 0;gap:0}.hx-hi h1{font-size:29px}.hx-hi p{font-size:14.5px;margin-top:6px}.hx-hi .btn{margin-top:9px}
+  .hx-sw{width:calc(100% + 12px);margin:2px -6px 0}.hx-tip{position:static;display:block;text-align:end;padding:0 8px;font-size:12px}
+  .hx-boxes{gap:10px;margin-top:10px}.hx-in{min-height:198px;border-radius:16px}.hx-pic{padding:12px 8px 0}.hx-pic svg{max-height:112px}.hx-tx{padding:4px 12px 14px}.hx-tx b{font-size:20px}.hx-tx small{font-size:12.5px;line-height:1.35}
+  .hx-band{flex-wrap:wrap;padding:11px 12px;gap:8px 12px;border-radius:16px}.hx-band .hx-pic{flex:0 0 104px;margin-left:auto}[dir=rtl] .hx-band .hx-pic{margin-left:0;margin-right:auto}.hx-band .grow{flex:1 0 100%;order:3}#hubRoot .hx-band h2{font-size:24px}
+}
+/* a phone on its side: the panel is one low row, the boxes stay in sight */
+@media (max-height:480px) and (min-width:560px){.hx-top{grid-template-columns:1fr 1fr;padding:10px 16px 0;gap:0 14px}.hx-hi{padding-bottom:10px}.hx-hi h1{font-size:22px}.hx-hi p{font-size:13px;margin-top:4px}.hx-hi .btn{margin-top:6px}.hx-tip{display:none}.hx-boxes{grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.hx-in{min-height:0}.hx-pic{padding:8px 10px 0}.hx-pic svg{max-height:74px}.hx-tx{padding:2px 12px 12px}.hx-tx b{font-size:17px}.hx-tx small{font-size:12px;line-height:1.3;min-height:2.6em}}
+@media (max-width:340px){.hx-hi h1{font-size:25px}.hx-tx b{font-size:17px}}

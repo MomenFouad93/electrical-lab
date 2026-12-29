@@ -1,6 +1,6 @@
 /* Cairo Digital Plant suite bar (src/vendor/suite-bar.js) sits above the lab header as the first flex row of the body.
    Language and version live in the bar now: the lab's own language button and name are hidden (code kept for ellab.lang). */
-#suite-bar{flex:0 0 auto}
+#suite-bar{flex:0 0 auto;line-height:1.45}
 #btnLang{display:none}
 .top .brand{display:none}
 /* overlays start under the bar, so nothing hides behind it */

@@ -1,0 +1,296 @@
+#7411
+Accueil
+Início
+首页
+Главная
+Start
+Kezdőlap
+Inicio
+
+#7412
+Apprendre
+Aprender
+学习
+Обучение
+Nauka
+Tanulás
+Aprender
+
+#7413
+Apprentissage
+Aprendizagem
+学习
+Обучение
+Nauka
+Tanulás
+Aprendizaje
+
+#7414
+Pratiquer
+Praticar
+练习
+Практика
+Ćwicz
+Gyakorlás
+Practicar
+
+#7415
+Se tester
+Testar-se
+自我测试
+Проверьте себя
+Sprawdź się
+Teszteld magad
+Ponte a prueba
+
+#7416
+Câbler, programmer, mesurer et réparer
+Ligar, programar, medir e reparar
+接线、编程、测量和维修
+Подключайте, программируйте, измеряйте и ремонтируйте
+Łącz, programuj, mierz i naprawiaj
+Huzalozás, programozás, mérés és javítás
+Cablear, programar, medir y reparar
+
+#7417
+Faire tourner des lignes et des stations d'eau complètes
+Operar linhas e estações de água completas
+运行完整的生产线和水站
+Запускайте целые линии и станции воды
+Uruchamiaj całe linie i stacje wody
+Teljes gépsorok és vízállomások működtetése
+Operar líneas y estaciones de agua completas
+
+#7418
+Leçons, pratique et tests
+Lições, prática e testes
+课程、练习和测试
+Уроки, практика и тесты
+Lekcje, ćwiczenia i testy
+Leckék, gyakorlás és tesztek
+Lecciones, práctica y pruebas
+
+#7419
+Démonter des machines en 3D
+Desmontar máquinas em 3D
+在 3D 中拆解机器
+Разбирайте машины в 3D
+Rozbieraj maszyny w 3D
+Gépek szétszerelése 3D-ben
+Desmontar máquinas en 3D
+
+#7420
+Bonjour
+Bom dia
+早上好
+Доброе утро
+Dzień dobry
+Jó reggelt
+Buenos días
+
+#7421
+Bon après-midi
+Boa tarde
+下午好
+Добрый день
+Dzień dobry
+Jó napot
+Buenas tardes
+
+#7422
+Bonsoir
+Boa noite
+晚上好
+Добрый вечер
+Dobry wieczór
+Jó estét
+Buenas noches
+
+#7423
+Sur quoi voulez-vous travailler ?
+Em que quer trabalhar?
+今天想练习什么？
+Над чем хотите поработать?
+Nad czym chcesz pracować?
+Min szeretne dolgozni?
+¿En qué quiere trabajar?
+
+#7424
+Touchez l'usine pour l'arrêter
+Toque na fábrica para parar
+点按工厂即可停止
+Нажмите на завод, чтобы остановить
+Dotknij zakładu, aby go zatrzymać
+Koppintson az üzemre a leállításhoz
+Toque la planta para pararla
+
+#7425
+Arrêtée. Touchez pour démarrer
+Parada. Toque para arrancar
+已停止。点按启动
+Остановлен. Нажмите для пуска
+Zatrzymany. Dotknij, aby uruchomić
+Leállítva. Koppintson az indításhoz
+Parada. Toque para arrancar
+
+#7426
+Interrupteur principal de la petite usine
+Interruptor principal da pequena fábrica
+小工厂的总开关
+Главный выключатель мини-завода
+Wyłącznik główny małego zakładu
+A kis üzem főkapcsolója
+Interruptor principal de la planta pequeña
+
+#7427
+Bienvenue au
+Bem-vindo ao
+欢迎来到
+Добро пожаловать в
+Witamy w
+Üdvözöljük a
+Bienvenido al
+
+#7428
+Hub d'ingénierie
+Hub de Engenharia
+工程中心
+Инженерный хаб
+Hubie Inżynierskim
+Mérnöki Hubban
+Hub de Ingeniería
+
+#7429
+Mon dossier
+Meu registro
+我的记录
+Моя карточка
+Moje wyniki
+Eredményeim
+Mi registro
+
+#7430
+Clair
+Claro
+浅色
+Светлая
+Jasny
+Világos
+Claro
+
+#7431
+Sombre
+Escuro
+深色
+Тёмная
+Ciemny
+Sötét
+Oscuro
+
+#7432
+Ouvrir l'application sur
+Abrir o aplicativo em
+启动时打开
+Открывать приложение на
+Otwieraj aplikację na
+Az alkalmazás kezdőoldala
+Abrir la aplicación en
+
+#7433
+Câbler et mettre sous tension
+Ligar e energizar
+接线并通电
+Подключить и подать питание
+Podłącz i zasil
+Huzalozás és bekapcsolás
+Cablear y energizar
+
+#7434
+Programmer l'automate
+Programar o CLP
+PLC 编程
+Программирование ПЛК
+Programuj PLC
+PLC programozása
+Programar el PLC
+
+#7435
+Réparer et inspecter
+Reparar e inspecionar
+维修与检查
+Ремонт и осмотр
+Naprawa i kontrola
+Javítás és ellenőrzés
+Reparar e inspeccionar
+
+#7436
+Consigner en sécurité (LOTO)
+Isolar com segurança (LOTO)
+安全隔离 (LOTO)
+Безопасное отключение (LOTO)
+Bezpieczne odłączenie (LOTO)
+Biztonságos leválasztás (LOTO)
+Aislar con seguridad (LOTO)
+
+#7437
+Commencer ou continuer
+Começar ou continuar
+开始或继续
+Начать или продолжить
+Zacznij lub kontynuuj
+Kezdés vagy folytatás
+Empezar o continuar
+
+#7438
+Continuer le dernier projet
+Continuar o último projeto
+继续上一个项目
+Продолжить последний проект
+Kontynuuj ostatni projekt
+Az utolsó projekt folytatása
+Continuar el último proyecto
+
+#7439
+Créer votre propre projet
+Criar seu próprio projeto
+创建自己的项目
+Создать свой проект
+Zbuduj własny projekt
+Saját projekt készítése
+Crear su propio proyecto
+
+#7440
+Construire et se tester
+Montar e testar-se
+搭建并自测
+Собирайте и проверяйте себя
+Buduj i sprawdź się
+Építs és teszteld magad
+Construir y ponerse a prueba
+
+#7441
+Bibliothèque 3D
+Biblioteca 3D
+3D 库
+Библиотека 3D
+Biblioteka 3D
+3D könyvtár
+Biblioteca 3D
+
+#7442
+Leçons
+Lições
+课程
+Уроки
+Lekcje
+Leckék
+Lecciones
+
+#7443
+Toutes les sections
+Todas as seções
+所有栏目
+Все разделы
+Wszystkie działy
+Minden rész
+Todas las secciones
