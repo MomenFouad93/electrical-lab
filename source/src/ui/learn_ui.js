@@ -5,7 +5,7 @@
   const LU = (EL.learnUI = {});
   let root, st = { id: null, tab: 'map', item: null, step: 0, mode: null, ms: 0, opts: {} }, tm = null, lay = null, quiz = null;
   const topic = () => LN.map[st.id];
-  const optsOf = (t) => (st.opts[t.id] = Object.assign(LN.defaults(t), st.opts[t.id] || {}));
+  const optsOf = (t) => { const o = (st.opts[t.id] = st.opts[t.id] || {}), d = LN.defaults(t); for (const k in d) if (!(k in o)) o[k] = d[k]; return o; }; // always the same object
   const val = (v) => LN.val(v, optsOf(topic()));
   const TV = (v) => { const x = val(v); return x == null ? '' : Array.isArray(x) ? T(x) : String(x); };
   const phone = () => g.innerWidth <= 900;

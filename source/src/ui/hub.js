@@ -20,6 +20,7 @@
     build: [(id) => EL.mech.builds.some((b) => b.id === id), (id) => EL.mechUI.openBuild(id)],
     mechtab: [(m) => ['lib', 'work', 'quiz'].includes(m), (m) => { view('mech'); const b = $(`#mModes [data-m="${m}"]`); if (b && !b.classList.contains('on')) b.click(); }],
     loto: [(t) => ['practice', 'board', 'trainer', 'catalog', 'rules'].includes(t), (t, mode) => { EL.loto.tab = t; if (t === 'trainer') { EL.loto.run = null; EL.loto.mode = mode === 'exam' ? 'exam' : 'learn'; } view('loto'); }],
+    case: [(id) => !!(EL.cases && EL.cases.byId(id)), (id) => { EL.cases.reset(); st.case = id; if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); }],
     pcb: [() => !!EL.pcb, () => view('pcb')], inspect: [() => !!EL.inspect, () => view('inspect')], guide: [() => true, () => view('guide')],
   };
   EL.canGo = function (s) { const [k, ...a] = String(s).split(':'); return !!GO[k] && !!GO[k][0](...a); };
@@ -47,21 +48,23 @@
     const T0 = LN.ofBranch(b), out = [];
     if (mode === 'learn') return T0.map((t) => ({ go: 'learn:' + t.id, topic: t }));
     if (mode === 'practice') { out.push(...(PRACTICE[b] || [])); for (const t of T0) if (t.modes.length || (t.sims || []).length) out.push({ go: 'learn:' + t.id + ':run', art: t.art, t: [t.t[0] + ': operate', t.t[1] + ': شغّلها'], d: t.modes.length ? [t.modes.map((m) => m.t[0]).slice(0, 4).join(', '), t.modes.map((m) => m.t[1]).slice(0, 4).join('، ')] : t.d }); }
-    else { out.push(...(TEST[b] || [])); for (const t of T0) if (t.quiz.length) out.push({ go: 'learn:' + t.id + ':test', topic: t, test: true }); }
+    else { out.push(...(TEST[b] || [])); for (const c of EL.cases.of(b)) out.push({ go: 'case:' + c.id, art: c.art, t: [E1[0] + c.t[0], E1[1] + c.t[1]], d: c.s, score: (LN.load().cases || {})[c.id] }); for (const t of T0) if (t.quiz.length) out.push({ go: 'learn:' + t.id + ':test', topic: t, test: true }); }
     return out.filter((x) => EL.canGo(x.go));
   };
+  const E1 = ['Fault case: ', 'حالة عطل: '];
   const MODES = [['learn', ['Learn', 'اتعلّم'], ['See it, walk through it, know the numbers', 'شوف وامشي جواها واعرف الأرقام']], ['practice', ['Practise', 'عملي'], ['Wire, operate, build, take apart', 'وصّل وشغّل وابني وفك']], ['test', ['Test yourself', 'اختبر نفسك'], ['Quizzes, hidden faults, LOTO exam', 'أسئلة وأعطال مخفية وامتحان لوتو']]];
   /* rooms of the plant, top floor first; the second picture gives the room its depth */
   const ROOMS = [['hvac', ['ahu', 'cleanroom']], ['util', ['firetube', 'chiller']], ['water', ['ro', 'pwtank']], ['elec', ['oiltx', 'panel']], ['prod', ['press', 'fill']], ['mech', ['cpump', 'hxshell']], ['auto', ['plc', 'qa']], ['safe', ['padlock', 'camera']]];
 
   HB.init = function () { root = $('#hubRoot'); ui.onRefresh(() => { if (ui.view() === 'hub') HB.render(); }); };
   HB.onShow = () => HB.render();
-  HB.open = function (b, mode) { st.branch = b || null; if (mode) st.mode = mode; save(); if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); };
+  HB.open = function (b, mode) { st.branch = b || null; st.case = null; if (mode) st.mode = mode; save(); if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); };
   HB.home = () => HB.open(null);
   HB.state = () => st;
   function modeSeg(b) { return h('div', { class: 'hb-modes', role: 'tablist' }, MODES.filter(([k]) => !b || HB.list(b, k).length).map(([k, n, d]) => h('button', { class: st.mode === k ? 'on' : '', role: 'tab', 'aria-selected': String(st.mode === k), 'data-mode': k, onclick: () => { st.mode = k; save(); HB.render(); } }, h('b', { text: T(n) }), h('small', { text: T(d) })))); }
   HB.render = function () {
     if (!root) return; root.innerHTML = ''; const top = root.parentElement;
+    if (st.case) { EL.cases.render(root, st.case); top.scrollTop = 0; return; }
     if (st.branch) { branch(st.branch); top.scrollTop = 0; return; }
     const p = LN.load(), last = p.last && LN.map[p.last.id];
     root.append(h('div', { class: 'hb-head' }, h('h1', { text: T(['Lab Hub', 'لاب هاب']) }), h('p', { text: T(['Choose how you want to work, then the room.', 'اختار عايز تشتغل إزاي، وبعدين اختار الأوضة.']) })), modeSeg());
@@ -73,6 +76,7 @@
     if (last) foot.append(h('button', { class: 'btn pri', id: 'hbLast', onclick: () => EL.learnUI.open(last.id, p.last.tab), text: T(['Continue: ', 'كمّل: ']) + T(last.t) }));
     foot.append(h('button', { class: 'btn', onclick: () => EL.go('bench'), text: T(['My bench', 'المعمل بتاعي']) }), h('button', { class: 'btn', onclick: () => EL.go('projects'), text: T(['My projects', 'مشاريعي']) }));
     if (EL.record) foot.append(h('button', { class: 'btn', id: 'hbRec', onclick: () => EL.record.open(), text: T(['My record', 'سجلي']) }));
+    const th = h('button', { class: 'btn', id: 'hbTheme' }), lab = () => { th.textContent = EL.theme.get() === 'dark' ? '☀ ' + T(['Light', 'فاتح']) : '☾ ' + T(['Dark', 'داكن']); }; th.addEventListener('click', () => { EL.theme.set(EL.theme.get() === 'dark' ? 'light' : 'dark'); lab(); }); lab(); foot.append(th);
     const start = HB.startOn(); foot.append(h('label', { class: 'hb-start' }, h('span', { text: T(['Open the app on', 'افتح التطبيق على']) }), h('select', { id: 'hbStart', onchange: (e) => { try { localStorage.setItem('ellab.start', e.target.value); } catch (x) {} } }, [['hub', ['Lab Hub', 'لاب هاب']], ['bench', ['My bench', 'المعمل بتاعي']]].map(([v, n]) => h('option', { value: v, selected: start === v ? true : null, text: T(n) })))));
     root.append(foot);
   };
@@ -84,12 +88,12 @@
     const box = h('div', { class: 'ln-cards' }); root.append(box);
     for (const x of HB.list(id, st.mode)) {
       if (x.topic && !x.test) { const c = EL.learnUI.topicCard(x.topic); c.dataset.go = x.go; box.append(c); continue; }
-      const t = x.topic; box.append(h('button', { class: 'ln-card', 'data-go': x.go, onclick: () => EL.go(x.go) }, h('span', { class: 'ln-pic', html: LN.artSvg(LN.art[x.art || (t && t.art)] ? x.art || t.art : b.art, { on: false }) }), h('span', { class: 'grow' }, h('b', { text: T(t ? t.t : x.t) }), h('small', { text: T(t ? ['3 levels, pass mark 80 %', '3 مستويات، النجاح من 80 %'] : x.d) })), t ? EL.learnUI.dots(t.id) : null));
+      const t = x.topic; box.append(h('button', { class: 'ln-card', 'data-go': x.go, onclick: () => EL.go(x.go) }, h('span', { class: 'ln-pic', html: LN.artSvg(LN.art[x.art || (t && t.art)] ? x.art || t.art : b.art, { on: false }) }), h('span', { class: 'grow' }, h('b', { text: T(t ? t.t : x.t) }), h('small', { text: T(t ? ['3 levels, pass mark 80 %', '3 مستويات، النجاح من 80 %'] : x.d) })), t ? EL.learnUI.dots(t.id) : x.score ? h('span', { class: 'pill' + (x.score.s >= 80 ? ' ok' : ' warn'), text: String(x.score.s) }) : null));
     }
   }
 
   /* ---------- all sections menu (phones: the tab row is longer than the screen) ---------- */
   ui.sections = function () {
-    const m = ui.modal([h('h3', { text: T(['All sections', 'كل الأقسام']) }), h('div', { class: 'hb-menu' }, ui.$$('#tabs .tab').map((t) => h('button', { class: 'btn' + (t.classList.contains('on') ? ' on' : ''), 'data-v': t.dataset.v, onclick: () => { m.remove(); if (t.dataset.v === 'hub') st.branch = null; ui.show(t.dataset.v); }, text: t.textContent })))]);
+    const m = ui.modal([h('h3', { text: T(['All sections', 'كل الأقسام']) }), h('div', { class: 'hb-menu' }, ui.$$('#tabs .tab').map((t) => h('button', { class: 'btn' + (t.classList.contains('on') ? ' on' : ''), 'data-v': t.dataset.v, onclick: () => { m.remove(); if (t.dataset.v === 'hub') { st.branch = null; st.case = null; } ui.show(t.dataset.v); }, text: t.textContent })))]);
   };
 })(typeof window !== 'undefined' ? window : globalThis);

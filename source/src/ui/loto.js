@@ -20,8 +20,10 @@
     const r = { sc, pt: {}, en: {}, f: { notified: false, reviewed: false, stopped: false, tried: false, declared: false, firstIso: null, wait: 0, block: false }, ts: {}, mistakes: [], log: [], sel: sc.points.find((p) => p.needed).id, cfg: { dev: null, hasp: false, lock: 'pl_red', tag: true, owner: 0 }, done: false, openSet: new Set([0]), lastCur: 0 };
     for (const p of sc.points) r.pt[p.id] = { on: true, dev: null, hasp: false, locks: [], tag: 0 };
     for (const e of sc.energies) { r.en[e.id] = { rel: false, gauge: false }; r.ts[e.id] = { before: false, after: false, tested: [] }; }
-    return r;
+    r.t0 = Date.now(); r.exam = LO.mode === 'exam'; return r;
   }
+  const secs = (R) => R.sec || Math.round((Date.now() - R.t0) / 1000);
+  setInterval(() => { const c = document.querySelector('.lo-clock'), R = LO.run; if (c && R && !R.done) c.textContent = EL.record ? EL.record.mmss(secs(R)) : secs(R) + ' s'; }, 1000);
   function fb(kind, msg, pen, key) {
     const R = LO.run;
     if (pen) { const k = key || msg[0]; if (!R.mistakes.some((m) => m.k === k)) R.mistakes.push({ k, text: msg, pen }); }
@@ -284,7 +286,7 @@
     root.appendChild(h('div', { class: 'lotobar' },
       h('button', { class: 'btn', onclick: () => { LO.run = null; LO.render(); }, text: (EL.isRtl() ? '→ ' : '← ') + T(['Machines', 'الماكينات']) }),
       h('b', { class: 'grow', text: T(sc.name) }),
-      h('span', { class: 'pill', text: LO.mode === 'learn' ? T(['Learn mode', 'وضع التعلم']) : T(['Exam mode', 'وضع الامتحان']) }),
+      h('span', { class: 'pill', text: LO.mode === 'learn' ? T(['Learn mode', 'وضع التعلم']) : T(['Exam mode', 'وضع الامتحان']) }), R.exam && !R.done ? h('span', { class: 'pill info lo-clock ltr', text: EL.record.mmss(secs(R)) }) : null,
       h('button', { class: 'btn', onclick: () => { LO.run = newRun(sc); LO.render(); }, text: T(['Restart', 'ابدأ تاني']) })));
     root.appendChild(h('p', { text: T(sc.task) }));
     const steps = h('div', { class: 'steps' });
@@ -331,7 +333,7 @@
     root.appendChild(h('div', { class: 'row', style: { margin: '14px 0' } }, h('button', { class: 'btn pri', onclick: declare, text: T(['Declare zero energy: finish and score', 'إعلان الطاقة صفر: خلّص وشوف النتيجة']) })));
     function energyList() { fb('', ['Energy sources: ' + sc.energies.map((e) => T([e.name[0], e.name[1]])).join('; '), 'مصادر الطاقة: ' + sc.energies.map((e) => e.name[1]).join('؛ ')]); LO.render(); }
   }
-  function hint(t) { return LO.mode === 'learn' ? h('p', { class: 'mute', style: { margin: '4px 0 8px' }, text: T(t) }) : null; }
+  function hint(t) { return LO.mode === 'learn' ? h('p', { class: 'mute', style: { margin: '4px 0 8px' }, text: T(t) }) : document.createTextNode(''); } // exam mode: no hint, but always a node (null broke the exam screen)
 
   function pointPanel(R) {
     const p = pdef(R.sel), st = pst(R.sel), t = D.ptypes[p.type], c = R.cfg;
@@ -383,15 +385,16 @@
 
   function renderScore(root) {
     const R = LO.run, s = score();
+    if (!R.sec) { R.sec = Math.max(1, Math.round((Date.now() - R.t0) / 1000)); if (R.exam && EL.record) EL.record.lotoDone(T(R.sc.name), s.total, R.sec); }
     const grade = s.total >= 90 ? ['Safe to work. Well done.', 'آمن للشغل. شغل ممتاز.', 'ok'] : s.total >= 70 ? ['Needs improvement. Review the mistakes.', 'محتاج تحسين. راجع الأخطاء.', 'warn'] : ['Unsafe. This would be a violation on site.', 'مش آمن. ده يعتبر مخالفة في الموقع.', 'bad'];
-    const card = h('div', { class: 'card ' + grade[2] }, h('h3', { text: T(['Result: ', 'النتيجة: ']) + s.total + ' / 100' }), h('p', { text: T(grade) }));
+    const card = h('div', { class: 'card ' + grade[2] }, h('h3', { text: T(['Result: ', 'النتيجة: ']) + s.total + ' / 100' }), h('p', {}, T(['Time: ', 'الزمن: ']), h('b', { class: 'ltr', text: EL.record.mmss(R.sec) })), h('p', { text: T(grade) }));
     for (const r of s.rows) card.appendChild(h('div', { class: 'kv' }, h('span', {}, T(r.k), h('div', { class: 'mute', style: { fontSize: '12px' }, text: T(r.note) })), h('b', { text: r.got + ' / ' + r.max })));
     if (s.pen) card.appendChild(h('div', { class: 'kv' }, h('span', { text: T(['Penalties for mistakes', 'خصم الأخطاء']) }), h('b', { text: '-' + s.pen })));
     root.appendChild(card);
     if (R.mistakes.length) { const m = h('div', { class: 'card bad' }, h('h3', { text: T(['Mistakes', 'الأخطاء']) })); R.mistakes.forEach((x) => m.appendChild(h('div', { class: 'kv' }, h('span', { text: T(x.text) }), h('b', { text: '-' + x.pen })))); root.appendChild(m); }
     const need = pts().filter((p) => p.needed);
     root.appendChild(h('div', { class: 'card' }, h('h3', { text: T(['What the correct isolation looks like', 'شكل العزل الصح']) }), ...need.map((p) => h('div', { class: 'kv' }, h('span', { text: T(p.name) }), h('b', { text: (D.ptypes[p.type].integral ? T(['padlock + tag', 'قفل + تاج']) : T(['lockout device + padlock + tag', 'جهاز لوتو + قفل + تاج'])) })))));
-    root.appendChild(h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: () => { LO.run = newRun(R.sc); LO.render(); }, text: T(['Try again', 'جرّب تاني']) }), h('button', { class: 'btn', onclick: () => { LO.run = null; LO.render(); }, text: T(['Other machines', 'ماكينات تانية']) })));
+    root.appendChild(h('div', { class: 'row wrap' }, h('button', { class: 'btn', id: 'loRep', onclick: () => EL.record.lotoReport(R, s, R.sec), text: T(['Report to print', 'تقرير للطباعة']) }), h('button', { class: 'btn pri', onclick: () => { LO.run = newRun(R.sc); LO.render(); }, text: T(['Try again', 'جرّب تاني']) }), h('button', { class: 'btn', onclick: () => { LO.run = null; LO.render(); }, text: T(['Other machines', 'ماكينات تانية']) })));
   }
 
   /* ---------- catalog ---------- */

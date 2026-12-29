@@ -13,8 +13,8 @@ for (const f of fs.readdirSync(ICONS)) fs.copyFileSync(path.join(ICONS, f), path
 // hashes of every inline script
 const hashes = [];
 html.replace(/<script>([\s\S]*?)<\/script>/g, (m, body) => { hashes.push("'sha256-" + crypto.createHash('sha256').update(body, 'utf8').digest('base64') + "'"); return m; });
-const csp = ["default-src 'none'", 'script-src ' + hashes.join(' '), "style-src 'unsafe-inline'", "img-src 'self' data: blob:", "media-src 'self' data: blob:", "font-src 'self' data:",
-  "connect-src 'self' https://api.anthropic.com", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
+const csp = ["default-src 'none'", 'script-src ' + hashes.join(' '), "style-src 'unsafe-inline'", "img-src 'self' data: blob: https://upload.wikimedia.org", "media-src 'self' data: blob:", "font-src 'self' data:",
+  "connect-src 'self' https://api.anthropic.com https://commons.wikimedia.org", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
 const head = `<meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
