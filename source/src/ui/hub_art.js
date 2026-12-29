@@ -74,6 +74,19 @@
     s += still ? `<g transform="translate(120 94)">${pen}</g>` : `<g>${pen}<animateMotion dur="${T}" repeatCount="indefinite" keyTimes="0;.62;1" keyPoints="0;1;1" calcMode="linear" path="${d}"/></g>`;
     return svg(210, 130, s + '</g>');
   };
+  /* wide picture: switch off, lock, tag, the motor stops, the tester shows zero. One cycle = 7 s */
+  A.safe = function () {
+    let s = r(8, 8, 74, 82, W, 6, `stroke="${N}" stroke-width="2.6"`) + r(20, 18, 50, 50, Y, 5, `stroke="${N}" stroke-width="2"`) + c(45, 43, 18, N) + at(45, 43, 'hx-iso', r(39.5, 22, 11, 42, R, 4, `stroke="${W}" stroke-width="1.6"`)) + r(24, 76, 42, 5, S, 2);
+    /* padlock through the handle, tag on a string */
+    s += `<g class="hx-lockin">${l('M62 44V36A8 8 0 0 1 78 36V44', N, 4.4)}${r(56, 43, 28, 24, R, 4, `stroke="${N}" stroke-width="2.4"`)}${c(70, 53, 3, N)}${r(68.8, 54, 2.4, 6, N)}</g>`;
+    s += at(70, 66, 'hx-tag', l('M70 66V72', N, 1.8) + `<path d="M58 78L64 72H76L82 78V104H58Z" fill="${W}" stroke="${N}" stroke-width="2.2" stroke-linejoin="round"/>` + r(58, 84, 24, 7, R) + r(62, 95, 16, 2.4, D, 1));
+    /* cable and motor */
+    const w = 'M82 24H112Q120 24 120 32V44Q120 52 128 52H146'; s += l(w, N, 5) + `<g class="hx-live">${l(w, Y, 2.4, 'class="hx-pulse"')}</g>`;
+    s += r(144, 34, 13, 36, '#3f63ad', 4, `stroke="${N}" stroke-width="2"`) + r(156, 28, 74, 48, B, 7, `stroke="${N}" stroke-width="2.6"`) + [0, 1, 2, 3].map((i) => r(164, 36 + i * 10, 58, 3, '#3f63ad', 1)).join('') + r(168, 76, 14, 9, N) + r(206, 76, 14, 9, N) + r(230, 47, 14, 10, W, 1, `stroke="${N}" stroke-width="2"`) + at(256, 52, 'hx-coast', c(256, 52, 15, W, `stroke="${N}" stroke-width="2.6"`) + [0, 72, 144, 216, 288].map((a) => `<circle cx="256" cy="43.5" r="2.8" fill="${N}" transform="rotate(${a} 256 52)"/>`).join('') + r(254.6, 36, 2.8, 6, R));
+    /* two-pole tester */
+    s += r(296, 12, 50, 78, N, 9) + r(303, 20, 36, 24, '#dff3e0', 3) + `<g class="hx-live"><text x="321" y="37.5" font-size="15" font-weight="700" fill="#b3301a" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">400</text></g><g class="hx-dead"><text x="321" y="37.5" font-size="15" font-weight="700" fill="#2f6b10" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">0 V</text></g>` + c(321, 62, 8, '#3a3f8f') + c(321, 62, 8, R, 'class="hx-live"') + c(321, 62, 8, G, 'class="hx-dead"') + r(309, 78, 24, 4, '#4b50a8', 2);
+    return svg(356, 108, s, 'hx-wide');
+  };
   A.mech = function () {
     /* teeth 20 / 12 / 15, module 4.2: centre distance = sum of pitch radii, speeds as 1/teeth (12 s, 7.2 s, 9 s) */
     const m = 4.2 / 2, p1 = 20 * m, p2 = 12 * m, p3 = 15 * m, x1 = 58, y1 = 72, a12 = -28, x2 = x1 + (p1 + p2) * Math.cos(a12 * Math.PI / 180), y2 = y1 + (p1 + p2) * Math.sin(a12 * Math.PI / 180), a23 = 42, x3 = x2 + (p2 + p3) * Math.cos(a23 * Math.PI / 180), y3 = y2 + (p2 + p3) * Math.sin(a23 * Math.PI / 180);

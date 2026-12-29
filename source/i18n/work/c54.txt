@@ -1,0 +1,62 @@
+#7453
+LOTO, permis, EPI et formation sécurité
+LOTO, permissões, EPI e treinamento de segurança
+LOTO、作业许可、防护用品和安全培训
+LOTO, наряды-допуски, СИЗ и обучение безопасности
+LOTO, pozwolenia, środki ochrony i szkolenie BHP
+LOTO, engedélyek, védőeszközök és biztonsági képzés
+LOTO, permisos, EPI y formación en seguridad
+
+#7454
+Consignation (LOTO)
+Bloqueio e etiquetagem (LOTO)
+上锁挂牌 (LOTO)
+Блокировка и маркировка (LOTO)
+Blokowanie i oznaczanie (LOTO)
+Kizárás és kitáblázás (LOTO)
+Bloqueo y etiquetado (LOTO)
+
+#7455
+Leçons de sécurité
+Lições de segurança
+安全课程
+Уроки по безопасности
+Lekcje bezpieczeństwa
+Biztonsági leckék
+Lecciones de seguridad
+
+#7456
+Entraînement et examen
+Treinamento e exame
+培训与考试
+Тренировка и экзамен
+Szkolenie i egzamin
+Gyakorlás és vizsga
+Entrenamiento y examen
+
+#7457
+Maintenance de précision
+Manutenção de precisão
+精密维修
+Точное обслуживание
+Utrzymanie precyzyjne
+Precíziós karbantartás
+Mantenimiento de precisión
+
+#7458
+Alignement d'arbres
+Alinhamento de eixos
+轴对中
+Центровка валов
+Osiowanie wałów
+Tengelybeállítás
+Alineación de ejes
+
+#7459
+Lire les vibrations
+Ler a vibração
+读懂振动
+Чтение вибрации
+Odczytaj drgania
+Rezgés értelmezése
+Leer la vibración

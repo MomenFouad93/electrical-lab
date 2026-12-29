@@ -4,7 +4,7 @@
 (function (g) {
   const EL = g.EL, LN = EL.learn, ui = EL.ui, h = EL.h, $ = ui.$, T = ui.T;
   const HB = (EL.hub = {}), KEY = 'ellab.hub';
-  let root, seen = false, power = true, keep = {}, st = { box: null, mode: 'learn', branch: null };
+  let root, seen = false, power = true, keep = {}, st = { box: null, tool: null, mode: 'learn', branch: null };
   try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (['learn', 'practice', 'test'].includes(s.mode)) st.mode = s.mode; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ mode: st.mode })); } catch (e) {} };
 
@@ -24,7 +24,9 @@
     resume: [() => { try { return !!localStorage.getItem('ellab.projLast'); } catch (e) { return false; } }, () => { if (EL.bench.ed.c.proj && EL.projects.map[EL.bench.ed.c.proj.id]) view('bench'); else EL.projects.resume(); }],
     ai: [() => !!EL.aiImportUI, (k) => EL.aiImportUI.open(k)],
     diag: [() => !!ui.diag, () => { GO.bench[1](); ui.diag.open('bench'); }],
-    tpl: [(id) => !!EL.templates[id], (id) => { GO.bench[1](); const c = EL.bench.ed.c; if (c.parts.length && !g.confirm(T(['This circuit takes the place of the drawing on your bench. Continue?', 'الدايرة دي هتيجي مكان الرسمة اللي على المعمل بتاعك. تكمّل؟']))) return; EL.bench.loadTemplate(id); requestAnimationFrame(() => EL.bench.ed.fit()); }], record: [() => !!EL.record, () => EL.record.open()], room: [(b) => LN.branches.some((x) => x.id === b), (b, m) => { const f = st.box; HB.open(b, m); if (f && f !== 'learn') { st.from = f; HB.render(); } }],
+    tpl: [(id) => !!EL.templates[id], (id) => { GO.bench[1](); const c = EL.bench.ed.c; if (c.parts.length && !g.confirm(T(['This circuit takes the place of the drawing on your bench. Continue?', 'الدايرة دي هتيجي مكان الرسمة اللي على المعمل بتاعك. تكمّل؟']))) return; EL.bench.loadTemplate(id); requestAnimationFrame(() => EL.bench.ed.fit()); }], tool: [(id) => EL.tools.ids.includes(id), (id) => { if (st.box) st.toolFrom = st.box; HB.openBox('mech'); st.tool = id; if (ui.view() !== 'hub') ui.show('hub'); HB.render(); scroller().scrollTop = 0; }],
+    box: [(k) => BOXES.some((x) => x[0] === k), (k) => HB.openBox(k)],
+    record: [() => !!EL.record, () => EL.record.open()], room: [(b) => LN.branches.some((x) => x.id === b), (b, m) => { const f = st.box; HB.open(b, m); if (f && f !== 'learn') { st.from = f; HB.render(); } }],
     loto: [(t) => ['practice', 'board', 'trainer', 'catalog', 'rules'].includes(t), (t, mode) => { EL.loto.tab = t; if (t === 'trainer') { EL.loto.run = null; EL.loto.mode = mode === 'exam' ? 'exam' : 'learn'; } view('loto'); }],
     case: [(id) => !!(EL.cases && EL.cases.byId(id)), (id) => { EL.cases.reset(); st.case = id; if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); }],
     pcb: [() => !!EL.pcb, () => view('pcb')], inspect: [() => !!EL.inspect, () => view('inspect')], guide: [() => true, () => view('guide')],
@@ -65,13 +67,13 @@
   HB.init = function () { root = $('#hubRoot'); ui.onRefresh(() => { if (ui.view() === 'hub') HB.render(); }); };
   /* coming back from a card: the list stands where it was left */
   const scroller = () => root.parentElement, note = (k) => { keep[k] = scroller().scrollTop; };
-  HB.onShow = () => { HB.render(); if (st.box && !st.branch && !st.case) scroller().scrollTop = keep[st.box] || 0; };
+  HB.onShow = () => { HB.render(); if (st.box && !st.branch && !st.case && !st.tool) scroller().scrollTop = keep[st.box] || 0; };
   /* a branch belongs to the learning box; null = the four boxes */
-  HB.open = function (b, mode) { st.branch = b || null; st.box = b ? 'learn' : null; st.from = null; st.case = null; if (mode) st.mode = mode; save(); if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); };
-  HB.openBox = function (k, mode) { st.branch = null; st.case = null; st.box = BOXES.some((x) => x[0] === k) ? k : null; keep[k] = 0; if (mode) st.mode = mode; save(); if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); };
-  HB.home = () => HB.open(null);
+  HB.open = function (b, mode) { st.branch = b || null; st.box = b ? 'learn' : null; st.from = null; st.tool = null; st.case = null; if (mode) st.mode = mode; save(); if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); };
+  HB.openBox = function (k, mode) { st.branch = null; st.case = null; st.tool = null; st.box = BOXES.some((x) => x[0] === k) ? k : null; keep[k] = 0; if (mode) st.mode = mode; save(); if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); };
+  HB.home = () => { HB.open(null); scroller().scrollTop = 0; };
   /* one level up inside the hub (screen button and the phone's Back) */
-  HB.up = function () { if (st.case) HB.open(EL.cases.byId(st.case).b, 'test'); else if (st.branch) { const k = st.from || 'learn', y = keep[k] || 0; HB.openBox(k); scroller().scrollTop = keep[k] = y; } else HB.open(null); };
+  HB.up = function () { if (st.tool) { const y = keep.mech || 0; HB.openBox('mech'); scroller().scrollTop = keep.mech = y; } else if (st.case) HB.open(EL.cases.byId(st.case).b, 'test'); else if (st.branch) { const k = st.from || 'learn', y = keep[k] || 0; HB.openBox(k); scroller().scrollTop = keep[k] = y; } else HB.home(); };
   HB.state = () => st;
   function modeSeg(b) { return h('div', { class: 'hb-modes', role: 'tablist' }, MODES.filter(([k]) => !b || HB.list(b, k).length).map(([k, n, d]) => h('button', { class: st.mode === k ? 'on' : '', role: 'tab', 'aria-selected': String(st.mode === k), 'data-mode': k, onclick: () => { st.mode = k; save(); HB.render(); } }, h('b', { text: T(n) }), h('small', { text: T(d) })))); }
   HB.render = function () { draw(); if (EL.nav) EL.nav.sync(); };
@@ -79,11 +81,12 @@
     if (!root) return; root.innerHTML = ''; const top = root.parentElement;
     if (st.case) { EL.cases.render(root, st.case); top.scrollTop = 0; return; }
     if (st.branch) { branch(st.branch); top.scrollTop = 0; return; }
+    if (st.tool) { const n = EL.tools.title[st.tool], w = h('div', { class: 'hx' }); w.append(band('mech', ['Mechanical', 'الميكانيكا'], n[0], n[1])); root.append(w); EL.tools.render(w, st.tool); return; }
     if (st.box) { section(st.box); top.scrollTop = 0; return; }
     home();
   }
   const L2 = (go, art, t, d) => ({ go, art, t, d });
-  const BOXES = [['bench', ['Electrical', 'الكهرباء'], ['Wiring, panels, motors and PLC', 'وايرنج ولوحات ومواتير وPLC']], ['projects', ['Projects', 'المشاريع'], ['Run complete lines and water stations', 'شغّل خطوط ومحطات مية كاملة']], ['learn', ['Learning', 'التعلّم'], ['Lessons, practice and tests', 'شرح وتدريب واختبارات']], ['mech', ['Mechanical', 'الميكانيكا'], ['Take machines apart in 3D', 'فك الماكينات في 3D']]];
+  const BOXES = [['bench', ['Electrical', 'الكهرباء'], ['Wiring, panels, motors and PLC', 'وايرنج ولوحات ومواتير وPLC']], ['projects', ['Projects', 'المشاريع'], ['Run complete lines and water stations', 'شغّل خطوط ومحطات مية كاملة']], ['learn', ['Learning', 'التعلّم'], ['Lessons, practice and tests', 'شرح وتدريب واختبارات']], ['mech', ['Mechanical', 'الميكانيكا'], ['Take machines apart in 3D', 'فك الماكينات في 3D']], ['safe', ['Safety', 'السيفتي'], ['LOTO, permits, PPE and safety training', 'لوتو وتصاريح ومهمات وقاية وتدريب السيفتي']]];
   const hello = () => { const t = new Date().getHours(), who = (LN.load().who || '').trim().split(/\s+/)[0].slice(0, 20), a = T(t >= 4 && t < 12 ? ['Good morning', 'صباح الخير'] : t < 18 && t >= 12 ? ['Good afternoon', 'مساء الخير'] : ['Good evening', 'مساء الخير']); return a + (who ? (EL.lang === 'ar' ? ' يا ' : ', ') + who : '') + '. ' + T(['What do you want to work on?', 'تحب تشتغل على إيه؟']); };
   function home() {
     const p = LN.load(), last = p.last && LN.map[p.last.id], first = !seen; seen = true;
@@ -116,6 +119,8 @@
   const CATART = { tools: 'rot_gauge', fasteners: 'rot_jaw', valves: 'rot_bfly', actuators: 'ins_sol', pumps: 'cpump', motors: 'mt_motor', transmission: 'rot_belt', bearings: 'rot_brg', seals: 'rot_seal1', process: 'pwtank', power: 'genset' };
   const proj = (id) => L2('proj:' + id, PART[id] || 'panel', EL.projects.map[id].name, EL.projects.map[id].desc);
   const P1 = (b, go) => PRACTICE[b].find((x) => x.go === go);
+  const pic = (x, art) => Object.assign({}, x, { art });
+  const topicCard = (id) => (LN.map[id] ? L2('learn:' + id, LN.map[id].art, LN.map[id].t, LN.map[id].d) : null);
   const SECTIONS = {
     bench: () => [
       [['Draw and wire', 'ارسم ووصّل'], [
@@ -126,25 +131,32 @@
       [['Motors', 'المواتير'], [['dol', 'mt_dol', ['Contactor, overload, start and stop', 'كونتاكتور وأوفرلود وستارت وستوب']], ['stardelta', 'mt_sd', ['Three contactors and a timer', 'تلات كونتاكتورات وتايمر']], ['fwdrev', 'mt_cont', ['Two contactors with interlock', 'اتنين كونتاكتور بإنترلوك']], ['vfd', 'mt_vfd', ['Speed from a potentiometer', 'السرعة من بوتنشيوميتر']]].filter((x) => EL.templates[x[0]]).map(([id, art, d]) => L2('tpl:' + id, art, EL.templates[id].name, d))],
       [['Program the PLC', 'برمج الـPLC'], [P1('auto', 'prog'), P1('auto', 'proj:tank'), P1('auto', 'proj:filling')]],
       [['Find the fault and repair', 'لاقي العطل وصلّح'], [TEST.elec[0], L2('room:elec:test', 'mt_ol', ['Fault cases and tests', 'حالات أعطال واختبارات'], ['Read the signs, choose the check, name the cause', 'اقرا العلامات واختار الفحص وحدد السبب']), P1('elec', 'pcb'), P1('safe', 'inspect')]],
-      [['Isolate safely (LOTO)', 'اعزل بأمان (LOTO)'], [P1('safe', 'loto:practice'), P1('safe', 'loto:board'), P1('safe', 'loto:trainer'), TEST.safe[0]]],
+      [['Isolate safely (LOTO)', 'اعزل بأمان (LOTO)'], [P1('safe', 'loto:practice'), L2('learn:esafe', 'es_shock', ['Electrical safety', 'سيفتي الكهرباء'], ['Shock, arc flash, proving dead, gloves', 'الصدمة والقوس الكهربي وإثبات إن مفيش جهد والجوانتي']), L2('box:safe', 'padlock', ['All of Safety', 'كل السيفتي'], ['LOTO boards, permits, lessons and the exam', 'بوردات اللوتو والتصاريح والشرح والامتحان'])]],
       [['Lessons', 'شرح'], [L2('room:elec:learn', 'oiltx', ['Power supply and motors', 'التغذية الكهربائية والمواتير'], ['Transformers, generators, panels, starters, VFD', 'محولات ومولدات ولوحات وبادئات وVFD']), L2('room:auto:learn', 'ins_tx', ['Instruments and control', 'أجهزة القياس والتحكم'], ['Sensors, 4-20 mA, PLC inputs and outputs', 'حساسات و4-20 ملي ومداخل ومخارج PLC'])]]],
     projects: () => [
       [['Start or continue', 'ابدأ أو كمّل'], [L2('resume', 'panel', ['Continue the last project', 'كمّل آخر مشروع'], ['It opens where you stopped', 'هيفتح من مكان ما وقفت']), L2('projects', 'pcb', ['Build your own project', 'ابني مشروعك'], ['Empty project, saved projects, files', 'مشروع فاضي ومشاريعك المحفوظة وملفات']), L2('ai:plant', 'camera', ['Photo of a P&ID to a live plant', 'صوّر P&ID يتحول لمصنع شغال'], ['Photo or PDF. Needs internet and your own AI key', 'صورة أو PDF. محتاج نت ومفتاح الـAI بتاعك'])]],
       [['Ready projects', 'مشاريع جاهزة'], EL.projects.list.filter((id) => EL.projects.map[id].grp !== 'ex').map(proj)],
       [['Engineer examples (tested)', 'أمثلة المهندسين (متجربة)'], EL.projects.list.filter((id) => EL.projects.map[id].grp === 'ex').map(proj)]],
+    safe: () => [
+      [['Lock out and tag out (LOTO)', 'اللوتو (LOTO)'], [topicCard('loto'), pic(P1('safe', 'loto:practice'), 'lo_breaker'), pic(P1('safe', 'loto:board'), 'lo_dbb'), pic(P1('safe', 'loto:trainer'), 'lo_line'), L2('loto:catalog', 'lo_hasp', ['Locks and devices', 'الأقفال والأدوات'], ['Which device fits which valve, breaker or plug', 'أنهي أداة لأنهي محبس أو قاطع أو فيشة']), L2('loto:rules', 'lo_tag', ['LOTO rules in short', 'قواعد اللوتو باختصار'], ['One page to read before a job', 'صفحة واحدة تقراها قبل الشغل'])]],
+      [['Safety lessons', 'شرح السيفتي'], LN.ofBranch('safe').filter((t) => t.id !== 'loto').map((t) => topicCard(t.id))],
+      [['Training and exam', 'التدريب والامتحان'], [pic(TEST.safe[0], 'lo_test'), L2('room:safe:test', 'lo_try', ['Incident cases and tests', 'حالات حوادث واختبارات'], ['Find what went wrong, then test every lesson', 'لاقي إيه اللي حصل، وبعدين اختبر كل درس']), P1('safe', 'inspect'), L2('record', 'lo_permit', ['My record and certificate', 'سجلي والشهادة'], ['Your scores, a certificate, an Excel file for your supervisor', 'درجاتك وشهادة وملف Excel للمشرف'])]]],
     mech: () => [
+      [['Precision maintenance', 'صيانة دقيقة'], [L2('tool:align', 'rot_jaw', EL.tools.title.align[0], EL.tools.title.align[1]), L2('tool:vib', 'rot_sens', EL.tools.title.vib[0], EL.tools.title.vib[1]), topicCard('pneu')]],
       [['Build and test yourself', 'ابني واختبر نفسك'], [P1('mech', 'mechtab:work'), ...EL.mech.builds.map((b) => L2('build:' + b.id, { tank: 'pwtank', pump: 'cpump', ex_fan: 'rot_belt' }[b.id] || 'cpump', b.name || b.t, ['Workshop', 'الورشة'])), TEST.mech[0], P1('mech', 'proj:booster'), L2('ai:mech', 'camera', ['Photo of a mechanical drawing', 'صوّر رسمة ميكانيكا'], ['Explains it and lists its parts. Needs internet and your own AI key', 'بيشرحها ويطلّع قايمة القطع. محتاج نت ومفتاح الـAI بتاعك'])]],
       [['3D library', 'مكتبة 3D'], [P1('mech', 'mechtab:lib'), ...EL.mech.cats.map((c) => { const n = EL.mech.lib.filter((x) => x.cat === c.id); return n.length ? L2('mechcat:' + c.id, CATART[c.id] || 'cpump', c.name, [n.slice(0, 3).map((x) => x.name[0]).join(', '), n.slice(0, 3).map((x) => x.name[1]).join('، '), n]) : null; }).filter(Boolean)]],
-      [['Lessons', 'شرح'], [L2('room:mech:learn', 'rot_gear', ['Pumps, seals and bearings', 'الطلمبات والسيلات والبلي'], ['The mechanical room of the learning box', 'أوضة الميكانيكا في التعلّم'])]]],
+      [['Lessons', 'شرح'], [L2('room:mech:learn', 'rot_gear', ['Pumps, seals and bearings', 'الطلمبات والسيلات والبلي'], ['The mechanical room of the learning box', 'أوضة الميكانيكا في التعلّم']), L2('room:mech:test', 'rot_brg', ['Fault cases and tests', 'حالات أعطال واختبارات'], ['Read the signs, choose the check, name the cause', 'اقرا العلامات واختار الفحص وحدد السبب'])]]],
   };
   const cardArt = (a) => LN.artSvg(LN.art[a] ? a : 'cpump', { on: false });
   function band(k, back, t, d) { return h('div', { class: 'hx-band b-' + k }, h('button', { class: 'btn', id: 'hbBack', onclick: () => HB.up(), text: (EL.isRtl() ? '→ ' : '← ') + T(back) }), h('div', { class: 'grow' }, h('h2', { text: T(t) }), h('p', { text: T(d) })), h('span', { class: 'hx-pic', html: EL.hubArt[k]() })); }
   function section(k) {
     const B = BOXES.find((x) => x[0] === k), w = h('div', { class: 'hx' }); root.append(w); w.append(band(k, ['Home', 'الرئيسية'], B[1], B[2]));
     if (k === 'learn') { rooms(w); return; }
+    if (k === 'safe') w.append(h('p', { class: 'hx-site', text: T(SITE) }));
     for (const [t, items] of SECTIONS[k]()) { const ok = items.filter((x) => x && EL.canGo(x.go)); if (!ok.length) continue;
       w.append(h('h3', { class: 'hx-sec', text: T(t) }), h('div', { class: 'ln-cards' }, ok.map((x) => h('button', { class: 'ln-card', type: 'button', 'data-go': x.go, onclick: () => { note(k); EL.go(x.go); } }, h('span', { class: 'ln-pic', html: cardArt(x.art) }), h('span', { class: 'grow' }, h('b', { text: T(x.t) }), h('small', { class: 'hx-d', text: x.d[2] ? x.d[2].slice(0, 3).map((q) => T(q.name)).join(EL.lang === 'ar' ? '، ' : ', ') : T(x.d) })))))); }
   }
+  const SITE = ['This is training. On site, the site procedure, the work permit and the safety department decide, and your legal limits may differ from the numbers here.', 'ده تدريب. في الموقع، إجراء الموقع وتصريح الشغل وقسم السيفتي هم اللي بيقرروا، والحدود القانونية عندك ممكن تختلف عن الأرقام هنا.'];
   function rooms(w) {
     w.append(modeSeg()); const plant = h('div', { class: 'hb-plant' });
     for (const [id, arts] of ROOMS) { const b = LN.branches.find((x) => x.id === id), n = HB.list(id, st.mode).length; if (!n) continue;
@@ -165,6 +177,6 @@
 
   /* ---------- all sections menu (phones: the tab row is longer than the screen) ---------- */
   ui.sections = function () {
-    const m = ui.modal([h('h3', { text: T(['All sections', 'كل الأقسام']) }), h('div', { class: 'hb-menu' }, ui.$$('#tabs .tab').map((t) => h('button', { class: 'btn' + (t.classList.contains('on') ? ' on' : ''), 'data-v': t.dataset.v, onclick: () => { m.remove(); if (t.dataset.v === 'hub') { st.box = null; st.branch = null; st.case = null; } ui.show(t.dataset.v); }, text: t.textContent })))]);
+    const m = ui.modal([h('h3', { text: T(['All sections', 'كل الأقسام']) }), h('div', { class: 'hb-menu' }, ui.$$('#tabs .tab').map((t) => h('button', { class: 'btn' + (t.classList.contains('on') ? ' on' : ''), 'data-v': t.dataset.v, onclick: () => { m.remove(); if (t.dataset.v === 'hub') { st.box = null; st.tool = null; st.branch = null; st.case = null; } ui.show(t.dataset.v); }, text: t.textContent })))]);
   };
 })(typeof window !== 'undefined' ? window : globalThis);

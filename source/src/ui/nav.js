@@ -3,7 +3,7 @@
 (function (g) {
   const EL = g.EL, ui = EL.ui, $ = ui.$, NV = (EL.nav = {}); let armed = false, skip = false, ready = false;
   const top = () => (EL.hub.startOn() === 'bench' ? 'bench' : 'hub');
-  function atRoot() { if ($('.prt') || $('.modal')) return false; const v = ui.view(); if (v !== top()) return false; if (v === 'hub') { const s = EL.hub.state(); return !s.box && !s.branch && !s.case; } return true; }
+  function atRoot() { if ($('.prt') || $('.modal')) return false; const v = ui.view(); if (v !== top()) return false; if (v === 'hub') { const s = EL.hub.state(); return !s.box && !s.branch && !s.case && !s.tool; } return true; }
   function up() {
     const p = $('.prt'); if (p) { $('[data-close]', p).click(); return; }
     const m = [...document.querySelectorAll('.modal')].pop(); if (m) { m.remove(); return; }
