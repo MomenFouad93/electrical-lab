@@ -1,0 +1,9 @@
+.sg-mark{position:fixed;width:58px;height:21px;color:#fff;opacity:.92;pointer-events:none;z-index:2147483001}
+.sg-mark svg,.sg-mini svg{display:block;width:100%;height:100%;overflow:visible}
+.sg-line{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;margin:0;color:var(--mute);font-size:12.5px;line-height:1.5}
+.sg-mini{flex:0 0 46px;height:17px;color:var(--ink)}
+.hx-foot .sg-line{flex:1 0 100%}.hb-menu+.sg-line{margin-top:14px}#guideRoot .sg-line,.sg-line.end{margin:22px 0 6px}
+@media (prefers-reduced-motion:no-preference){.sg-mark path{stroke-dasharray:100;animation:sgDraw .7s ease-out both}.sg-mark path:nth-child(2){animation-delay:.6s}.sg-mark path:nth-child(3){animation-delay:1.1s;animation-duration:.35s}.sg-mark path:nth-child(4){animation-delay:1.4s;animation-duration:.3s}.sg-mark circle{animation:sgDot .2s .55s both}}
+@keyframes sgDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes sgDot{from{opacity:0}}
+@media print{.sg-mark{display:none}}

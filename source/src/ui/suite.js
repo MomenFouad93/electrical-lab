@@ -4,7 +4,7 @@
   const EL = g.EL, ui = EL.ui;
   const app = {};
   for (const l of EL.langs) app[l.c] = l.c === 'ar' ? 'هاب الكهرباء والميكانيكا' : EL.tx('Electrical & Mechanical Hub', l.c);
-  if (g.innerWidth <= 480) for (const l of EL.langs) if (l.c !== 'ar' && l.c !== 'zh') app[l.c] = 'E&M Hub'; // the full name is cut on phones
+  if (g.innerWidth <= 480) for (const l of EL.langs) if (l.c !== 'zh') app[l.c] = l.c === 'ar' ? 'هاب الهندسة' : 'E&M Hub'; // the full name is cut on phones
   g.SUITE = {
     app,
     version: () => EL.BUILD || 'dev',

@@ -100,7 +100,7 @@
     const foot = h('div', { class: 'hx-foot' }, h('button', { class: 'btn', id: 'hbRec', onclick: () => EL.record.open(), text: T(['My record', 'سجلي']) }), h('button', { class: 'btn', onclick: () => EL.go('guide'), text: T(['Guide', 'الدليل']) }));
     const th = h('button', { class: 'btn', id: 'hbTheme' }), lab = () => { th.textContent = EL.theme.get() === 'dark' ? '☀ ' + T(['Light', 'فاتح']) : '☾ ' + T(['Dark', 'داكن']); }; th.addEventListener('click', () => { EL.theme.set(EL.theme.get() === 'dark' ? 'light' : 'dark'); lab(); }); lab(); foot.append(th);
     const start = HB.startOn(); foot.append(h('label', { class: 'hb-start' }, h('span', { text: T(['Open the app on', 'افتح التطبيق على']) }), h('select', { id: 'hbStart', onchange: (e) => { try { localStorage.setItem('ellab.start', e.target.value); } catch (x) {} } }, [['hub', ['Home', 'الرئيسية']], ['bench', ['My bench', 'المعمل بتاعي']]].map(([v, n]) => h('option', { value: v, selected: start === v ? true : null, text: T(n) })))));
-    page.append(foot); fit();
+    foot.append(EL.sign.line()); page.append(foot); fit();
   }
   /* the home screen measures the room it has and shares it out, so that the welcome panel and all five boxes are seen at once:
      4 + 1 on a wide screen, 2 + 2 + 1 on a phone or an upright tablet, 5 in a row on a phone on its side. Very small screens scroll. */
@@ -190,6 +190,6 @@
 
   /* ---------- all sections menu (phones: the tab row is longer than the screen) ---------- */
   ui.sections = function () {
-    const m = ui.modal([h('h3', { text: T(['All sections', 'كل الأقسام']) }), h('div', { class: 'hb-menu' }, ui.$$('#tabs .tab').map((t) => h('button', { class: 'btn' + (t.classList.contains('on') ? ' on' : ''), 'data-v': t.dataset.v, onclick: () => { m.remove(); if (t.dataset.v === 'hub') { st.box = null; st.tool = null; st.branch = null; st.case = null; } ui.show(t.dataset.v); }, text: t.textContent })))]);
+    const m = ui.modal([h('h3', { text: T(['All sections', 'كل الأقسام']) }), h('div', { class: 'hb-menu' }, ui.$$('#tabs .tab').map((t) => h('button', { class: 'btn' + (t.classList.contains('on') ? ' on' : ''), 'data-v': t.dataset.v, onclick: () => { m.remove(); if (t.dataset.v === 'hub') { st.box = null; st.tool = null; st.branch = null; st.case = null; } ui.show(t.dataset.v); }, text: t.textContent }))), EL.sign.line()]);
   };
 })(typeof window !== 'undefined' ? window : globalThis);

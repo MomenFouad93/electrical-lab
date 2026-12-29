@@ -93,5 +93,6 @@
       head.classList.toggle('on', open);
       root.appendChild(h('div', { class: 'card gsec' }, head, body));
     }
+    if (EL.sign) root.appendChild(EL.sign.line());
   };
 })(typeof window !== 'undefined' ? window : globalThis);
