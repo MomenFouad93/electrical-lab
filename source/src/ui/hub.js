@@ -22,7 +22,9 @@
     mechtab: [(m) => ['lib', 'work', 'quiz'].includes(m), (m) => { view('mech'); const b = $(`#mModes [data-m="${m}"]`); if (b && !b.classList.contains('on')) b.click(); }],
     mechcat: [(c) => EL.mech.cats.some((x) => x.id === c), (c) => EL.mechUI.openCat(c)],
     resume: [() => { try { return !!localStorage.getItem('ellab.projLast'); } catch (e) { return false; } }, () => { if (EL.bench.ed.c.proj && EL.projects.map[EL.bench.ed.c.proj.id]) view('bench'); else EL.projects.resume(); }],
-    ai: [() => !!EL.aiImportUI, () => { view('projects'); EL.aiImportUI.open(); }], record: [() => !!EL.record, () => EL.record.open()], room: [(b) => LN.branches.some((x) => x.id === b), (b, m) => { const f = st.box; HB.open(b, m); if (f && f !== 'learn') { st.from = f; HB.render(); } }],
+    ai: [() => !!EL.aiImportUI, (k) => EL.aiImportUI.open(k)],
+    diag: [() => !!ui.diag, () => { GO.bench[1](); ui.diag.open('bench'); }],
+    tpl: [(id) => !!EL.templates[id], (id) => { GO.bench[1](); const c = EL.bench.ed.c; if (c.parts.length && !g.confirm(T(['This circuit takes the place of the drawing on your bench. Continue?', 'الدايرة دي هتيجي مكان الرسمة اللي على المعمل بتاعك. تكمّل؟']))) return; EL.bench.loadTemplate(id); requestAnimationFrame(() => EL.bench.ed.fit()); }], record: [() => !!EL.record, () => EL.record.open()], room: [(b) => LN.branches.some((x) => x.id === b), (b, m) => { const f = st.box; HB.open(b, m); if (f && f !== 'learn') { st.from = f; HB.render(); } }],
     loto: [(t) => ['practice', 'board', 'trainer', 'catalog', 'rules'].includes(t), (t, mode) => { EL.loto.tab = t; if (t === 'trainer') { EL.loto.run = null; EL.loto.mode = mode === 'exam' ? 'exam' : 'learn'; } view('loto'); }],
     case: [(id) => !!(EL.cases && EL.cases.byId(id)), (id) => { EL.cases.reset(); st.case = id; if (ui.view() !== 'hub') ui.show('hub'); else HB.render(); }],
     pcb: [() => !!EL.pcb, () => view('pcb')], inspect: [() => !!EL.inspect, () => view('inspect')], guide: [() => true, () => view('guide')],
@@ -81,7 +83,7 @@
     home();
   }
   const L2 = (go, art, t, d) => ({ go, art, t, d });
-  const BOXES = [['bench', ['Bench', 'المعمل'], ['Wire, program, measure and repair', 'وصّل وبرمج وقيس وصلّح']], ['projects', ['Projects', 'المشاريع'], ['Run complete lines and water stations', 'شغّل خطوط ومحطات مية كاملة']], ['learn', ['Learning', 'التعلّم'], ['Lessons, practice and tests', 'شرح وتدريب واختبارات']], ['mech', ['Mechanical', 'الميكانيكا'], ['Take machines apart in 3D', 'فك الماكينات في 3D']]];
+  const BOXES = [['bench', ['Electrical', 'الكهرباء'], ['Wiring, panels, motors and PLC', 'وايرنج ولوحات ومواتير وPLC']], ['projects', ['Projects', 'المشاريع'], ['Run complete lines and water stations', 'شغّل خطوط ومحطات مية كاملة']], ['learn', ['Learning', 'التعلّم'], ['Lessons, practice and tests', 'شرح وتدريب واختبارات']], ['mech', ['Mechanical', 'الميكانيكا'], ['Take machines apart in 3D', 'فك الماكينات في 3D']]];
   const hello = () => { const t = new Date().getHours(), who = (LN.load().who || '').trim().split(/\s+/)[0].slice(0, 20), a = T(t >= 4 && t < 12 ? ['Good morning', 'صباح الخير'] : t < 18 && t >= 12 ? ['Good afternoon', 'مساء الخير'] : ['Good evening', 'مساء الخير']); return a + (who ? (EL.lang === 'ar' ? ' يا ' : ', ') + who : '') + '. ' + T(['What do you want to work on?', 'تحب تشتغل على إيه؟']); };
   function home() {
     const p = LN.load(), last = p.last && LN.map[p.last.id], first = !seen; seen = true;
@@ -116,16 +118,22 @@
   const P1 = (b, go) => PRACTICE[b].find((x) => x.go === go);
   const SECTIONS = {
     bench: () => [
-      [['Wire and power up', 'وصّل وشغّل'], [P1('elec', 'bench'), P1('elec', 'circuits'), TEST.elec[0]]],
+      [['Draw and wire', 'ارسم ووصّل'], [
+        L2('bench', 'panel', ['Draw a wiring diagram or a panel', 'ارسم وايرنج أو لوحة'], ['Breakers, contactors, motors, terminals. Power it up and measure', 'قواطع وكونتاكتورات ومواتير وروزتات. شغّلها وقيس عليها']),
+        L2('ai:panel', 'camera', ['Photo of a drawing to a live circuit', 'صوّر رسمة تتحول لدايرة شغالة'], ['Photo or PDF. Needs internet and your own AI key', 'صورة أو PDF. محتاج نت ومفتاح الـAI بتاعك']),
+        L2('diag', 'mt_mpcb', ['Check my wiring', 'اكشف على الوايرنج'], ['Finds wrong, missing and overloaded connections on your drawing', 'بيطلّع التوصيل الغلط والناقص والسلك المحمّل زيادة في رسمتك']),
+        L2('circuits', 'ins_jb', ['All ready circuits', 'كل الدوائر الجاهزة'], ['Starters, VFD, sensor to PLC, 4-20 mA loop', 'بادئات وVFD وحساس على PLC ولوب 4-20 ملي'])]],
+      [['Motors', 'المواتير'], [['dol', 'mt_dol', ['Contactor, overload, start and stop', 'كونتاكتور وأوفرلود وستارت وستوب']], ['stardelta', 'mt_sd', ['Three contactors and a timer', 'تلات كونتاكتورات وتايمر']], ['fwdrev', 'mt_cont', ['Two contactors with interlock', 'اتنين كونتاكتور بإنترلوك']], ['vfd', 'mt_vfd', ['Speed from a potentiometer', 'السرعة من بوتنشيوميتر']]].filter((x) => EL.templates[x[0]]).map(([id, art, d]) => L2('tpl:' + id, art, EL.templates[id].name, d))],
       [['Program the PLC', 'برمج الـPLC'], [P1('auto', 'prog'), P1('auto', 'proj:tank'), P1('auto', 'proj:filling')]],
-      [['Repair and inspect', 'صلّح وافحص'], [P1('elec', 'pcb'), P1('safe', 'inspect')]],
-      [['Isolate safely (LOTO)', 'اعزل بأمان (LOTO)'], [P1('safe', 'loto:practice'), P1('safe', 'loto:board'), P1('safe', 'loto:trainer'), TEST.safe[0]]]],
+      [['Find the fault and repair', 'لاقي العطل وصلّح'], [TEST.elec[0], L2('room:elec:test', 'mt_ol', ['Fault cases and tests', 'حالات أعطال واختبارات'], ['Read the signs, choose the check, name the cause', 'اقرا العلامات واختار الفحص وحدد السبب']), P1('elec', 'pcb'), P1('safe', 'inspect')]],
+      [['Isolate safely (LOTO)', 'اعزل بأمان (LOTO)'], [P1('safe', 'loto:practice'), P1('safe', 'loto:board'), P1('safe', 'loto:trainer'), TEST.safe[0]]],
+      [['Lessons', 'شرح'], [L2('room:elec:learn', 'oiltx', ['Power supply and motors', 'التغذية الكهربائية والمواتير'], ['Transformers, generators, panels, starters, VFD', 'محولات ومولدات ولوحات وبادئات وVFD']), L2('room:auto:learn', 'ins_tx', ['Instruments and control', 'أجهزة القياس والتحكم'], ['Sensors, 4-20 mA, PLC inputs and outputs', 'حساسات و4-20 ملي ومداخل ومخارج PLC'])]]],
     projects: () => [
-      [['Start or continue', 'ابدأ أو كمّل'], [L2('resume', 'panel', ['Continue the last project', 'كمّل آخر مشروع'], ['It opens where you stopped', 'هيفتح من مكان ما وقفت']), L2('projects', 'pcb', ['Build your own project', 'ابني مشروعك'], ['Empty project, saved projects, files', 'مشروع فاضي ومشاريعك المحفوظة وملفات']), L2('ai', 'camera', ['Draw from a picture or PDF', 'ارسم من صورة أو PDF'], ['Needs internet and your own AI key', 'محتاج نت ومفتاح الـAI بتاعك'])]],
+      [['Start or continue', 'ابدأ أو كمّل'], [L2('resume', 'panel', ['Continue the last project', 'كمّل آخر مشروع'], ['It opens where you stopped', 'هيفتح من مكان ما وقفت']), L2('projects', 'pcb', ['Build your own project', 'ابني مشروعك'], ['Empty project, saved projects, files', 'مشروع فاضي ومشاريعك المحفوظة وملفات']), L2('ai:plant', 'camera', ['Photo of a P&ID to a live plant', 'صوّر P&ID يتحول لمصنع شغال'], ['Photo or PDF. Needs internet and your own AI key', 'صورة أو PDF. محتاج نت ومفتاح الـAI بتاعك'])]],
       [['Ready projects', 'مشاريع جاهزة'], EL.projects.list.filter((id) => EL.projects.map[id].grp !== 'ex').map(proj)],
       [['Engineer examples (tested)', 'أمثلة المهندسين (متجربة)'], EL.projects.list.filter((id) => EL.projects.map[id].grp === 'ex').map(proj)]],
     mech: () => [
-      [['Build and test yourself', 'ابني واختبر نفسك'], [P1('mech', 'mechtab:work'), ...EL.mech.builds.map((b) => L2('build:' + b.id, { tank: 'pwtank', pump: 'cpump', ex_fan: 'rot_belt' }[b.id] || 'cpump', b.name || b.t, ['Workshop', 'الورشة'])), TEST.mech[0], P1('mech', 'proj:booster')]],
+      [['Build and test yourself', 'ابني واختبر نفسك'], [P1('mech', 'mechtab:work'), ...EL.mech.builds.map((b) => L2('build:' + b.id, { tank: 'pwtank', pump: 'cpump', ex_fan: 'rot_belt' }[b.id] || 'cpump', b.name || b.t, ['Workshop', 'الورشة'])), TEST.mech[0], P1('mech', 'proj:booster'), L2('ai:mech', 'camera', ['Photo of a mechanical drawing', 'صوّر رسمة ميكانيكا'], ['Explains it and lists its parts. Needs internet and your own AI key', 'بيشرحها ويطلّع قايمة القطع. محتاج نت ومفتاح الـAI بتاعك'])]],
       [['3D library', 'مكتبة 3D'], [P1('mech', 'mechtab:lib'), ...EL.mech.cats.map((c) => { const n = EL.mech.lib.filter((x) => x.cat === c.id); return n.length ? L2('mechcat:' + c.id, CATART[c.id] || 'cpump', c.name, [n.slice(0, 3).map((x) => x.name[0]).join(', '), n.slice(0, 3).map((x) => x.name[1]).join('، '), n]) : null; }).filter(Boolean)]],
       [['Lessons', 'شرح'], [L2('room:mech:learn', 'rot_gear', ['Pumps, seals and bearings', 'الطلمبات والسيلات والبلي'], ['The mechanical room of the learning box', 'أوضة الميكانيكا في التعلّم'])]]],
   };

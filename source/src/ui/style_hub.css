@@ -47,7 +47,7 @@ html[data-theme=dark] .hx-box:focus-visible{outline-color:#fff}
   .hx-belt{animation:hxBelt 2s linear infinite}.hx-stream{animation:hxStream 2s linear infinite}.hx-fill{animation:hxFill 2s linear infinite}
   .hx-swing{animation:hxSwing 3.6s cubic-bezier(.4,0,.3,1) infinite}
   .hx-dial{animation:hxDial 7.2s steps(1) infinite}
-  .hx-lamp{animation:hxL0 3.6s steps(1) infinite}.hx-lamp.l1{animation-name:hxL1}.hx-lamp.l2{animation-name:hxL2}
+  .hx-mot{animation:hxMot 3.6s linear infinite}
   .hx-coil{animation:hxCoil 3.6s linear infinite}
   .hx-tog{animation:hxTog 3.6s cubic-bezier(.4,0,.2,1) infinite}
   .hx-line{animation:hxLine 2.2s cubic-bezier(.45,0,.4,1) infinite}.hx-ram{animation:hxRam 2.2s ease-in infinite}.hx-mark{animation:hxMark 2.2s steps(1) infinite}
@@ -83,9 +83,7 @@ html[data-theme=dark] .hx-box:focus-visible{outline-color:#fff}
 @keyframes hxFill{0%,44%{transform:scaleY(0)}94%,100%{transform:scaleY(1)}}
 @keyframes hxSwing{0%,8%{transform:rotate(-46deg)}22%{transform:rotate(24deg)}30%{transform:rotate(14deg)}36%,82%{transform:rotate(18deg)}100%{transform:rotate(-46deg)}}
 @keyframes hxDial{0%{transform:rotate(-40deg)}50%{transform:rotate(35deg)}}
-@keyframes hxL0{0%{opacity:.2}14%{opacity:1}38%,100%{opacity:.2}}
-@keyframes hxL1{0%{opacity:.2}38%{opacity:1}61%,100%{opacity:.2}}
-@keyframes hxL2{0%{opacity:.2}61%{opacity:1}84%,100%{opacity:.2}}
+@keyframes hxMot{0%,12%{transform:none}84%{transform:rotate(1440deg)}100%{transform:rotate(1530deg)}}
 @keyframes hxRa{40%,100%{transform:rotate(360deg)}}
 @keyframes hxRb{50%,100%{transform:rotate(540deg)}}
 @keyframes hxCap{0%{opacity:0}66%{opacity:1}}

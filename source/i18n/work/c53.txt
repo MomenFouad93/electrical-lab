@@ -1,0 +1,80 @@
+#7444
+Banc électrique
+Bancada elétrica
+电气工作台
+Электрический стенд
+Stanowisko elektryczne
+Elektromos munkapad
+Banco eléctrico
+
+#7445
+Câblage, armoires, moteurs et automates
+Fiação, painéis, motores e CLP
+接线、电柜、电机和 PLC
+Монтаж, щиты, двигатели и ПЛК
+Okablowanie, szafy, silniki i PLC
+Huzalozás, szekrények, motorok és PLC
+Cableado, tableros, motores y PLC
+
+#7446
+Dessiner et câbler
+Desenhar e ligar
+绘图与接线
+Чертить и подключать
+Rysuj i łącz
+Rajzolás és huzalozás
+Dibujar y cablear
+
+#7447
+Dessiner un schéma ou une armoire
+Desenhar um esquema ou painel
+绘制接线图或电柜
+Начертить схему или щит
+Narysuj schemat lub szafę
+Kapcsolási rajz vagy szekrény készítése
+Dibujar un esquema o un tablero
+
+#7448
+D'une photo de schéma à un circuit actif
+Da foto do esquema ao circuito ativo
+图纸照片变成可运行电路
+Из фото схемы в рабочую цепь
+Ze zdjęcia schematu do działającego obwodu
+Rajzfotóból működő áramkör
+De la foto del esquema al circuito activo
+
+#7449
+Vérifier mon câblage
+Verificar minha fiação
+检查我的接线
+Проверить мой монтаж
+Sprawdź moje okablowanie
+Huzalozásom ellenőrzése
+Revisar mi cableado
+
+#7450
+Tous les circuits prêts
+Todos os circuitos prontos
+所有现成电路
+Все готовые схемы
+Wszystkie gotowe obwody
+Minden kész áramkör
+Todos los circuitos listos
+
+#7451
+Moteurs
+Motores
+电机
+Двигатели
+Silniki
+Motorok
+Motores
+
+#7452
+Trouver la panne et réparer
+Encontrar a falha e reparar
+查找故障并维修
+Найти неисправность и устранить
+Znajdź usterkę i napraw
+Hibakeresés és javítás
+Encontrar la avería y reparar
