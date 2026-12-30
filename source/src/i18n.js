@@ -56,6 +56,7 @@
     const mk = lang + '\u0001' + en;
     if (mk in memo) return memo[mk];
     let out = en;
+    if (en.length > 2000) return en; // patterns are for app messages: a very long text would take minutes
     for (const p of tpls) {
       const m = p.re.exec(en);
       const tt = m && p.t[lang];

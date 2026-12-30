@@ -198,7 +198,7 @@
       if (u.type === 'TANK' && !['open', 'cone', 'ibc', 'vessel'].includes(u.props.style)) u.props.style = 'open';
       if (u.type === 'RO' && u.props.area === 5 && u.props.mrej === 97) u.props.area = 2; // pass 2 of the pharma water project saved before the osmotic pressure was corrected
       if (q.state && typeof q.state === 'object') for (const k of Object.keys(q.state)) if (typeof q.state[k] === 'number' && isFinite(q.state[k])) u.state[k] = q.state[k];
-      const n = +String(u.id).slice(1); if (n > (PL._uid || 0)) PL._uid = n;
+      const n = +String(u.id).slice(1); if (n < 1e7 && n > (PL._uid || 0)) PL._uid = n;
       pl.units.push(u);
     }
     const ids = new Set(pl.units.map((u) => u.id));
@@ -206,7 +206,7 @@
       if (!p || typeof p.a !== 'string' || typeof p.b !== 'string') continue;
       if (!ids.has(p.a.split('.')[0]) || !ids.has(p.b.split('.')[0])) continue;
       const w = PL.connect(pl, SAFE(p.a, 24), SAFE(p.b, 24));
-      if (w && p.id) { w.id = SAFE(p.id, 12); const n = +String(w.id).slice(1); if (n > (PL._lid || 0)) PL._lid = n; }
+      if (w && p.id) { w.id = SAFE(p.id, 12); const n = +String(w.id).slice(1); if (n < 1e7 && n > (PL._lid || 0)) PL._lid = n; }
       if (w && +p.dn > 0) { w.dn = [15, 20, 25, 32, 40, 50, 65, 80].includes(+p.dn) ? +p.dn : 25; w.mat = p.mat === 'pvc' ? 'pvc' : 'ss'; w.len = clamp(+p.len || 5, 0.01, 2000); w.loop = !!p.loop; }
     }
     return pl;

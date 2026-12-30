@@ -37,7 +37,7 @@
     packing_area: [{ f: "Ayursun Packing Division.jpg", d: ["Pharma packing area", "منطقة تغليف في مصنع أدوية"] }],
     blister_pack: [{ f: "Blister of tablets.jpg", d: ["Blister of tablets", "شريط أقراص"] }],
     centrifugal_pump: [{ f: "Warman centrifugal pump.jpg", d: ["Centrifugal pump driven by V-belts", "طلمبة سنترفيوجال بسيور"] }, { f: "Centrifugal Pump.jpg", d: ["Circulation pump (HVAC)", "طلمبة تقليب مية"] }],
-    pump_cutaway: [{ f: "Centrifugal Pump.png", d: ["Real pump cut open, parts named", "طلمبة حقيقية مقطوعة بأسماء الأجزاء"] }],
+    pump_cutaway: [{ f: "Centrifugal Pump.png", d: ["Pump cut open, parts named", "طلمبة مقطوعة بأسماء الأجزاء"] }],
     control_valve: [{ f: "REGENT CONTROL VALVE INDIA.jpg", d: ["Pneumatic control valve with positioner", "محبس كنترول هوائي ببوزيشنر"] }],
     butterfly_valve: [{ f: "A solenoid actuated pneumatic butterfly valve.jpg", d: ["Butterfly valve with pneumatic actuator", "محبس فراشة بأكتيويتور هوا"] }],
     safety_valve: [{ f: "Safety Valves.jpg", d: ["Safety valves", "محابس أمان"] }],

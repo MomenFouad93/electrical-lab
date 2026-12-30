@@ -4,7 +4,7 @@
   const EL = g.EL, ui = EL.ui, h = EL.h, T = ui.T;
   const DOC = (ui.docs = {});
   const C = () => EL.bench.ed.c;
-  const csvCell = (v) => { const s = String(v == null ? '' : v); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csvCell = (v) => { let s = String(v == null ? '' : v); if (s !== '-' && /^[=+\-@\t\r]/.test(s) && !/^[+-]?\d+([.,]\d+)?$/.test(s)) s = "'" + s; /* a sheet must not run it as a formula */ return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const nm = (x) => (Array.isArray(x) ? T(x) : String(x || ''));
 
   function propText(p) {

@@ -10,7 +10,7 @@
   const FULL = 27648;
   const S = (v, n) => String(v == null ? '' : v).replace(/[<>`"&]/g, '').slice(0, n);
   const num = (v, d, lo, hi) => { const x = +v; return isFinite(x) ? Math.max(lo, Math.min(hi, x)) : d; };
-  const cmt = (s) => String(s == null ? '' : s).replace(/[\r\n\t]+/g, ' ').replace(/\(\*|\*\)/g, '').trim();
+  const cmt = (s) => String(s == null ? '' : s).replace(/[\r\n\t\u0085\u2028\u2029]+/g, ' ').replace(/\(\*|\*\)/g, '').trim();
 
   /* ---------- the target CPU ---------- */
   SC.CPU = { nI: 14, nQ: 10, nAI: 2 };

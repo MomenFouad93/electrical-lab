@@ -333,7 +333,7 @@
       const pr = q.props || {};
       for (const k of Object.keys(e.props)) if (pr[k] != null && typeof pr[k] === typeof e.props[k]) e.props[k] = typeof e.props[k] === 'string' ? SAFE(pr[k], 12) : typeof e.props[k] === 'number' ? (isFinite(pr[k]) ? pr[k] : e.props[k]) : pr[k];
       if (typeof pr.motor === 'string') e.props.motor = SAFE(pr.motor, 12);
-      const n = +String(e.id).slice(1); if (n > (LN._eid || 0)) LN._eid = n;
+      const n = +String(e.id).slice(1); if (n < 1e7 && n > (LN._eid || 0)) LN._eid = n;
       ln.els.push(e);
     }
     return ln;

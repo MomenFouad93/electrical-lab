@@ -22,13 +22,20 @@
   /* ---------- learning from saved cases ---------- */
   const KEY = 'ellab.kbcases';
   let loaded = false;
-  function load() { if (loaded) return; loaded = true; try { const s = localStorage.getItem(KEY); if (s) KB.cases = JSON.parse(s) || []; } catch (e) { KB.cases = []; } }
+  /* a case from a file or from storage: known equipment types, known fields, short texts, small pictures */
+  const txt = (v, n) => (Array.isArray(v) ? [String(v[0] == null ? '' : v[0]).slice(0, n), String(v[1] == null ? '' : v[1]).slice(0, n)] : v == null ? '' : typeof v === 'object' ? '' : String(v).slice(0, n));
+  const ids = (v) => (Array.isArray(v) ? v : []).slice(0, 80).map((x) => txt(x, 60)).filter((x) => typeof x === 'string' && x);
+  const cleanCase = (c) => {
+    if (!c || typeof c !== 'object' || !KB.order.includes(c.type)) return null; const m = c.meta && typeof c.meta === 'object' ? c.meta : {};
+    return { t: isFinite(c.t) ? +c.t : 0, type: c.type, cause: txt(c.cause, 80), causeName: txt(c.causeName, 240), fix: txt(c.fix, 1200), symptoms: ids(c.symptoms), findings: ids(c.findings), tests: (Array.isArray(c.tests) ? c.tests : []).slice(0, 80).map((x) => ({ id: txt(x && x.id, 60), out: typeof (x && x.out) === 'number' ? x.out : txt(x && x.out, 60) })), meta: { tag: txt(m.tag, 80), place: txt(m.place, 160), note: txt(m.note, 1200) }, thumb: typeof c.thumb === 'string' && c.thumb.length < 150000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(c.thumb) ? c.thumb : null, pins: (Array.isArray(c.pins) ? c.pins : []).slice(0, 60).map((p) => ({ n: isFinite(p && p.n) ? +p.n : 0, label: txt(p && p.label, 160), find: p && p.find ? txt(p.find, 60) : null })) };
+  };
+  function load() { if (loaded) return; loaded = true; try { const s = JSON.parse(localStorage.getItem(KEY) || '[]'); KB.cases = (Array.isArray(s) ? s : []).slice(-200).map(cleanCase).filter(Boolean); } catch (e) { KB.cases = []; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(KB.cases.slice(-200))); } catch (e) { /* storage full: thumbnails are the usual cause */ try { localStorage.setItem(KEY, JSON.stringify(KB.cases.slice(-200).map((c) => Object.assign({}, c, { thumb: null })))); } catch (e2) {} } }
   KB.casesOf = (type) => { load(); return KB.cases.filter((c) => c.type === type); };
   KB.addCase = (c) => { load(); let t = Date.now(); while (KB.cases.some((x) => x.t === t)) t++; const row = Object.assign({}, c, { t }); KB.cases.push(row); save(); return row; };
   KB.removeCase = (t) => { load(); KB.cases = KB.cases.filter((c) => c.t !== t); save(); };
   KB.exportCases = () => { load(); return JSON.stringify({ app: 'ellab-kb', v: 1, cases: KB.cases }); };
-  KB.importCases = (txt) => { load(); const o = JSON.parse(txt); if (!o || !Array.isArray(o.cases)) throw new Error('bad'); let n = 0; for (const c of o.cases) if (c && c.type && !KB.cases.some((x) => x.t === c.t)) { KB.cases.push(c); n++; } save(); return n; };
+  KB.importCases = (text) => { load(); if (String(text).length > 3e6) throw new Error('file too large'); const o = JSON.parse(text); if (!o || !Array.isArray(o.cases)) throw new Error('bad'); let n = 0; for (const c of o.cases.slice(0, 200).map(cleanCase)) if (c && !KB.cases.some((x) => x.t === c.t)) { KB.cases.push(c); n++; } save(); return n; };
   KB.clearCases = () => { load(); KB.cases = []; save(); };
 
   /* the modes of a type as the engine sees them: built-in ones, with learned priors / likelihoods, plus the user's own causes */

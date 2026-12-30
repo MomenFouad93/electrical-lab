@@ -59,7 +59,7 @@
 
   /* ---------- own photos (kept on this device) ---------- */
   const PKEY = 'ellab.lotophotos';
-  const loadP = () => { if (LB.photos) return LB.photos; try { LB.photos = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { LB.photos = {}; } return LB.photos; };
+  const loadP = () => { if (LB.photos) return LB.photos; try { LB.photos = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; for (const k of Object.keys(LB.photos)) LB.photos[k] = (Array.isArray(LB.photos[k]) ? LB.photos[k] : []).filter((p) => p && /^data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+$/.test(p.url)).map((p) => Object.assign(p, { w: +p.w || 1, h: +p.h || 1, pins: (Array.isArray(p.pins) ? p.pins : []).slice(0, 200).map((q) => Object.assign({}, q, { x: +(q && q.x) || 0, y: +(q && q.y) || 0 })) })); } catch (e) { LB.photos = {}; } return LB.photos; };
   const saveP = () => { try { localStorage.setItem(PKEY, JSON.stringify(LB.photos)); return true; } catch (e) { return false; } };
   LB.photosOf = (id) => loadP()[id] || [];
   function readImage(file, max, q) {

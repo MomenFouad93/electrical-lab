@@ -103,7 +103,7 @@
   LN.openLicence = (l) => /^(cc0|cc[ -]by([ -]sa)?[ -]\d|cc-by|public domain|pd\b|pdm|no restrictions|attribution\b)/i.test(String(l || '').trim()) && !/\b(nc|nd)\b/i.test(l);
   LN.photoMeta = function (json) { const out = {}; const q = json && json.query; if (!q) return out; const back = {}; for (const n of q.normalized || []) back[n.to] = n.from;
     const txt = (h, n) => String(h || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&[a-z]+;|&#\d+;/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 80);
-    for (const p of q.pages || []) { const i = p.imageinfo && p.imageinfo[0]; if (!i) continue; const m = i.extmetadata || {}, v = (k) => (m[k] ? m[k].value : ''), u = i.thumburl || i.url; if (!/^https:\/\/upload\.wikimedia\.org\//.test(u || '')) continue;
+    for (const p of q.pages || []) { const i = p.imageinfo && p.imageinfo[0]; if (!i) continue; const m = i.extmetadata || {}, v = (k) => (m[k] ? m[k].value : ''), u = i.thumburl || i.url; if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(u || '')) continue;
       out[(back[p.title] || p.title).replace(/^File:/, '')] = { u, a: txt(v('Artist')) || '?', l: txt(v('LicenseShortName')), ds: txt(v('ImageDescription'), 220), lu: /^https?:\/\//.test(v('LicenseUrl')) ? v('LicenseUrl') : '' }; }
     return out; };
 

@@ -479,7 +479,10 @@
   const KEY = 'ellab.cases';
   const sigOf = (c) => c.parts.map((p) => p.type).filter((t) => D[t] && U.kindOf({ type: t }) !== 'decor').sort().join(',');
   const store = { list: [], loaded: false };
-  function load() { if (store.loaded) return; store.loaded = true; try { const s = localStorage.getItem(KEY); if (s) store.list = JSON.parse(s) || []; } catch (e) { store.list = []; } }
+  /* a case from a file or from storage: only the known fields, short texts */
+  const txt = (v, n) => (Array.isArray(v) ? [String(v[0] == null ? '' : v[0]).slice(0, n), String(v[1] == null ? '' : v[1]).slice(0, n)] : v == null ? '' : typeof v === 'object' ? '' : String(v).slice(0, n));
+  const cleanCase = (r) => (r && typeof r === 'object' && typeof r.cls === 'string' && r.cls ? { t: isFinite(r.t) ? +r.t : 0, cls: r.cls.slice(0, 80), sig: String(r.sig || '').slice(0, 8000), circuit: txt(r.circuit, 160), label: txt(r.label, 240), symptoms: (Array.isArray(r.symptoms) ? r.symptoms : []).slice(0, 60).map((x) => txt(x, 80)), steps: isFinite(r.steps) ? +r.steps : 0, note: txt(r.note, 600) } : null);
+  function load() { if (store.loaded) return; store.loaded = true; try { const s = JSON.parse(localStorage.getItem(KEY) || '[]'); store.list = (Array.isArray(s) ? s : []).slice(-300).map(cleanCase).filter(Boolean); } catch (e) { store.list = []; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store.list.slice(-300))); } catch (e) {} }
   Ts.cases = {
     list() { load(); return store.list; },
@@ -488,7 +491,7 @@
     clear() { load(); store.list = []; save(); },
     boost(cls, c) { load(); let n = 0; const sig = c ? sigOf(c) : ''; for (const r of store.list) if (r.cls === cls) n += r.sig === sig ? 2 : 1; return 1 + 1.2 * Math.min(n, 6); },
     export() { load(); return JSON.stringify({ app: 'ellab', v: 1, cases: store.list }, null, 1); },
-    import(text) { load(); const o = JSON.parse(text); if (!o || !Array.isArray(o.cases)) throw new Error('bad file'); let n = 0; for (const r of o.cases) if (r && r.cls && !store.list.some((x) => x.t === r.t && x.cls === r.cls)) { store.list.push(r); n++; } save(); return n; },
+    import(text) { load(); if (String(text).length > 2e6) throw new Error('file too large'); const o = JSON.parse(text); if (!o || !Array.isArray(o.cases)) throw new Error('bad file'); let n = 0; for (const r of o.cases.slice(0, 300).map(cleanCase)) if (r && !store.list.some((x) => x.t === r.t && x.cls === r.cls)) { store.list.push(r); n++; } save(); return n; },
     sig: sigOf,
   };
   Ts.saveCase = function (sess, h, note) {
