@@ -3,7 +3,7 @@
   const EL = g.EL;
   const D = (EL.instDocs = {});
   D.dmm = {
-    name: ['Digital multimeter (Fluke style)', 'ملتيميتر ديجيتال (زي فلوك)'],
+    name: ['Digital multimeter', 'ملتيميتر ديجيتال'],
     intro: ['Measures voltage, resistance, continuity, diodes and current. Rule: pick the function on the dial AND put the red lead in the matching jack, then touch the probes.', 'بيقيس جهد ومقاومة وتوصيل وديود وتيار. القاعدة: اختار الوظيفة من الدايل، وحط الليد الأحمر في الفتحة المناسبة، وبعدها المس بالبروبات.'],
     ctl: [
       ['OFF', ['OFF', 'OFF'], ['Meter is off. Turn the dial here when you store it or change a fuse.', 'الميتر مقفول. حط الدايل هنا وانت بتحفظه أو بتغير الفيوز.']],

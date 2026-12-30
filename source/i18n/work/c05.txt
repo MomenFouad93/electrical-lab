@@ -575,13 +575,13 @@ Egy 230 V → 24 V DC tápegység hajtja a KA1 relét. A relé érintkezője egy
 Una fuente de 230 V a 24 V CC maneja un relé KA1. El contacto del relé conmuta una lámpara de 230 V.
 
 #624
-Multimètre numérique (type Fluke)
-Multímetro digital (estilo Fluke)
-数字万用表（Fluke类）
-Цифровой мультиметр (типа Fluke)
-Multimetr cyfrowy (typu Fluke)
-Digitális multiméter (Fluke jellegű)
-Multímetro digital (tipo Fluke)
+Multimètre numérique
+Multímetro digital
+数字万用表
+Цифровой мультиметр
+Multimetr cyfrowy
+Digitális multiméter
+Multímetro digital
 
 #625
 Mesure tension, résistance, continuité, diodes et courant. Règle : choisissez la fonction sur le cadran ET mettez la pointe rouge dans la prise correspondante, puis touchez avec les pointes.
