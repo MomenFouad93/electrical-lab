@@ -112,7 +112,20 @@
     tube: (s) => {
       const pts = (s.path || [[0, 0, 0], [0, 1, 0]]).map(V3);
       const curve = new T.CatmullRomCurve3(pts, !!s.closed, s.sharp ? 'catmullrom' : 'centripetal', s.sharp ? 0.05 : 0.5);
-      return new T.TubeGeometry(curve, s.seg || Math.max(24, pts.length * 12), s.r || 0.1, s.rs || 10, !!s.closed);
+      const N = s.seg || Math.max(24, pts.length * 12), M = s.rs || 10, out = new T.TubeGeometry(curve, N, s.r || 0.1, M, !!s.closed);
+      if (!s.ri || s.closed) return out;
+      // hose: bore surface (turned inside out) + a ring at each end, so the cutaway shows the wall and the open bore
+      const inn = new T.TubeGeometry(curve, N, s.ri, M, false), nv = out.attributes.position.count;
+      const P = [...out.attributes.position.array, ...inn.attributes.position.array], Q = [...out.attributes.normal.array, ...Array.from(inn.attributes.normal.array, (v) => -v)], I = [...out.index.array];
+      for (let i = 0; i < inn.index.count; i += 3) I.push(nv + inn.index.array[i], nv + inn.index.array[i + 2], nv + inn.index.array[i + 1]);
+      [0, 1].forEach((e) => {
+        const row = e ? N * (M + 1) : 0, t = curve.getTangentAt(e).multiplyScalar(e ? 1 : -1), b = P.length / 3;
+        for (let j = 0; j <= M; j++) [row + j, nv + row + j].forEach((k) => { P.push(P[3 * k], P[3 * k + 1], P[3 * k + 2]); Q.push(t.x, t.y, t.z); });
+        const v = (k) => new T.Vector3(P[3 * k], P[3 * k + 1], P[3 * k + 2]);
+        const flip = v(b + 1).sub(v(b)).cross(v(b + 2).sub(v(b))).dot(t) < 0;
+        for (let j = 0; j < M; j++) { const q = b + 2 * j; [[q, q + 1, q + 2], [q + 2, q + 1, q + 3]].forEach((x) => I.push(x[0], x[flip ? 2 : 1], x[flip ? 1 : 2])); }
+      });
+      const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(Q, 3)); geo.setIndex(I); return geo;
     },
   };
   function shapeMeshes(s, mat) { // returns list of meshes (groups of repeated items return many)

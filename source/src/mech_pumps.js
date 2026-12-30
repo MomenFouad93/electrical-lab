@@ -17,8 +17,9 @@
   function meshRot(n1, rot1, bc1, n2, bc2, r1, r2) { const d = toothOff(n1, rot1, bc1), da = 360 / n2, tg = bc2 - (d * r1) / r2; return r3((((tg - 180 - da * 0.85) % da) + da) % da); }
 
   /* ---------- centrifugal pump (end suction, back pull-out) ---------- */
-  const volute = [];
-  for (let i = 0; i <= 48; i++) { const th = (i / 48) * Math.PI * 2, r = 10.9 + 3.3 * (i / 48); volute.push([r * Math.cos(th), r * Math.sin(th)]); }
+  // casing wall seen from the front: spiral outside, round bore inside, open at the top (3.2 wide) so the bore runs into the discharge
+  const wall = []; for (let i = 0; i <= 48; i++) { const th = (i / 48) * Math.PI * 2, r = 10.9 + 3.3 * (i / 48), z = r * Math.sin(th); if (Math.cos(th) < 0.5 || Math.abs(z) > 1.7) wall.push([r * Math.cos(th), z]); }
+  wall.unshift([10.8, 1.6]); wall.push([14, -1.6]); { const a0 = Math.asin(1.6 / 10.4); for (let i = 0; i <= 60; i++) { const th = -a0 - (i / 60) * (Math.PI * 2 - 2 * a0); wall.push([10.4 * Math.cos(th), 10.4 * Math.sin(th)]); } }
   const ribs = [45, 135, 225, 315].map((a) => ({ t: 'box', w: 4.8, h: 2.6, d: 1.4, p: [-8.2, r3(7 * Math.cos((a * Math.PI) / 180)), r3(7 * Math.sin((a * Math.PI) / 180))], rot: [a, 0, 0] }));
   M.add({
     id: 'centrifugal_pump', cat: 'pumps',
@@ -64,11 +65,11 @@
       { id: 'wear_ring', name: ['Casing wear ring', 'حلقة التآكل (ويرنج)'], role: ['Renewable ring with a small gap to the impeller eye; stops discharge leaking back to suction.', 'حلقة بتتغير وخلوصها صغير مع عين الريشة؛ بتمنع رجوع الطرد للسحب.'], mat: 'brass', ex: [21, 0, 0],
         s: [{ t: 'cyl', ax: 'x', ri: 2.6, r: 3.3, h: 1.2, p: [3.0, 0, 0] }] },
       { id: 'casing', name: ['Volute casing', 'الجسم الحلزوني (فوليوت)'], role: ['Spiral casing with axial suction (+X) and top discharge; stays bolted to the pipes.', 'جسم حلزوني السحب من الوش والطرد من فوق؛ بيفضل مربوط في المواسير.'], mat: 'castg', ex: [30, 0, 0],
-        s: [{ t: 'ext', ax: 'x', d: 5.2, pts: yz(volute), holes: [{ c: [0, 0], r: 10.4 }] },
+        s: [{ t: 'ext', ax: 'x', d: 5.2, pts: yz(wall) },
           { t: 'lathe', ax: 'x', pts: [[2.6, 9.6], [2.6, 3.6], [3.3, 3.6], [3.3, 2.4], [5.5, 2.4], [10.8, 2.0], [10.8, 2.7], [5.5, 3.5], [3.2, 4.4], [3.2, 9.6], [2.6, 9.6]] },
           { t: 'cyl', ax: 'x', ri: 10.4, r: 12.4, h: 1.2, p: [-3.2, 0, 0] },
           { t: 'flange', ax: 'x', r: 8.25, ri: 2.6, h: 1.4, holes: 4, pcd: 6.25, hr: 0.8, p: [8.9, 0, 0] },
-          { t: 'cyl', ri: 1.6, r: 2.3, h: 8, p: [0, 14.6, 0] },
+          { t: 'ext', d: 4.4, pts: [[-2.62, -2], [-2.3, -2.4], [2.3, -2.4], [2.62, -2], [2.62, 2], [2.3, 2.4], [-2.3, 2.4], [-2.62, 2]], holes: [{ c: [0, 0], r: 1.6 }], p: [0, 12.62, 0] }, { t: 'cyl', ri: 1.6, r: 2.3, h: 3.8, p: [0, 16.7, 0] },
           { t: 'flange', r: 7, ri: 1.6, h: 1.4, holes: 4, pcd: 5.5, hr: 0.8, p: [0, 18.3, 0] },
           { t: 'box', w: 5, h: 3, d: 14, p: [0, -13.5, 0] }] },
     ],
@@ -82,16 +83,15 @@
   });
 
   /* ---------- external gear pump ---------- */
-  // figure-8 cavity around two gear bores (ext ax 'x' coordinates)
-  function fig8(c1, c2, R, n) {
-    const d = Math.hypot(c2[0] - c1[0], c2[1] - c1[1]), ph = Math.acos(d / (2 * R)), out = [];
-    const a12 = Math.atan2(c2[1] - c1[1], c2[0] - c1[0]), a21 = a12 + Math.PI;
-    for (let i = 0; i <= n; i++) { const a = a12 + ph + ((2 * Math.PI - 2 * ph) * i) / n; out.push([r3(c1[0] + R * Math.cos(a)), r3(c1[1] + R * Math.sin(a))]); }
-    for (let i = 0; i <= n; i++) { const a = a21 + ph + ((2 * Math.PI - 2 * ph) * i) / n; out.push([r3(c2[0] + R * Math.cos(a)), r3(c2[1] + R * Math.sin(a))]); }
-    return out;
-  }
   const GZ = -3.2; // idler gear centre (z); drive gear on the main axis
   const gRect = yz([[3, 2.8], [3, GZ - 2.8], [-3, GZ - 2.8], [-3, 2.8]]);
+  // body outline: the two gear bores with the outlet channel open to the top port and the inlet pocket below the mesh (ext coordinates: a = -y, b = -z)
+  const gBody = (() => {
+    const m = -GZ / 2, R = 1.9, up = 0.7, lo = 0.8, arc = (cb, a0, a1) => Array.from({ length: 33 }, (_, i) => { const t = a0 + ((a1 - a0) * i) / 32; return [r3(R * Math.cos(t)), r3(cb + R * Math.sin(t))]; });
+    const u = Math.asin((m - up) / R), l = Math.asin((m - lo) / R); // angle where a channel wall meets the bore
+    return [[-3, r3(m - up)], [-3, -2.8], [3, -2.8], [3, r3(-GZ + 2.8)], [-3, r3(-GZ + 2.8)], [-3, r3(m + up)],
+      ...arc(-GZ, -Math.PI + u, -l - 2 * Math.PI), [2.7, r3(m + lo)], [2.7, r3(m - lo)], ...arc(0, l, Math.PI - u - 2 * Math.PI)];
+  })();
   const idRot = meshRot(12, 0, 270, 12, 90, 1.6, 1.6);
   const bolts = [[2.4, 2.1], [2.4, GZ - 2.1], [-2.4, 2.1], [-2.4, GZ - 2.1]];
   M.add({
@@ -107,7 +107,7 @@
     cut: 'x',
     parts: [
       { id: 'body', name: ['Pump body', 'جسم الطلمبة'], role: ['Figure-8 bore that fits closely round the gear tips; discharge port on top.', 'جسم فيه تجويف على شكل 8 مظبوط على رؤوس السنون؛ فتحة الطرد من فوق.'], mat: 'castg', ex: [0, 0, 0],
-        s: [{ t: 'ext', ax: 'x', d: 2.6, pts: gRect, holes: [fig8([0, 0], [0, -GZ], 1.9, 28)] },
+        s: [{ t: 'ext', ax: 'x', d: 2.6, pts: gBody },
           { t: 'cyl', ri: 0.7, r: 1.3, h: 1.0, p: [0, 3.5, GZ / 2] }] },
       { id: 'drive_shaft', name: ['Drive shaft', 'عمود الإدارة'], role: ['Turned by the motor through a coupling; drives the drive gear.', 'بيلف من الموتور عن طريق الكوبلنج؛ بيشغّل ترس الإدارة.'], mat: 'steel', ex: [-6, 9, 0],
         s: [{ t: 'cyl', ax: 'x', r: 0.6, h: 10.4, p: [-2.3, 0, 0] }] },
@@ -130,7 +130,7 @@
       { id: 'bush_rear', name: ['Rear bushings', 'الجلب الخلفية'], role: ['Second pair of bronze bushings in the rear cover.', 'تاني جوز جلب برونز في الغطا الخلفي.'], mat: 'bronze', ex: [3.5, 0, 0],
         s: [{ t: 'cyl', ax: 'x', ri: 0.6, r: 0.9, h: 1.4, p: [2.0, 0, 0] }, { t: 'cyl', ax: 'x', ri: 0.6, r: 0.9, h: 1.4, p: [2.0, 0, GZ] }] },
       { id: 'rear_cover', name: ['Rear cover with suction port', 'الغطا الخلفي بفتحة السحب'], role: ['Closes the body; suction enters here (+X) below the gear mesh.', 'بيقفل الجسم؛ السحب بيدخل منه (+X) تحت تعشيق التروس.'], mat: 'castg', ex: [6, 0, 0],
-        s: [{ t: 'ext', ax: 'x', d: 1.8, pts: gRect, holes: [{ c: [0, 0], r: 0.9 }, { c: [0, -GZ], r: 0.9 }], p: [2.2, 0, 0] },
+        s: [{ t: 'ext', ax: 'x', d: 1.8, pts: gRect, holes: [{ c: [0, 0], r: 0.9 }, { c: [0, -GZ], r: 0.9 }, { c: [1.9, -GZ / 2], r: 0.75 }], p: [2.2, 0, 0] },
           { t: 'cyl', ax: 'x', r: 0.9, h: 0.3, p: [2.95, 0, 0] }, { t: 'cyl', ax: 'x', r: 0.9, h: 0.3, p: [2.95, 0, GZ] },
           { t: 'cyl', ax: 'x', ri: 0.75, r: 1.3, h: 1.0, p: [3.6, -1.9, GZ / 2] }] },
       { id: 'bolts', name: ['Through bolts', 'مسامير التجميع'], role: ['Four long cap screws clamp covers and body together; tighten crosswise.', 'أربع مسامير طويلة بتزنق الغطيان والجسم مع بعض؛ اربط بالتقاطع.'], mat: 'black', ex: [0, -8, 0],
@@ -228,7 +228,7 @@
       { id: 'housing', name: ['Pump housing (track)', 'جسم الطلمبة (المجرى)'], role: ['U-shaped track the hose is pressed against.', 'مجرى على شكل U الخرطوم بيتعصر عليه.'], mat: 'castg', ex: [0, 0, 0],
         s: [{ t: 'ext', ax: 'x', d: 2.6, pts: yz(track) }, { t: 'ext', ax: 'x', d: 0.4, pts: yz([[8.6, 8.6], [8.6, -8.6], [-8.6, -8.6], [-8.6, 8.6]]), p: [-1.5, 0, 0] }] },
       { id: 'hose', name: ['Hose', 'الخرطوم'], role: ['Reinforced elastomer hose; the only part wetted by the liquid. Wear item.', 'خرطوم كاوتش مسلح؛ الجزء الوحيد اللي بيلمس السايل. قطعة استهلاك.'], mat: 'orange', ex: [0, 12, 0],
-        s: [{ t: 'tube', path: hosePath, r: 0.8, rs: 14 }] },
+        s: [{ t: 'tube', path: hosePath, r: 0.8, ri: 0.45, rs: 18 }] },
       { id: 'rotor', name: ['Rotor', 'الروتور'], role: ['Two-arm rotor keyed on the shaft; carries the rollers.', 'روتور بدراعين متركب بخابور على العمود؛ شايل البكر.'], mat: 'alu', ex: [6, 0, 0],
         s: [{ t: 'cyl', ax: 'x', ri: 0.8, r: 1.6, h: 2.2 }, { t: 'box', w: 0.5, h: 10, d: 2.2, p: [-0.85, 0, 0] }, { t: 'box', w: 0.5, h: 10, d: 2.2, p: [0.85, 0, 0] }] },
       { id: 'rollers', name: ['Rollers on pins', 'البكر على البنوز'], role: ['Free-turning rollers that squeeze the hose shut and roll along it.', 'بكر بيلف حر، بيقفل الخرطوم بالعصر وبيمشي عليه.'], mat: 'sst', ex: [12, 0, 0],

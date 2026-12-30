@@ -284,6 +284,8 @@
   /* ---------------- float and thermostatic steam trap ---------------- */
   (function () {
     const P = [4.2, -2.2, -1];   // lever pivot
+    // the band of the chamber wall at the pipe connections: two arcs, open at the inlet (left, y = 4) and at the outlet (right, y = -5)
+    const wall = (() => { const SG = 1, at = (R, y, left) => { const a = Math.asin(y / R); return left ? Math.PI - a : a; }, arc = (yA, lA, yB, lB) => { const o = [], n = 40, f = (R, rev) => { let a = at(R, yA, lA), b = at(R, yB, lB); while (b < a) b += 2 * Math.PI; const q = []; for (let i = 0; i <= n; i++) { const t = a + ((b - a) * i) / n; q.push([f3(R * Math.cos(t)), f3(SG * R * Math.sin(t))]); } return rev ? q.reverse() : q; }; o.push(...f(8), ...f(7.2, true)); return o; }; return [arc(-3.8, false, 5.2, true), arc(2.8, true, -6.2, false)]; })();
     const bolts = []; for (let i = 0; i < 8; i++) { const a = ((i + 0.5) / 8) * 360 * D, x = f3(8.5 * Math.cos(a)), y = f3(8.5 * Math.sin(a)); bolts.push({ t: 'cyl', r: 0.32, h: 3.0, ax: 'z', p: [x, y, 3.3] }, { t: 'hex', r: 0.62, h: 0.5, ax: 'z', p: [x, y, 4.75] }); }
     const fl = Math.hypot(5.8, 1.2), fa = Math.atan2(-1.2, 5.8) / D;
     M.add({
@@ -299,9 +301,11 @@
       cut: 'z',
       parts: [
         { id: 'body', name: ['Body', 'الجسم'], role: ['Ductile-iron chamber; inlet high on one side, outlet low on the other.', 'غرفة حديد زهر مرن؛ الدخول عالي من ناحية والخروج واطي من الناحية التانية.'], mat: 'castg', ex: [0, 0, 0],
-          s: [{ t: 'lathe', ax: 'z', seg: 56, pts: sharp([[0, -6], [8, -6], [8, 2], [9, 2], [9, 3], [7.2, 3], [7.2, -5], [0, -5], [0, -6]], 0.03) },
-            { t: 'cyl', r: 1.6, h: 5, ax: 'x', p: [-9.4, 4, -1] }, { t: 'hex', r: 2.0, h: 1.6, ax: 'x', p: [-11.9, 4, -1] },
-            { t: 'cyl', r: 1.6, h: 5, ax: 'x', p: [8.7, -5, -1] }, { t: 'hex', r: 2.0, h: 1.6, ax: 'x', p: [11.2, -5, -1] }] },
+          s: [{ t: 'lathe', ax: 'z', seg: 56, pts: sharp([[0, -6], [8, -6], [8, -2.2], [7.2, -2.2], [7.2, -5], [0, -5], [0, -6]], 0.03) },
+            { t: 'lathe', ax: 'z', seg: 56, pts: sharp([[7.2, 0.2], [8, 0.2], [8, 2], [9, 2], [9, 3], [7.2, 3], [7.2, 0.2]], 0.03) },
+            ...wall.map((pts) => ({ t: 'ext', ax: 'z', d: 2.4, pts, p: [0, 0, -1] })),
+            { t: 'cyl', r: 1.9, ri: 1.2, h: 5.7, ax: 'x', p: [-9.05, 4, -1] }, { t: 'hex', r: 2.4, ri: 1.2, h: 1.6, ax: 'x', p: [-11.9, 4, -1] },
+            { t: 'cyl', r: 1.9, ri: 1.2, h: 5.8, ax: 'x', p: [8.3, -5, -1] }, { t: 'hex', r: 2.4, ri: 1.2, h: 1.6, ax: 'x', p: [11.2, -5, -1] }] },
         { id: 'seat', name: ['Main valve seat', 'سيت البلف الرئيسي'], role: ['Hardened stainless orifice in front of the outlet.', 'فتحة استانلس مقساة قدام الخروج.'], mat: 'sst', ex: [0, 0, 2], cut: false,
           s: [{ t: 'cyl', r: 0.9, ri: 0.35, h: 1.0, ax: 'x', p: [5.2, -5.0, -1] }] },
         { id: 'pivot', name: ['Pivot frame', 'فريم المحور'], role: ['Bracket that carries the lever pin, screwed to the seat boss.', 'كتيفة شايلة مسمار الدراع، متربطة على قاعدة السيت.'], mat: 'sst', ex: [0, 0, 3], cut: false,

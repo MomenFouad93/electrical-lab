@@ -62,7 +62,7 @@ M.add({
 | ext | pts [[x,z]...] holes [[pts]] or [{c:[x,z], r}] d bevel | 2D outline extruded d along ax (outline lies in the plane normal to ax) |
 | flange | r ri h holes pcd hr | disc with bore and bolt holes |
 | spring | R r turns len | coil spring along ax |
-| tube | path [[x,y,z]...] r closed sharp rs | pipe / belt / chain path / wire (use closed for belts) |
+| tube | path [[x,y,z]...] r closed sharp rs ri (bore of an open hose) | pipe / belt / chain path / wire (use closed for belts) |
 | balls | n R r a0 | n balls on a ring of radius R around ax |
 | rollers | n R r (r1 r2 taper) l tilt a0 | n rollers parallel to ax on ring R (tilt deg for tapered bearings) |
 | vanes | n r1 r2 h curve(deg) thick | impeller vanes around ax |
