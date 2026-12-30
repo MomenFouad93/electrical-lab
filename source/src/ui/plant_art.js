@@ -341,4 +341,9 @@
     for (const u of pl.units) s += `<g transform="translate(${u.x},${u.y})">${PA.draw(u)}</g>`;
     return s + '</svg>';
   };
+  /* the parts list, the ready-project cards and the plant each carry these gradients under the same ids; the browser uses the first one in the page, and one inside a closed panel paints nothing. So one copy that is never hidden comes first. */
+  if (typeof document !== 'undefined') {
+    const put = () => { if (document.getElementById('plantDefs') || !document.body) return; const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.setAttribute('id', 'plantDefs'); v.setAttribute('width', '0'); v.setAttribute('height', '0'); v.setAttribute('aria-hidden', 'true'); v.style.position = 'absolute'; v.innerHTML = PA.defs; document.body.insertBefore(v, document.body.firstChild); };
+    if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+  }
 })(typeof window !== 'undefined' ? window : globalThis);

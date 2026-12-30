@@ -1555,7 +1555,7 @@ html[data-theme=light] .gp-ic{background:#141f33;border-radius:7px}
   <section class="view" id="v-guide"><div class="scroll"><div class="wrapc guide" id="guideRoot"></div></div></section>
 </main>
 <div class="gtoasts" id="appToasts"></div>
-<script>window.EL = window.EL || {}; window.EL.BUILD = "20261230.0016";
+<script>window.EL = window.EL || {}; window.EL.BUILD = "20261230.0930";
 /* src/core.js */
 /* Core: namespace, language helper, circuit solver (complex MNA, per island, DC + AC superposition) */
 (function (g) {
@@ -26373,6 +26373,11 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
     for (const u of pl.units) s += `<g transform="translate(${u.x},${u.y})">${PA.draw(u)}</g>`;
     return s + '</svg>';
   };
+  /* the parts list, the ready-project cards and the plant each carry these gradients under the same ids; the browser uses the first one in the page, and one inside a closed panel paints nothing. So one copy that is never hidden comes first. */
+  if (typeof document !== 'undefined') {
+    const put = () => { if (document.getElementById('plantDefs') || !document.body) return; const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.setAttribute('id', 'plantDefs'); v.setAttribute('width', '0'); v.setAttribute('height', '0'); v.setAttribute('aria-hidden', 'true'); v.style.position = 'absolute'; v.innerHTML = PA.defs; document.body.insertBefore(v, document.body.firstChild); };
+    if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+  }
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* src/ui/water_art.js */
